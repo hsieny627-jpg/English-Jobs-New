@@ -152,7 +152,6 @@ ${SA.CSS}
 <nav id="bar">
  <button id="quit">⬅ 返回</button>
  <span class="grp" id="rateGrp"><button data-r="0.6">🐢 慢</button><button data-r="0.9">🐇 正常</button></span>
- <button id="muteBtn" class="mute" aria-pressed="false">🔔 音效 開</button>
  <a href="index.html" class="homeln2">🏠 首頁</a>
 </nav>
 

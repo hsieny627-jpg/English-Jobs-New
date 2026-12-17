@@ -124,6 +124,7 @@ TTS_MODELS=<模型資料夾> python3 _syl_audio.py   # 音節的聲音（audio/s
 - **2026/10/9 晚上再改（使用者要求）**：
   - **音節＝學生的切法，和 AI-Agent-Open-Code 同一條規則**：兩個母音中間只有 1 個子音的聲音（ch、ll、mm、ng、ss、tt… 兩個字母一個聲音算 1 個）➜ 跟後面走；2 個以上 ➜ 照 Cambridge 美式音標的切點；ar／er／or 的 r、aw／ay 的 w／y 跟著前面的母音；不出聲的字母跟著前面。`_syl_rule.py` 照這條規則從 evidence/audit.json 算出來，`python3 _syl_rule.py --write` 寫回 story.html 的 SYL（量測會比對）。改了 21 個字：me·cha·nic、me·cha·ni·cal、tea·cher、ba·ker、pain·ter、si·nger、tes·ter、te·ller、ma·na·ger、in·flu·en·cer、en·ter·tai·ner、de·sig·ner、psy·cho·lo·gist、hair·sty·list、fire·figh·ter、pro·gra·mmer、pro·fe·ssio·nal、o·ffi·cer、a·tten·dant、e·state、ve·ter·i·nar·i·an（使用者看過整張表才同意）。拍數全部不變。「為什麼這樣切」（`_syl_why.js`）和一節一節的錄音（audio/syl）都照新切法重做。
   - **英文不合字**：Andika 字型會把 fi、ffi 合成一個字，firefighter、officer 的紅色 i 變黑。全站加 `font-variant-ligatures:none`（每一頁的 `<style>` 第一行）。
+  - 🔇 **2026/12/17 使用者：音效全部刪除**（字卡、音節動畫、所有題目、所有遊戲；jobdex 和 quiz 的 `tone()` 變空殼、〔🔔 音效〕按鈕拿掉；英文發音照常。要加回來只改 `tone()`）。下面這一條是舊的：
   - 🔔 **音效開關**：jobdex 下面那一排，金色、顯眼；只關叮咚聲，英文發音照常；記在這台平板。
   - 🥁 **拍數節奏**：只聽單字的聲音（看不到字、圖示、中文），拍出幾個音節；答對才出現那個字（母音紅、不發音灰）＋一節一節亮。
   - **驚喜卡加的時間：一場加起來最多 20 秒**（多給時間、時間膠囊、大沙漏、冷凍都算；大沙漏 40 ➜ 20 秒；用完就不再出現加時間的卡）。

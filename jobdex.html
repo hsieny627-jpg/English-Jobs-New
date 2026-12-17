@@ -653,7 +653,6 @@ body[data-s=hub] #quit{visibility:hidden}
 <nav id="bar">
  <button id="quit">⬅ 返回</button>
  <span class="grp" id="rateGrp"><button data-r="0.6">🐢 慢</button><button data-r="0.9">🐇 正常</button></span>
- <button id="muteBtn" class="mute" aria-pressed="false">🔔 音效 開</button>
  <a href="index.html" class="homeln2">🏠 首頁</a>
 </nav>
 
@@ -779,13 +778,8 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(t,done){const tok=++sayTok;let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(st);if(tok===sayTok&&done)done()};const st=setTimeout(end,8000);
  try{const ss=window.speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOX)u.voice=VOX;u.rate=RATE;u.onend=end;u.onerror=end;ss.speak(u)}catch(e){setTimeout(end,10)}}
 function sayStop(){sayTok++;try{speechSynthesis.cancel()}catch(e){}}
-/* 🔔 音效開關（2026/10/9 使用者：音效很惱人）：只關叮咚聲，英文發音照常 */
-let MUTE=!!store('mute');
-function muteBtn(){const b=$('#muteBtn');if(b){b.classList.toggle('off',MUTE);b.innerHTML=MUTE?'🔕 音效 關':'🔔 音效 開';b.setAttribute('aria-pressed',MUTE?'true':'false')}}
-let AC=null;
-function tone(fs,dur,type,vol){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
- fs.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);
- const s=t0+k*dur*.8;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol||.15,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+dur);o.start(s);o.stop(s+dur+.05)})}catch(e){}}
+/* 2026/12/17 使用者：字卡、音節動畫、所有題目、所有遊戲的音效全部刪除（英文發音照常）。sfx 留著空殼，要加回來只改 tone() */
+function tone(){}
 const sfx={ok:()=>tone([660,880,1320],.16,'triangle'),no:()=>tone([220,170],.22,'square',.06),tick:()=>tone([1000],.05,'square',.04),wow:()=>tone([523,659,784,1047,1319],.14,'triangle',.13),
  snip:()=>tone([1600,900],.05,'sawtooth',.07),drum:()=>tone([110,80],.12,'sine',.35),clank:()=>tone([300,600],.08,'square',.06),whoosh:()=>tone([400,800,1200],.05,'sine',.05),
  jump:()=>tone([330,520],.1,'triangle',.1),pop:()=>tone([520,780],.12,'triangle',.12),clap:()=>tone([180],.08,'square',.08)};
@@ -1526,7 +1520,7 @@ $('#grid').addEventListener('click',e=>{const c=e.target.closest('.gcard');if(c)
 $('#book').addEventListener('click',e=>{const id=BOOKID;if(e.target.closest('#demoBtn')){sayStop();begin(id,'all',{demo:true});return}if(e.target.closest('#startBtn')&&!locked(id))scGate(()=>begin(id,'all'))});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view(b.dataset.v);history.replaceState(null,'',location.pathname+(b.dataset.v==='dex'?'#dex':''))}});
 $('#autoBtn').addEventListener('click',()=>{if(AUTO)autoStop();else autoStart()});
-$('#muteBtn').addEventListener('click',()=>{MUTE=!MUTE;store('mute',MUTE);muteBtn()});muteBtn();taskLoad();
+taskLoad();
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dexPaint(b.dataset.b)});
 document.addEventListener('click',ev=>{
  const sb=ev.target.closest('.say1');if(sb){ev.stopPropagation();if(sb.closest('#sheet')){SA.stop();say(sb.dataset.e)}else sayCard(sb.dataset.e);return}

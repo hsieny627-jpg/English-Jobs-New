@@ -172,14 +172,10 @@ module.exports = async function (browser, url) {
         ok(okSeen && back, `${id}：觀看示範沒有自己答對、或沒有回到開始畫面`);
         ok(await p.evaluate(() => JX.state().score === 0), `${id}：示範算了分數`);
       }
-      // 🔔 音效開關：顯眼、按了會關、重新整理還記得；英文發音照常
+      // 2026/12/17 使用者：音效全部刪除（沒有音效按鈕、sfx 不會開 AudioContext；英文發音照常）
       await p.goto(url('jobdex.html')); await p.waitForTimeout(150);
-      ok(await p.$eval('#muteBtn', b => b.textContent.includes('音效 開') && b.getBoundingClientRect().height >= 48), '沒有「🔔 音效」按鈕');
-      await p.click('#muteBtn');
-      ok(await p.evaluate(() => MUTE === true && document.getElementById('muteBtn').textContent.includes('音效 關')), '按了音效沒有關');
-      await p.reload(); await p.waitForTimeout(150);
-      ok(await p.evaluate(() => MUTE === true), '音效關掉以後，重新整理又開了');
-      await p.click('#muteBtn'); ok(await p.evaluate(() => MUTE === false), '音效打不開');
+      ok(await p.evaluate(() => !document.getElementById('muteBtn') && !/音效/.test(document.body.innerText)), '還有「音效」按鈕');
+      ok(await p.evaluate(() => { let n = 0; const A = window.AudioContext; window.AudioContext = function () { n++; return new A() }; Object.keys(sfx).forEach(k => sfx[k]()); window.AudioContext = A; return n === 0 }), 'sfx 還會發出音效');
       // 🔒 老師的任務（老師看板〔📌 任務〕派的，2026/10/9）：正在進行的任務裡 ➜ 開＋幾點截止；還沒到 ➜ 幾點開放；截止 ➜ 鎖；有任務正在進行時，沒被指定的 ➜ 鎖
       await p.evaluate(() => { const h = 3600e3, n = Date.now(); SCID = '40205'; TASK = { id: '40205', off: 0, tasks: [
         { id: 'a', items: ['g4gm_job-beat'], from: n - h, to: n + h }, { id: 'b', items: ['g4gm_job-mole'], from: n + h, to: n + 2 * h },
