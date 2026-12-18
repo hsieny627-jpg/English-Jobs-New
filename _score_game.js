@@ -36,7 +36,7 @@ var SCGM = (function () {
   function tkLoad() { var me = id(); if (!ON || !me || window.__TASK_TEST_OFF) return;
     fetch(URL + (URL.indexOf('?') < 0 ? '?' : '&') + 'a=tasks&id=' + me).then(function (r) { return r.json() }).then(function (j) { if (j && j.ok && me === id()) { TK = { id: me, off: (+j.now || Date.now()) - Date.now(), tasks: j.tasks || [] }; p('gtk', TK); tkFire() } }, function () { }) }
   function tm(ms) { var d = new Date(ms), z = function (n) { return (n < 10 ? '0' : '') + n }; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()) }
-  var LOCK_NEW = !!window.__LOCK_NEW;   /* 2026-12-18：主網站老師看板還不能勾「圖鑑挑戰／代表人物」以前先不鎖（第 ③ 件做好改成 true）；量測用 window.__LOCK_NEW */
+  var LOCK_NEW = window.__LOCK_NEW !== false;   /* 2026-12-18 第一百二十九次：主網站老師看板〔📌 任務〕〔🔒 開放／上鎖〕已經 有 圖鑑挑戰 5 站、代表人物 4 位 ➜ 打開（跟 7 個 遊戲 同 一套 規則） */
   function lockOf(set) { var me = ON && LOCK_NEW ? id() : null; if (!me) return null; if (!TK || TK.id !== me) { TK = g('gtk'); if (!TK || TK.id !== me || !TK.tasks) return null }
     var L = tkLock(TK.tasks, 'g' + me.charAt(0) + set, Date.now() + (TK.off || 0)); if (L.k === 'free' || L.k === 'open') return null;
     L.txt = L.k === 'soon' ? tm(L.from) + ' 才 開放' : L.k === 'end' ? '已經 截止 了' : '老師 指定 別的 練習'; return L }
