@@ -159,23 +159,91 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
 @keyframes tpop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:none}}
 .mt{font-size:var(--t1);font-weight:700;margin:8px 0}
 .ms{font-size:var(--t2);color:var(--soft);margin:0 0 24px}
-.cq{font-size:var(--t1);font-weight:700;margin:8px 0}
 .chn{font-size:var(--t3);color:var(--soft)}
-.bigsay{min-width:120px;min-height:120px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:56px;cursor:pointer;box-shadow:0 0 0 8px var(--gold2);margin:16px 0}
+/* 六種型的英文：點了唸美式發音（2026-12-17，audio/v） */
+.tyen{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:2px 12px;border-radius:14px;border:2px dashed currentColor;background:rgba(255,255,255,.14);color:inherit;font-family:'AndikaEmbed',sans-serif;font-size:max(22px,var(--t3));font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:transform .2s}
+.tyen i{font-style:normal;font-size:.8em}
+.tyen.on{transform:scale(1.15);border-style:solid;background:var(--gold2);color:var(--navy);box-shadow:0 0 0 4px var(--gold)}
+.dcolh .tyen,.tc .tyen{opacity:1;padding:2px 3px;gap:0;flex-direction:column;font-weight:400;line-height:1.15;border-width:1.5px}
+.dcolh .tyen i,.tc .tyen i{font-size:.75em;line-height:1}
+/* ⚡ 圖鑑挑戰（2026-12-17）：每題 15 秒、愈快分數愈高、連對 ✖2、第 7 題總複習 ✖2、寶箱；答錯綠底解說頁 */
+#chal-s{overflow:hidden;max-width:1100px;margin:0 auto}
+#chal-s .cp{display:none}
+#chal-s[data-p=intro] .cp-intro,#chal-s[data-p=play] .cp-play,#chal-s[data-p=wrong] .cp-wrong,#chal-s[data-p=chest] .cp-chest,#chal-s[data-p=res] .cp-res{display:block;animation:fadein .3s ease}
+.ctitle{font-size:var(--t1);font-weight:700;line-height:1.2;margin:8px 0}
+.crule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:16px auto}
+.crule div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--tint);border:2px solid var(--line);font-size:max(22px,var(--t2));font-weight:700;text-align:left;line-height:1.25}
+.crule b{font-size:40px;line-height:1}
+.crule .x2{background:#FFF8E1;border-color:var(--gold)}
+.cbest{font-size:max(22px,var(--t2));font-weight:700;color:var(--goldt);min-height:1.5em}
+.clog{margin:8px 0;min-height:56px}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:max(22px,var(--t3));font-weight:700}
+.chsc{display:inline-flex;align-items:center;gap:6px;padding:4px 16px;border-radius:999px;background:var(--navy);color:#fff}
+.chsc b{color:var(--gold);font-size:1.25em;min-width:3ch;text-align:right}
+.chsc.bump{animation:bump .4s}
+.crys{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.crys i{font-style:normal;width:44px;height:44px;border-radius:12px;border:3px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--soft);transition:all .3s}
+.crys i.now{border-color:var(--navy);transform:scale(1.15)}
+.crys i.ok{background:var(--gold);border-color:#A57A10;color:var(--navy);box-shadow:0 0 12px rgba(217,165,32,.8)}
+.crys i.no{background:#E3E7EF;border-color:#B7BFCF;color:#7B869C}
+.crys i.boss{border-color:var(--gold);border-style:double;border-width:5px}
+.ctime{position:relative;height:28px;border-radius:14px;background:var(--tint);border:2px solid var(--line);overflow:hidden;max-width:900px;margin:0 auto}
+.ctime i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#2E9358,#D9A520);border-radius:12px}
+.ctime.low i{background:linear-gradient(90deg,#CF3F55,#D9692B)}
+.ctime b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--navy)}
+.cban{min-height:40px;font-size:max(22px,var(--t3));font-weight:700;color:var(--goldt);display:flex;justify-content:center;gap:12px;align-items:center;margin-top:4px}
+.cban span{padding:0 14px;border-radius:999px;background:#FFF8E1;border:2px solid var(--gold)}
+.cban .fv{background:#CF3F55;border-color:#9E2437;color:#fff;animation:pulse .8s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#chal-s.fever .cp-play{box-shadow:0 0 0 6px #CF3F55,0 0 40px rgba(207,63,85,.5);border-radius:24px}
+.cp-play{padding:8px 12px 12px;transition:box-shadow .3s}
+.cq{font-size:var(--big);font-weight:700;margin:4px 0 0;line-height:1.25}
+.cq .en{display:block}
+.cq small{display:block;font-size:max(22px,var(--t3));color:var(--soft);font-weight:400}
+.cstem{display:flex;align-items:center;justify-content:center;gap:16px;min-height:112px;margin:4px 0;padding:10px 0}
+.cstem .pic{font-size:72px;line-height:1}
+.cstem .pz{font-size:var(--t1);font-weight:700}
+.bigsay{min-width:104px;min-height:104px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:48px;cursor:pointer;box-shadow:0 0 0 8px var(--gold2)}
 .bigsay.ring{animation:ring 1s ease}
 @keyframes ring{30%{box-shadow:0 0 0 20px var(--gold2)}}
-.copts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
-.copt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(120px,18vh,170px);border-radius:var(--r);border:2px solid var(--line);background:#fff;box-shadow:var(--sh);cursor:pointer;padding:8px;-webkit-tap-highlight-color:transparent}
-.copt i{font-style:normal;font-size:clamp(44px,7vh,68px);line-height:1.1}
-.copt span{font-size:var(--t3);font-weight:700}
+.copts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.copt{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:var(--r);border:3px solid var(--line);background:#fff;box-shadow:var(--sh);cursor:pointer;padding:8px 12px;-webkit-tap-highlight-color:transparent;font-family:'AndikaEmbed',sans-serif;font-size:clamp(24px,calc(14px + 1.4vw),34px);font-weight:700;line-height:1.2;color:var(--navy)}
+.copt:active{transform:scale(.97)}
 .copt.ok{border-color:#2E9358;background:#E9F7EE;animation:pop .4s}
 .copt.no{border-color:#CF3F55;background:#FBE8EB;animation:shake .4s}
-.copt.ans{border-color:#2E9358;box-shadow:0 0 0 4px #BFE6CC}
 .copt[disabled]{cursor:default}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.cfb{min-height:56px;font-size:var(--t2);font-weight:700;margin:16px 0 0}
-.cfb .w{display:block;font-family:'AndikaEmbed',sans-serif;font-size:var(--big)}
-.cnote{font-size:var(--t3);color:var(--soft);margin:16px 0 0}
+.cfb{min-height:44px;font-size:max(22px,var(--t2));font-weight:700;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;align-items:center}
+.cfb .eq{padding:0 12px;border-radius:999px;background:var(--tint)}
+.cfb .sum{color:var(--goldt);font-size:1.2em}
+.cnote{font-size:max(22px,var(--t3));color:var(--soft);margin:12px 0 0}
+/* 答錯：綠底解說頁 */
+.cp-wrong{background:#E3F4E8;border:4px solid #2E9358;border-radius:24px;padding:16px;color:#123D22}
+.cwt{font-size:var(--big);font-weight:700}
+.cwyou{font-size:max(22px,var(--t2));margin:8px 0;min-height:1.5em}
+.cwyou s{display:inline-block;text-decoration:none;font-family:'AndikaEmbed',sans-serif;font-weight:700;color:#B3261E;background:#FBE8EB;border:2px solid #CF3F55;border-radius:12px;padding:0 12px}
+.cwok{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:12px 16px;margin:8px auto;max-width:900px}
+.cwok .pic{font-size:72px;line-height:1}
+.cwok .tk{display:flex;flex-direction:column;align-items:center}
+.cwok .tk b{font-family:'AndikaEmbed',sans-serif;font-size:clamp(34px,calc(18px + 3vw),64px);line-height:1.15;color:var(--navy)}
+.cwok .tk small{font-size:max(22px,var(--t2));font-weight:700;color:#1F7A44}
+.cwz{font-size:var(--big);font-weight:700}
+.cwbar{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cwsay{min-width:72px;min-height:72px;border-radius:50%;border:0;background:#1F7A44;color:#fff;font-size:32px;cursor:pointer}
+/* 寶箱、成績 */
+.chests{display:flex;justify-content:center;gap:24px;margin:24px 0;flex-wrap:wrap}
+.chest{width:clamp(120px,22vw,200px);min-height:clamp(120px,22vw,200px);border-radius:24px;border:4px solid var(--gold);background:linear-gradient(#FFF8E1,#F7E9BE);font-size:clamp(56px,10vw,96px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bob 1.6s ease-in-out infinite}
+.chest:nth-child(2){animation-delay:.2s}.chest:nth-child(3){animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.chest b{font-size:28px;color:var(--goldt);min-height:1.2em}
+.chest.open{animation:pop .5s;background:#fff}.chest.dim{opacity:.55;animation:none}
+.cbig{font-size:clamp(64px,12vw,120px);font-weight:700;color:var(--goldt);line-height:1}
+.cstars{font-size:56px;letter-spacing:8px;line-height:1.2}
+.cstars i{font-style:normal;color:#D5DAE4}.cstars i.on{color:var(--gold);animation:tpop .6s both}
+.crow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.crow div{padding:8px 20px;border-radius:18px;background:var(--tint);border:2px solid var(--line);font-size:max(22px,var(--t2));font-weight:700}
+.crow .up{background:#E9F7EE;border-color:#2E9358;color:#1F7A44}
+.csent{min-height:56px;font-size:max(22px,var(--t2));font-weight:700;margin:8px 0}
 .rlist{max-width:900px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
 .rlist div{padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:var(--t3)}
 .rlist span{font-size:36px;line-height:1}
@@ -191,15 +259,14 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
  .mt{margin:0}.ms{margin:0 0 12px}
  #mid .map{max-width:min(1000px,72vh);padding:8px}
  #mid .startbar,#refl .startbar{margin-top:16px}
- .bigsay{min-width:88px;min-height:88px;font-size:40px;margin:8px 0}
- .cq{font-size:var(--t2);margin:4px 0}
- .copt{min-height:clamp(96px,14vh,140px)}
- .copt i{font-size:clamp(40px,6vh,60px)}
- .cfb{margin-top:8px}
+ .bigsay{min-width:84px;min-height:84px;font-size:38px}
+ .cstem{min-height:88px}.cstem .pic{font-size:56px}
+ .copt{min-height:72px}
+ .crule div{padding:8px 16px}.crule{margin:8px auto}.ctitle{margin:0}
+ .cwok .pic{font-size:56px}.chests{margin:12px 0}
  .rlist div{padding:8px 16px}
  .think{padding:16px 24px;margin-bottom:16px}
 }
-#chal-s{overflow:hidden}
 /* 結果 */
 .warn{max-width:1100px;margin:8px auto 0;padding:16px 24px;border-radius:16px;background:var(--gold2);border:1px solid #E8D18A;font-size:var(--t2)}
 .warn b{color:var(--goldt)}
@@ -340,13 +407,13 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
  .go{min-height:60px;padding:8px 20px}
  #quiz .go{font-size:22px}
  .ghost{min-height:60px;padding:8px 16px}
- .copts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .bigsay{min-width:72px;min-height:72px;font-size:32px;margin:8px 0;box-shadow:0 0 0 6px var(--gold2)}
- .cq{font-size:20px;margin:0}
- .copt{min-height:84px;padding:4px}.copt i{font-size:36px}
- .cfb{margin-top:8px;min-height:0;font-size:18px}.cfb .w{font-size:24px}
- #chal-s .startbar{margin-top:8px!important}#chal-s .go{min-height:56px}
- .cnote{margin-top:8px}
+ .copts{gap:8px}.copt{min-height:72px;padding:4px 6px;font-size:22px}
+ .bigsay{min-width:72px;min-height:72px;font-size:32px;box-shadow:0 0 0 6px var(--gold2)}
+ .cstem{min-height:76px}.cstem .pic{font-size:48px}
+ .crule{grid-template-columns:minmax(0,1fr);gap:6px}.crule div{padding:6px 12px}.crule b{font-size:30px}
+ .crys i{width:34px;height:34px;font-size:18px}.crys{gap:4px}
+ #chal-s .go{min-height:56px}
+ .tyen{padding:2px 8px}
  .medal{font-size:64px}
  .rlist{gap:4px;margin-bottom:12px}.rlist div{padding:8px;gap:8px;font-size:16px;line-height:1.3}.rlist span{font-size:24px}
  .think{padding:12px 16px;font-size:20px;margin-bottom:12px}
@@ -439,12 +506,12 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
   <h2 id="h-six">六種興趣</h2>
   <p class="one">每個人六種興趣都有，只是多少不一樣。</p>
   <div class="g6">
-   <div class="card tc" style="--c:#D9692B"><span class="ti">🔧</span><span class="tf">實用型</span><span class="te">Realistic</span><span class="td">喜歡動手做、修東西</span></div>
-   <div class="card tc" style="--c:#2C6FC9"><span class="ti">🔬</span><span class="tf">研究型</span><span class="te">Investigative</span><span class="td">喜歡觀察、研究</span></div>
-   <div class="card tc" style="--c:#9A4FC4"><span class="ti">🎨</span><span class="tf">藝術型</span><span class="te">Artistic</span><span class="td">喜歡創作、表演</span></div>
-   <div class="card tc" style="--c:#2E9358"><span class="ti">🤝</span><span class="tf">社會型</span><span class="te">Social</span><span class="td">喜歡幫助、教別人</span></div>
-   <div class="card tc" style="--c:#CF3F55"><span class="ti">📣</span><span class="tf">企業型</span><span class="te">Enterprising</span><span class="td">喜歡帶領、說服別人</span></div>
-   <div class="card tc" style="--c:#14868A"><span class="ti">📋</span><span class="tf">事務型</span><span class="te">Conventional</span><span class="td">喜歡照步驟整理資料</span></div>
+   <div class="card tc" style="--c:#D9692B"><span class="ti">🔧</span><span class="tf">實用型</span><span class="te"><button type="button" class="tyen" data-ty="R" aria-label="聽 Realistic 的美式發音">Realistic<i>🔊</i></button></span><span class="td">喜歡動手做、修東西</span></div>
+   <div class="card tc" style="--c:#2C6FC9"><span class="ti">🔬</span><span class="tf">研究型</span><span class="te"><button type="button" class="tyen" data-ty="I" aria-label="聽 Investigative 的美式發音">Investigative<i>🔊</i></button></span><span class="td">喜歡觀察、研究</span></div>
+   <div class="card tc" style="--c:#9A4FC4"><span class="ti">🎨</span><span class="tf">藝術型</span><span class="te"><button type="button" class="tyen" data-ty="A" aria-label="聽 Artistic 的美式發音">Artistic<i>🔊</i></button></span><span class="td">喜歡創作、表演</span></div>
+   <div class="card tc" style="--c:#2E9358"><span class="ti">🤝</span><span class="tf">社會型</span><span class="te"><button type="button" class="tyen" data-ty="S" aria-label="聽 Social 的美式發音">Social<i>🔊</i></button></span><span class="td">喜歡幫助、教別人</span></div>
+   <div class="card tc" style="--c:#CF3F55"><span class="ti">📣</span><span class="tf">企業型</span><span class="te"><button type="button" class="tyen" data-ty="E" aria-label="聽 Enterprising 的美式發音">Enterprising<i>🔊</i></button></span><span class="td">喜歡帶領、說服別人</span></div>
+   <div class="card tc" style="--c:#14868A"><span class="ti">📋</span><span class="tf">事務型</span><span class="te"><button type="button" class="tyen" data-ty="C" aria-label="聽 Conventional 的美式發音">Conventional<i>🔊</i></button></span><span class="td">喜歡照步驟整理資料</span></div>
   </div>
  </section>
 
@@ -507,14 +574,51 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
  <div class="startbar"><button class="go gold" id="chal">⚡ 開始圖鑑挑戰 ▶</button></div>
 </section>
 
-<section class="scr cen" id="chal-s">
- <div class="chn" id="chn"></div>
- <div class="cq">⚡ 圖鑑挑戰：聽英文，選出正確的職業</div>
- <button class="bigsay" id="csay" aria-label="再聽一次英文">🔊</button>
- <div class="copts" id="copts"></div>
- <div class="cfb" id="cfb" aria-live="polite"></div>
- <div class="startbar" style="margin-top:16px"><button class="go" id="cnext" style="visibility:hidden">下一題 ▶</button></div>
- <p class="cnote">⚡ 圖鑑挑戰只練英文，<b>不算進興趣分數</b>。</p>
+<section class="scr cen" id="chal-s" data-p="intro">
+ <div class="cp cp-intro">
+  <div class="ctitle" id="cit"></div>
+  <div class="crule">
+   <div><b>⏱</b><span>每題 15 秒</span></div>
+   <div><b>⚡</b><span>愈快答對，分數愈高</span></div>
+   <div class="x2"><b>🔥</b><span>連對 3 題：分數 ✖2</span></div>
+   <div class="x2"><b>👑</b><span>第 7 題總複習：分數 ✖2</span></div>
+  </div>
+  <div class="cbest" id="cbest"></div>
+  <div class="clog" id="clog"></div>
+  <div class="startbar" style="margin-top:8px"><button class="go gold" id="cgo">▶ 開始挑戰</button></div>
+  <p class="cnote">⚡ 圖鑑挑戰只練英文，<b>不算進興趣分數</b>。</p>
+ </div>
+ <div class="cp cp-play">
+  <div class="chd"><span id="chn"></span><span class="chsc" id="chsc">⚡ <b id="cpts">0</b></span></div>
+  <div class="crys" id="crys"></div>
+  <div class="ctime" id="ctime"><i id="cbar"></i><b id="csec">15</b></div>
+  <div class="cban" id="cban"></div>
+  <div class="cq"><span class="en" id="cqe"></span><small id="cqz"></small></div>
+  <div class="cstem" id="cstem"></div>
+  <div class="copts" id="copts"></div>
+  <div class="cfb" id="cfb" aria-live="polite"></div>
+ </div>
+ <div class="cp cp-wrong" id="cw">
+  <div class="cwt" id="cwt"></div>
+  <div class="cwyou" id="cwyou"></div>
+  <div class="cwt">✅ 正確答案</div>
+  <div class="cwok" id="cwok"></div>
+  <div class="cwbar"><button class="cwsay" id="cwsay" aria-label="再聽一次正確答案">🔊</button><button class="go" id="cwnext" disabled>▶ 下一題</button></div>
+ </div>
+ <div class="cp cp-chest">
+  <div class="ctitle">🎁 選一個寶箱</div>
+  <div class="cbest" id="chwhy"></div>
+  <div class="chests" id="chests"></div>
+  <div class="startbar"><button class="go gold" id="chdone" style="visibility:hidden">▶ 看成績</button></div>
+ </div>
+ <div class="cp cp-res">
+  <div class="ctitle" id="crt"></div>
+  <div class="cbig" id="crp">0</div>
+  <div class="cstars" id="crs"></div>
+  <div class="crow" id="crow"></div>
+  <div class="csent" id="csent"></div>
+  <div class="startbar" style="margin-top:8px"><button class="go gold" id="cdone">▶ 繼續</button></div>
+ </div>
 </section>
 
 <section class="scr cen" id="refl">
@@ -562,7 +666,7 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
    <button class="b48 rp" id="replay">▶ 再看一次</button>
   </div>
   <div class="dex" id="dex">
-   <div class="dcolw" style="--c:#D9692B;--b:#FCEEE4"><div class="dcolh"><b>🔧 實用型</b><small>Realistic</small></div><div class="dcolb"><div class="dc" data-e="mechanic" role="button" tabindex="0" aria-label="mechanic 汽車技師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#D9692B;--b:#FCEEE4"><div class="dcolh"><b>🔧 實用型</b><small><button type="button" class="tyen" data-ty="R" aria-label="聽 Realistic 的美式發音">Realistic<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="mechanic" role="button" tabindex="0" aria-label="mechanic 汽車技師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🔧</span><span class="dce">m<span class="lv">e</span>ch<span class="lv">a</span>n<span class="lv">i</span>c</span><span class="dcz">汽車技師</span>
 <span class="dcb"><button class="b48 say1" data-e="mechanic" aria-label="聽 mechanic">🔊</button><button class="b48 sylb" data-e="mechanic">音節</button></span></div><div class="dc" data-e="firefighter" role="button" tabindex="0" aria-label="firefighter 消防員：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🚒</span><span class="dce">f<span class="lv">i</span>r<span class="lg">e</span>f<span class="lv">i</span><span class="lg">g</span><span class="lg">h</span>t<span class="lv">e</span>r</span><span class="dcz">消防員</span>
@@ -589,12 +693,12 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
 <span class="dcb"><button class="b48 say1" data-e="architect" aria-label="聽 architect">🔊</button><button class="b48 sylb" data-e="architect">音節</button></span></div><div class="dc" data-e="pilot" role="button" tabindex="0" aria-label="pilot 機師：看興趣成分"><span class="tie">同分</span><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">✈️</span><span class="dce">p<span class="lv">i</span>l<span class="lv">o</span>t</span><span class="dcz">機師</span>
 <span class="dcb"><button class="b48 say1" data-e="pilot" aria-label="聽 pilot">🔊</button><button class="b48 sylb" data-e="pilot">音節</button></span></div></div></div>
-   <div class="dcolw" style="--c:#2C6FC9;--b:#E6EFFA"><div class="dcolh"><b>🔬 研究型</b><small>Investigative</small></div><div class="dcolb"><div class="dc" data-e="veterinarian" role="button" tabindex="0" aria-label="veterinarian 獸醫：看興趣成分"><span class="tie">同分</span><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#2C6FC9;--b:#E6EFFA"><div class="dcolh"><b>🔬 研究型</b><small><button type="button" class="tyen" data-ty="I" aria-label="聽 Investigative 的美式發音">Investigative<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="veterinarian" role="button" tabindex="0" aria-label="veterinarian 獸醫：看興趣成分"><span class="tie">同分</span><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🐶</span><span class="dce">v<span class="lv">e</span>t<span class="lv">e</span>r<span class="lv">i</span>n<span class="lv">a</span>r<span class="lv">i</span><span class="lv">a</span>n</span><span class="dcz">獸醫</span>
 <span class="dcb"><button class="b48 say1" data-e="veterinarian" aria-label="聽 veterinarian">🔊</button><button class="b48 sylb" data-e="veterinarian">音節</button></span></div><div class="dc" data-e="game tester" role="button" tabindex="0" aria-label="game tester 遊戲試玩員：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🎮</span><span class="dce">g<span class="lv">a</span>m<span class="lg">e</span><span class="sp"> </span>t<span class="lv">e</span>st<span class="lv">e</span>r</span><span class="dcz">遊戲試玩員</span>
 <span class="dcb"><button class="b48 say1" data-e="game tester" aria-label="聽 game tester">🔊</button><button class="b48 sylb" data-e="game tester">音節</button></span></div></div></div>
-   <div class="dcolw" style="--c:#9A4FC4;--b:#F3E9F9"><div class="dcolh"><b>🎨 藝術型</b><small>Artistic</small></div><div class="dcolb"><div class="dc" data-e="actor" role="button" tabindex="0" aria-label="actor 演員：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#9A4FC4;--b:#F3E9F9"><div class="dcolh"><b>🎨 藝術型</b><small><button type="button" class="tyen" data-ty="A" aria-label="聽 Artistic 的美式發音">Artistic<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="actor" role="button" tabindex="0" aria-label="actor 演員：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🎭</span><span class="dce"><span class="lv">a</span>ct<span class="lv">o</span>r</span><span class="dcz">演員</span>
 <span class="dcb"><button class="b48 say1" data-e="actor" aria-label="聽 actor">🔊</button><button class="b48 sylb" data-e="actor">音節</button></span></div><div class="dc" data-e="entertainer" role="button" tabindex="0" aria-label="entertainer 演藝人員：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🎭</span><span class="dce"><span class="lv">e</span>nt<span class="lv">e</span>rt<span class="lv">a</span><span class="lv">i</span>n<span class="lv">e</span>r</span><span class="dcz">演藝人員</span>
@@ -607,7 +711,7 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
 <span class="dcb"><button class="b48 say1" data-e="singer" aria-label="聽 singer">🔊</button><button class="b48 sylb" data-e="singer">音節</button></span></div><div class="dc" data-e="DJ" role="button" tabindex="0" aria-label="DJ DJ（放音樂的人）：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🎧</span><span class="dce">DJ</span><span class="dcz">DJ（放音樂的人）</span>
 <span class="dcb"><button class="b48 say1" data-e="DJ" aria-label="聽 DJ">🔊</button><button class="b48 sylb" data-e="DJ">音節</button></span></div></div></div>
-   <div class="dcolw" style="--c:#2E9358;--b:#E5F4EA"><div class="dcolh"><b>🤝 社會型</b><small>Social</small></div><div class="dcolb"><div class="dc" data-e="teacher" role="button" tabindex="0" aria-label="teacher 老師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#2E9358;--b:#E5F4EA"><div class="dcolh"><b>🤝 社會型</b><small><button type="button" class="tyen" data-ty="S" aria-label="聽 Social 的美式發音">Social<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="teacher" role="button" tabindex="0" aria-label="teacher 老師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🧑‍🏫</span><span class="dce">t<span class="lv">e</span><span class="lv">a</span>ch<span class="lv">e</span>r</span><span class="dcz">老師</span>
 <span class="dcb"><button class="b48 say1" data-e="teacher" aria-label="聽 teacher">🔊</button><button class="b48 sylb" data-e="teacher">音節</button></span></div><div class="dc" data-e="counselor" role="button" tabindex="0" aria-label="counselor 心理諮商師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🧠</span><span class="dce">c<span class="lv">o</span><span class="lv">u</span>ns<span class="lv">e</span>l<span class="lv">o</span>r</span><span class="dcz">心理諮商師</span>
@@ -620,7 +724,7 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
 <span class="dcb"><button class="b48 say1" data-e="nurse" aria-label="聽 nurse">🔊</button><button class="b48 sylb" data-e="nurse">音節</button></span></div><div class="dc" data-e="tour guide" role="button" tabindex="0" aria-label="tour guide 導遊：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🧭</span><span class="dce">t<span class="lv">o</span><span class="lv">u</span>r<span class="sp"> </span>g<span class="lg">u</span><span class="lv">i</span>d<span class="lg">e</span></span><span class="dcz">導遊</span>
 <span class="dcb"><button class="b48 say1" data-e="tour guide" aria-label="聽 tour guide">🔊</button><button class="b48 sylb" data-e="tour guide">音節</button></span></div></div></div>
-   <div class="dcolw" style="--c:#CF3F55;--b:#FBE8EB"><div class="dcolh"><b>📣 企業型</b><small>Enterprising</small></div><div class="dcolb"><div class="dc" data-e="business manager" role="button" tabindex="0" aria-label="business manager 企業經理：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#CF3F55;--b:#FBE8EB"><div class="dcolh"><b>📣 企業型</b><small><button type="button" class="tyen" data-ty="E" aria-label="聽 Enterprising 的美式發音">Enterprising<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="business manager" role="button" tabindex="0" aria-label="business manager 企業經理：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">💼</span><span class="dce">b<span class="lv">u</span>s<span class="lg">i</span>n<span class="lv">e</span>ss<span class="sp"> </span>m<span class="lv">a</span>n<span class="lv">a</span>g<span class="lv">e</span>r</span><span class="dcz">企業經理</span>
 <span class="dcb"><button class="b48 say1" data-e="business manager" aria-label="聽 business manager">🔊</button><button class="b48 sylb" data-e="business manager">音節</button></span></div><div class="dc" data-e="real estate agent" role="button" tabindex="0" aria-label="real estate agent 房仲：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🏠</span><span class="dce">r<span class="lv">e</span><span class="lv">a</span>l<span class="sp"> </span><span class="lv">e</span>st<span class="lv">a</span>t<span class="lg">e</span><span class="sp"> </span><span class="lv">a</span>g<span class="lv">e</span>nt</span><span class="dcz">房仲</span>
@@ -629,7 +733,7 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
 <span class="dcb"><button class="b48 say1" data-e="lawyer" aria-label="聽 lawyer">🔊</button><button class="b48 sylb" data-e="lawyer">音節</button></span></div><div class="dc" data-e="chef" role="button" tabindex="0" aria-label="chef 廚師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">🧑‍🍳</span><span class="dce">ch<span class="lv">e</span>f</span><span class="dcz">廚師</span>
 <span class="dcb"><button class="b48 say1" data-e="chef" aria-label="聽 chef">🔊</button><button class="b48 sylb" data-e="chef">音節</button></span></div></div></div>
-   <div class="dcolw" style="--c:#14868A;--b:#E1F3F3"><div class="dcolh"><b>📋 事務型</b><small>Conventional</small></div><div class="dcolb"><div class="dc" data-e="programmer" role="button" tabindex="0" aria-label="programmer 程式設計師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
+   <div class="dcolw" style="--c:#14868A;--b:#E1F3F3"><div class="dcolh"><b>📋 事務型</b><small><button type="button" class="tyen" data-ty="C" aria-label="聽 Conventional 的美式發音">Conventional<i>🔊</i></button></small></div><div class="dcolb"><div class="dc" data-e="programmer" role="button" tabindex="0" aria-label="programmer 程式設計師：看興趣成分"><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">💻</span><span class="dce">pr<span class="lv">o</span>gr<span class="lv">a</span>mm<span class="lv">e</span>r</span><span class="dcz">程式設計師</span>
 <span class="dcb"><button class="b48 say1" data-e="programmer" aria-label="聽 programmer">🔊</button><button class="b48 sylb" data-e="programmer">音節</button></span></div><div class="dc" data-e="pilot" role="button" tabindex="0" aria-label="pilot 機師：看興趣成分"><span class="tie">同分</span><span class="got" aria-hidden="true">🔓</span>
 <span class="dci">✈️</span><span class="dce">p<span class="lv">i</span>l<span class="lv">o</span>t</span><span class="dcz">機師</span>
@@ -676,12 +780,12 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
  </tbody></table></div>
  <h4>六種興趣：網頁的說法 ↔ O*NET 定義</h4>
  <div class="tw"><table><thead><tr><th>型</th><th>網頁的說法</th><th>O*NET 原文</th></tr></thead><tbody>
-<tr><td>🔧 實用型 Realistic</td><td>喜歡動手做、修東西</td><td>“Work involves designing, building, or repairing of equipment, materials, or structures, engaging in physical activity, or working outdoors. Realistic occupations are often associated with engineering, mechanics and electronics, construction, woodworking, transportation, machine operation, agriculture, animal services, physical or manual labor, athletics, or protective services.”</td></tr>
-<tr><td>🔬 研究型 Investigative</td><td>喜歡觀察、研究</td><td>“Work involves studying and researching non-living objects, living organisms, disease or other forms of impairment, or human behavior. Investigative occupations are often associated with physical, life, medical, or social sciences, and can be found in the fields of humanities, mathematics/statistics, information technology, or health care service.”</td></tr>
-<tr><td>🎨 藝術型 Artistic</td><td>喜歡創作、表演</td><td>“Work involves creating original visual artwork, performances, written works, food, or music for a variety of media, or applying artistic principles to the design of various objects and materials. Artistic occupations are often associated with visual arts, applied arts and design, performing arts, music, creative writing, media, or culinary art.”</td></tr>
-<tr><td>🤝 社會型 Social</td><td>喜歡幫助、教別人</td><td>“Work involves helping, teaching, advising, assisting, or providing service to others. Social occupations are often associated with social, health care, personal service, teaching/education, or religious activities.”</td></tr>
-<tr><td>📣 企業型 Enterprising</td><td>喜歡帶領、說服別人</td><td>“Work involves managing, negotiating, marketing, or selling, typically in a business setting, or leading or advising people in political and legal situations. Enterprising occupations are often associated with business initiatives, sales, marketing/advertising, finance, management/administration, professional advising, public speaking, politics, or law.”</td></tr>
-<tr><td>📋 事務型 Conventional</td><td>喜歡照步驟整理資料</td><td>“Work involves following procedures and regulations to organize information or data, typically in a business setting. Conventional occupations are often associated with office work, accounting, mathematics/statistics, information technology, finance, or human resources.”</td></tr>
+<tr><td>🔧 實用型 <button type="button" class="tyen" data-ty="R" aria-label="聽 Realistic 的美式發音">Realistic<i>🔊</i></button></td><td>喜歡動手做、修東西</td><td>“Work involves designing, building, or repairing of equipment, materials, or structures, engaging in physical activity, or working outdoors. Realistic occupations are often associated with engineering, mechanics and electronics, construction, woodworking, transportation, machine operation, agriculture, animal services, physical or manual labor, athletics, or protective services.”</td></tr>
+<tr><td>🔬 研究型 <button type="button" class="tyen" data-ty="I" aria-label="聽 Investigative 的美式發音">Investigative<i>🔊</i></button></td><td>喜歡觀察、研究</td><td>“Work involves studying and researching non-living objects, living organisms, disease or other forms of impairment, or human behavior. Investigative occupations are often associated with physical, life, medical, or social sciences, and can be found in the fields of humanities, mathematics/statistics, information technology, or health care service.”</td></tr>
+<tr><td>🎨 藝術型 <button type="button" class="tyen" data-ty="A" aria-label="聽 Artistic 的美式發音">Artistic<i>🔊</i></button></td><td>喜歡創作、表演</td><td>“Work involves creating original visual artwork, performances, written works, food, or music for a variety of media, or applying artistic principles to the design of various objects and materials. Artistic occupations are often associated with visual arts, applied arts and design, performing arts, music, creative writing, media, or culinary art.”</td></tr>
+<tr><td>🤝 社會型 <button type="button" class="tyen" data-ty="S" aria-label="聽 Social 的美式發音">Social<i>🔊</i></button></td><td>喜歡幫助、教別人</td><td>“Work involves helping, teaching, advising, assisting, or providing service to others. Social occupations are often associated with social, health care, personal service, teaching/education, or religious activities.”</td></tr>
+<tr><td>📣 企業型 <button type="button" class="tyen" data-ty="E" aria-label="聽 Enterprising 的美式發音">Enterprising<i>🔊</i></button></td><td>喜歡帶領、說服別人</td><td>“Work involves managing, negotiating, marketing, or selling, typically in a business setting, or leading or advising people in political and legal situations. Enterprising occupations are often associated with business initiatives, sales, marketing/advertising, finance, management/administration, professional advising, public speaking, politics, or law.”</td></tr>
+<tr><td>📋 事務型 <button type="button" class="tyen" data-ty="C" aria-label="聽 Conventional 的美式發音">Conventional<i>🔊</i></button></td><td>喜歡照步驟整理資料</td><td>“Work involves following procedures and regulations to organize information or data, typically in a business setting. Conventional occupations are often associated with office work, accounting, mathematics/statistics, information technology, finance, or human resources.”</td></tr>
  </tbody></table></div>
  <h4>30 題：題目 ↔ O*NET 工作內容原文</h4>
  <div class="tw"><table><thead><tr><th>#</th><th>型</th><th>題目</th><th>職業</th><th>O*NET 工作內容（原文）</th><th>這一型的興趣分數</th></tr></thead><tbody>
@@ -836,6 +940,9 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="pe"><div class="panel" id="panel"></div></div>
 <div class="fx" id="fx"></div>
 <script src="audio/syl/aud.js"></script>
+<script src="audio/v/aud.js"></script>
+<script src="score-url.js"></script>
+<script src="_score_game.js"></script>
 <script>
 const TY={"R":{"ic":"🔧","f":"實用型","en":"Realistic","d":"喜歡動手做、修東西","act":"動手做、修東西","c":"#D9692B","bg":"#FCEEE4"},"I":{"ic":"🔬","f":"研究型","en":"Investigative","d":"喜歡觀察、研究","act":"觀察、研究","c":"#2C6FC9","bg":"#E6EFFA"},"A":{"ic":"🎨","f":"藝術型","en":"Artistic","d":"喜歡創作、表演","act":"創作、表演","c":"#9A4FC4","bg":"#F3E9F9"},"S":{"ic":"🤝","f":"社會型","en":"Social","d":"喜歡幫助、教別人","act":"幫助、教別人","c":"#2E9358","bg":"#E5F4EA"},"E":{"ic":"📣","f":"企業型","en":"Enterprising","d":"喜歡帶領、說服別人","act":"帶領、說服別人","c":"#CF3F55","bg":"#FBE8EB"},"C":{"ic":"📋","f":"事務型","en":"Conventional","d":"喜歡照步驟整理資料","act":"照步驟整理資料","c":"#14868A","bg":"#E1F3F3"}};
 const ORDER='RIASEC';
@@ -923,12 +1030,12 @@ var SA=(function(){
 
 const QN=26;
 const $=id=>document.getElementById(id);
-let ans=[],cur=0,heard=[],unlocked=new Set(),lvl=0,chq=[],chk=0,chOk=0,lockT=0;
+let ans=[],cur=0,heard=[],unlocked=new Set(),lvl=0,chk=0,chOk=0,lockT=0;
 /* ---- 聲音 ---- */
 let sayTok=0;
 function speak(t,n,done){n=n||1;const tok=++sayTok;let fin=false;const end=()=>{if(fin||tok!==sayTok)return;fin=true;if(done)done()};
  try{const ss=window.speechSynthesis;ss.cancel();for(let k=0;k<n;k++){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(k===n-1){u.onend=end;u.onerror=end}ss.speak(u)}}catch(e){setTimeout(end,10)}}
-function stop(){sayTok++;try{speechSynthesis.cancel()}catch(e){}}
+let stop=function(){sayTok++;try{speechSynthesis.cancel()}catch(e){}}
 /* 2026/12/17 使用者：音效全部刪除（英文發音照常）*/
 function tone(){}
 const sfx={ok:()=>tone([660,880,1320],.18,'triangle'),no:()=>tone([220,180],.22,'square',.06),pop:()=>tone([520,780],.12,'triangle',.12),clap:()=>tone([180],.08,'square',.08),snip:()=>tone([1400,900],.06,'square',.06),lvl:()=>tone([523,659,784,1047],.2,'triangle')};
@@ -1007,23 +1114,88 @@ function mid(k){lvl=k;stop();
  confetti();sfx.lvl();
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function lvlJobs(k){return [...new Set(ITEMS.slice((k-1)*6,k*6).map(i=>i.e))]}
-function chal(){chq=shuffle(lvlJobs(lvl)).slice(0,3);chk=0;chOk=0;show('chal-s');chRender()}
-function chRender(){const e=chq[chk];
- $('chn').textContent='第 '+lvl+' 站的圖鑑挑戰・第 '+(chk+1)+' / 3 題';
- $('copts').innerHTML=shuffle(lvlJobs(lvl)).map(x=>'<button class="copt" data-e="'+x+'"'+(x===e?' data-ok="1"':'')+'><i>'+WD[x][2]+'</i><span>'+WD[x][1]+'</span></button>').join('');
- $('cfb').innerHTML='';$('cnext').style.visibility='hidden';
- setTimeout(()=>sayC(),300)}
-function sayC(){const b=$('csay');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');speak(chq[chk],1)}
-function chPick(btn){const e=chq[chk];if($('cnext').style.visibility==='visible')return;
- document.querySelectorAll('.copt').forEach(b=>b.disabled=true);
- if(btn.dataset.e===e){chOk++;btn.classList.add('ok');sfx.ok();$('cfb').innerHTML='🎉 答對了！<span class="w">'+colorWord(e)+'</span>'}
- else{btn.classList.add('no');sfx.no();document.querySelector('.copt[data-ok]').classList.add('ans');
-  $('cfb').innerHTML='看清楚：正確答案是 '+WD[e][2]+' '+WD[e][1]+'<span class="w">'+colorWord(e)+'</span>';setTimeout(()=>speak(e,1),500)}
- $('cnext').textContent=chk<2?'下一題 ▶':'完成挑戰 ▶';$('cnext').style.visibility='visible'}
-function chNext(){if(chk<2){chk++;chRender();return}refl()}
+function lvlJobs(k){return STN[k-1]}
+function tyEn(t){return '<button type="button" class="tyen" data-ty="'+t+'" aria-label="聽 '+TY[t].en+' 的美式發音">'+TY[t].en+'<i>🔊</i></button>'}
+/* ══ ⚡ 圖鑑挑戰（2026-12-17 老師四-2 (2) B、C）══
+   B：這一站解鎖的每一個職業都出一題（不到 6 個字 ➜ 用另一種題型再考一次，湊滿 6 題）；第 7 題 ＝ 👑 總複習（第 1 站複習本站；第 2 站起複習走過的每一站，以前答錯的字先出）
+   C：每題 15 秒；答對 100 ＋ 速度（剩幾秒 ÷ 15 × 900）＋ 連對 × 20；🔥 連對 3 題起 ✖2；👑 第 7 題 ✖2；🎁 寶箱只有好事。速度分只是遊戲積分，正確率只看對錯。
+   題型 0 ＝ 🎧 聽英文選字；題型 1 ＝ 看圖和中文選英文。選項全英文；錯的選項 ＝ 長得最像的字（SIM），「其實也算對」的不放（ALSO）。 */
+const STN=[["mechanic","veterinarian","painter","teacher","business manager","programmer"],["baker","game tester","designer","nurse","lawyer","flight attendant"],["firefighter","doctor","singer","counselor","real estate agent","police officer"],["professional athlete","mechanical engineer","actor","tour guide","chef","programmer"],["hairstylist","psychologist","DJ","doctor","business manager"]],SIM={"doctor":["actor","designer","content creator","counselor","DJ"],"professional athlete":["police officer","programmer","painter","pilot","psychologist"],"YouTuber":["programmer","entertainer","lawyer","engineer","teacher"],"lawyer":["baker","teacher","painter","singer","programmer"],"actor":["doctor","architect","content creator","counselor","teacher"],"programmer":["painter","police officer","entertainer","YouTuber","lawyer"],"veterinarian":["entertainer","engineer","teacher","designer","mechanic"],"police officer":["painter","programmer","professional athlete","computer engineer","mechanical engineer"],"engineer":["entertainer","esports player","painter","singer","influencer"],"content creator":["counselor","computer engineer","doctor","actor","chef"],"esports player":["entertainer","engineer","business manager","lawyer","computer engineer"],"teacher":["entertainer","lawyer","baker","designer","firefighter"],"business manager":["baker","esports player","singer","police officer","game tester"],"game tester":["firefighter","painter","computer engineer","police officer","business manager"],"pilot":["psychologist","painter","programmer","police officer","professional athlete"],"influencer":["engineer","lawyer","teacher","painter","designer"],"counselor":["content creator","chef","doctor","computer engineer","actor"],"firefighter":["painter","designer","teacher","game tester","singer"],"entertainer":["engineer","esports player","designer","teacher","programmer"],"baker":["business manager","lawyer","teacher","painter","singer"],"nurse":["counselor","influencer","entertainer","YouTuber","engineer"],"tour guide":["teacher","computer engineer","police officer","esports player","game tester"],"psychologist":["pilot","hairstylist","programmer","painter","police officer"],"painter":["programmer","police officer","singer","firefighter","engineer"],"designer":["entertainer","singer","firefighter","doctor","engineer"],"flight attendant":["firefighter","real estate agent","mechanical engineer","game tester","computer engineer"],"singer":["painter","engineer","designer","business manager","firefighter"],"mechanic":["mechanical engineer","architect","entertainer","veterinarian","teacher"],"computer engineer":["mechanical engineer","content creator","police officer","game tester","counselor"],"real estate agent":["flight attendant","business manager","game tester","entertainer","veterinarian"],"hairstylist":["psychologist","pilot","painter","architect","lawyer"],"architect":["actor","mechanic","chef","firefighter","hairstylist"],"DJ":["doctor","designer","YouTuber","lawyer","actor"],"mechanical engineer":["computer engineer","mechanic","police officer","esports player","business manager"],"chef":["counselor","content creator","computer engineer","teacher","architect"]},WZ={"professional athlete":[["professional","職業的"],["athlete","運動員"]],"police officer":[["police","警察"],["officer","人員"]],"content creator":[["content","內容"],["creator","創作者"]],"esports player":[["esports","電競"],["player","選手"]],"business manager":[["business","企業"],["manager","經理"]],"game tester":[["game","遊戲"],["tester","試玩員"]],"tour guide":[["tour","旅遊"],["guide","帶路的人"]],"flight attendant":[["flight","班機"],["attendant","服務員"]],"computer engineer":[["computer","電腦"],["engineer","工程師"]],"real estate agent":[["real estate","房地產"],["agent","仲介"]],"mechanical engineer":[["mechanical","機械的"],["engineer","工程師"]]},ALLW=["doctor","professional athlete","YouTuber","lawyer","actor","programmer","veterinarian","police officer","engineer","content creator","esports player","teacher","business manager","game tester","pilot","influencer","counselor","firefighter","entertainer","baker","nurse","tour guide","psychologist","painter","designer","flight attendant","singer","mechanic","computer engineer","real estate agent","hairstylist","architect","DJ","mechanical engineer","chef"],ALSO=[["engineer","mechanical engineer"],["engineer","computer engineer"],["computer engineer","programmer"],["entertainer","singer"],["entertainer","actor"],["entertainer","DJ"],["professional athlete","esports player"],["content creator","YouTuber"],["content creator","influencer"],["YouTuber","influencer"],["doctor","veterinarian"],["doctor","nurse"],["counselor","psychologist"],["chef","baker"],["game tester","esports player"],["designer","painter"],["game tester","programmer"],["designer","architect"]];
+const CT=15;
+let chQs=[],chPts=0,chStreak=0,chLog=[],chT0=0,chTm=0,chOpen=false,chBonus=0,chSecAll=0,chSent=false,chDemo=false,chEnd=false;
+function lsGet(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsPut(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function also(a,b){return ALSO.some(g=>g.indexOf(a)>-1&&g.indexOf(b)>-1)}
+/* 錄好的聲音（audio/syl 的整個字、audio/v 的六種型）；沒有或放不出來 ➜ 裝置語音 */
+let chAu=null;
+function playFile(src,fallback,n,done){stop();const tok=sayTok;let fin=false,left=n||1;const end=()=>{if(fin||tok!==sayTok)return;fin=true;clearTimeout(st);if(done)done()};const st=setTimeout(end,(n||1)*3500+1500);
+ const fb=()=>{if(tok!==sayTok)return;speak(fallback,left,end)};
+ try{if(!chAu)chAu=new Audio();chAu.onended=()=>{if(tok!==sayTok)return;if(--left>0){setTimeout(()=>{if(tok===sayTok){chAu.currentTime=0;chAu.play().catch(fb)}},350)}else end()};chAu.onerror=fb;chAu.src=src;const p=chAu.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}
+const stop0=stop;stop=function(){stop0();try{if(chAu){chAu.onended=null;chAu.onerror=null;chAu.pause()}}catch(e){}};
+function sayW(e,n,done){const A=(window.SYLAUD||{})['word '+e.toLowerCase()];if(A)playFile('audio/syl/'+A[0],e,n,done);else{stop();speak(e,n,done)}}
+function sayTy(t,el){const A=(window.VAUD||{})['ty '+t];document.querySelectorAll('.tyen.on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');const off=()=>{if(el)el.classList.remove('on')};
+ if(A)playFile('audio/v/'+A[0],TY[t].en,1,off);else{stop();speak(TY[t].en,1,off)}}
+function chMake(k){const ws=shuffle(STN[k-1]),qs=ws.map((e,i)=>({e,t:i%2}));let n=0;
+ while(qs.length<6){const e=ws[n++%ws.length];qs.push({e,t:1-qs.filter(q=>q.e===e)[0].t,again:1})}
+ const pool=[...new Set(STN.slice(0,k).reduce((a,b)=>a.concat(b),[]))],old=k>1?[...new Set(STN.slice(0,k-1).reduce((a,b)=>a.concat(b),[]))]:pool,miss=lsGet('jobq_miss',[]).filter(e=>pool.indexOf(e)>-1);
+ const be=miss.length?miss[miss.length-1]:shuffle(old)[0];
+ qs.push({e:be,t:Math.random()<.5?0:1,boss:1,pool});
+ qs.forEach(q=>{let c=SIM[q.e].slice();if(q.boss){const inP=c.filter(x=>q.pool.indexOf(x)>-1),more=shuffle(q.pool.filter(x=>x!==q.e&&inP.indexOf(x)<0&&!also(x,q.e)));c=inP.concat(more).slice(0,5)}
+  q.o=shuffle([q.e].concat(shuffle(c).slice(0,3)))});
+ return qs}
+function chal(){chEnd=false;chk=0;chOk=0;chPts=0;chStreak=0;chLog=[];chBonus=0;chSecAll=0;chSent=false;chQs=chMake(lvl);show('chal-s');chPanel('intro');
+ $('cit').textContent='⚡ 圖鑑挑戰・第 '+lvl+' 站（7 題）';const b=lsGet('jobq_best',{})[lvl];
+ $('cbest').textContent=b?'🏁 你的最高紀錄：'+b.p+' 分・答對 '+b.ok+' / 7':'🏁 第一次挑戰：留下你的紀錄！';SCGM.mount($('clog'))}
+function chPanel(p){$('chal-s').dataset.p=p;window.scrollTo(0,0)}
+function chGo(){chPanel('play');chRender()}
+function chMult(){return (chStreak>=3?2:1)*(chQs[chk].boss?2:1)}
+function chRender(){const q=chQs[chk],e=q.e;chOpen=true;
+ $('chn').textContent='第 '+lvl+' 站・第 '+(chk+1)+' / 7 題';$('cpts').textContent=chPts;
+ $('crys').innerHTML=chQs.map((x,i)=>'<i class="'+(chLog[i]?(chLog[i][0]?'ok':'no'):i===chk?'now':'')+(x.boss?' boss':'')+'">'+(x.boss?'👑':chLog[i]?(chLog[i][0]?'✔':'✖'):i+1)+'</i>').join('');
+ $('cban').innerHTML=(q.boss?'<span>👑 總複習 ✖2</span>':'')+(chStreak>=3?'<span class="fv">🔥 連對 '+chStreak+' 題 ✖2</span>':chStreak>0?'<span>🔥 連對 '+chStreak+'</span>':'');
+ $('chal-s').classList.toggle('fever',chStreak>=3);
+ $('cqe').textContent=q.t===0?'🎧 Listen. Which job is it?':'Which job is this?';$('cqz').textContent=q.t===0?'聽一聽，是哪一個職業？':'這是哪一個職業？';
+ $('cstem').innerHTML=q.t===0?'<button class="bigsay" id="csay" aria-label="再聽一次英文">🔊</button>':'<span class="pic">'+WD[e][2]+'</span><span class="pz">'+WD[e][1]+'</span>';
+ $('copts').innerHTML=q.o.map(x=>'<button class="copt" data-e="'+x+'"'+(x===e?' data-ok="1"':'')+'>'+x+'</button>').join('');
+ $('cfb').innerHTML='';$('cbar').style.width='100%';$('csec').textContent=CT;$('ctime').classList.remove('low');
+ clearInterval(chTm);chT0=0;const my=chk;
+ setTimeout(()=>{if(my!==chk||!chOpen)return;if(q.t===0)sayC();chT0=Date.now();chTm=setInterval(chTick,100)},350)}
+function chTick(){const left=Math.max(0,CT-(Date.now()-chT0)/1000);$('cbar').style.width=(left/CT*100)+'%';$('csec').textContent=Math.ceil(left);$('ctime').classList.toggle('low',left<=5);if(left<=0)chAns(null)}
+function sayC(){const b=$('csay');if(b){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}sayW(chQs[chk].e,1)}
+function chPick(btn){chAns(btn)}
+function chAns(btn){if(!chOpen)return;chOpen=false;clearInterval(chTm);const q=chQs[chk],e=q.e,sec=chT0?Math.min(CT,(Date.now()-chT0)/1000):0,left=CT-sec,ok=!!btn&&btn.dataset.e===e;
+ document.querySelectorAll('.copt').forEach(b=>b.disabled=true);chSecAll+=sec;
+ chLog[chk]=[ok?1:0,!btn?-1:ok?0:1,Math.round(sec*10)/10,btn&&sec<1?1:0,ok?Math.round(left/CT*1000)/1000:0,ALLW.indexOf(e)*2+q.t];
+ let miss=lsGet('jobq_miss',[]).filter(x=>x!==e);
+ if(ok){chOk++;chStreak++;const sp=Math.round(left/CT*900),st=chStreak*20,m=chMult(),add=(100+sp+st)*m;chPts+=add;btn.classList.add('ok');lsPut('jobq_miss',miss);
+  $('cfb').innerHTML='<span>✅ 答對</span><span class="eq">100</span>＋<span class="eq">⚡ 速度 '+sp+'</span>＋<span class="eq">🔥 連對 '+st+'</span>'+(m>1?'<span class="eq">✖'+m+'</span>':'')+'<span class="sum">＝ ＋'+add+'</span>';
+  $('cpts').textContent=chPts;const c=$('chsc');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const cr=$('crys').children[chk];cr.className='ok'+(q.boss?' boss':'');if(!q.boss)cr.textContent='✔';
+  sayW(e,1);const my=chk;setTimeout(()=>{if(my===chk&&$('chal-s').dataset.p==='play'&&$('chal-s').classList.contains('on'))chNext()},1500)}
+ else{chStreak=0;miss.push(e);lsPut('jobq_miss',miss.slice(-40));if(btn)btn.classList.add('no');setTimeout(()=>chWrong(btn?btn.dataset.e:null),btn?450:50)}}
+function tokHTML(e){return (WZ[e]||[[e,WD[e][1]]]).map(p=>'<span class="tk"><b>'+p[0]+'</b><small>'+p[1]+'</small></span>').join('')}
+function chWrong(pick){const e=chQs[chk].e;chPanel('wrong');$('chal-s').classList.remove('fever');
+ $('cwt').textContent=pick?'👀 看清楚，再記一次':'⏰ 時間到！看清楚，再記一次';
+ $('cwyou').innerHTML=pick?'你選的：<s>'+pick+' ✖</s> ＝ '+WD[pick][2]+' '+WD[pick][1]:'';
+ $('cwok').innerHTML='<span class="pic">'+WD[e][2]+'</span>'+tokHTML(e)+(WZ[e]?'<span class="tk"><b>＝</b><small>&nbsp;</small></span><span class="tk"><b style="font-family:inherit">'+WD[e][1]+'</b><small>整個意思</small></span>':'');
+ const n=$('cwnext');n.disabled=true;n.textContent=chk<6?'▶ 下一題':'▶ 完成挑戰';const my=chk;sayW(e,2,()=>{if(my===chk)n.disabled=false})}
+function chNext(){stop();if(chk<6){chk++;chPanel('play');chRender();return}if(chEnd)return;chEnd=true;chFin()}
+function chFin(){$('chal-s').classList.remove('fever');
+ if(chOk>=4){chPanel('chest');$('chwhy').textContent='答對 '+chOk+' 題，送你一個寶箱（只有好事）';const v=shuffle([100,200,300]);
+  $('chests').innerHTML=v.map(x=>'<button class="chest" data-v="'+x+'" aria-label="寶箱">🎁<b></b></button>').join('');$('chdone').style.visibility='hidden'}
+ else chRes()}
+function chChest(b){if(chBonus)return;chBonus=+b.dataset.v;chPts+=chBonus;document.querySelectorAll('.chest').forEach(x=>{x.disabled=true;x.classList.add(x===b?'open':'dim');x.firstChild.textContent=x===b?'💎':'📦';x.querySelector('b').textContent='＋'+x.dataset.v});
+ $('chwhy').textContent='💎 多拿 ＋'+chBonus+' 分！';$('chdone').style.visibility='visible'}
+function chSend(){if(chSent||!SCGM.id())return chSent;chSent=SCGM.send({set:'gm_job-qz'+lvl,name:'職業單字・⚡ 圖鑑挑戰 第 '+lvl+' 站',m:'g',qs:chLog,raw:chPts,sec:chSecAll});return chSent}
+function chRes(){chPanel('res');const B=lsGet('jobq_best',{}),old=B[lvl]||null,stars=chOk>=7?3:chOk>=5?2:chOk>=3?1:0,tot=SCGM.pts(chPts);
+ $('crt').textContent=chOk===7?'🏆 全對！第 '+lvl+' 站完美通過':'⚡ 第 '+lvl+' 站挑戰完成';$('crp').textContent=chPts;
+ $('crs').innerHTML=[1,2,3].map(i=>'<i'+(i<=stars?' class="on" style="animation-delay:'+(i*.25)+'s"':'')+'>★</i>').join('');
+ $('crow').innerHTML='<div>✔ 答對 '+chOk+' / 7</div>'+(old?'<div class="'+(chPts>old.p?'up':'')+'">上一次最高 '+old.p+' ➜ 這一次 '+chPts+(chPts>old.p?' ⬆ 新紀錄':'')+'</div>':'<div class="up">🏁 第一次紀錄</div>')+'<div>⚡ 個人積分 '+tot+'</div>';
+ if(!old||chPts>old.p){B[lvl]={p:chPts,ok:chOk,s:stars};lsPut('jobq_best',B)}
+ chSentPaint();if(chOk===7)confetti()}
+function chSentPaint(){const el=$('csent');if(!SCGM.on()){el.textContent='';return}
+ if(chSend())el.textContent='✅ 成績已經記下來，送給老師了';else{el.innerHTML='<button class="scgm" id="clater">🔑 登入，把這次成績送給老師</button>';$('clater').onclick=()=>SCGM.login(chSentPaint)}}
 function refl(){show('refl');
- $('rscore').textContent='⚡ 圖鑑挑戰答對 '+chOk+' / 3 題'+(chOk===3?'，太厲害了！':'，下一站再挑戰！');
+ $('rscore').textContent='⚡ 圖鑑挑戰答對 '+chOk+' / 7 題・'+chPts+' 分'+(chOk===7?'，太厲害了！':'，下一站再挑戰！');
  $('rlist').innerHTML=ITEMS.slice((lvl-1)*6,lvl*6).map(i=>'<div class="card"><span>'+i.ic+'</span>'+i.zh+'</div>').join('');
  $('cont').textContent=lvl<5?'⛵ 前往第 '+(lvl+1)+' 站 ▶':'🧭 打開我的興趣羅盤 ▶'}
 function cont(){if(lvl>=5){result();return}cur=lvl*6;show('quiz');render()}
@@ -1031,7 +1203,7 @@ function cont(){if(lvl>=5){result();return}cur=lvl*6;show('quiz');render()}
 function score(){const s={};for(const t of ORDER)s[t]=0;ITEMS.forEach((it,i)=>s[it.t]+=ans[i]||0);return s}
 function tile(e){const w=WD[e];return '<button class="jt" data-e="'+e+'"><span class="ji">'+w[2]+'</span><span class="je en">'+colorWord(e)+'</span><span class="jz">'+w[1]+'</span></button>'}
 function group(t,open){const y=TY[t],st='--c:'+y.c+';--b:'+y.bg;
- const head=y.ic+' '+y.f+' <small>'+y.en+'</small>';
+ const head=y.ic+' '+y.f+' <small>'+tyEn(t)+'</small>';
  return open?'<section class="tg" style="'+st+'" data-t="'+t+'"><h3>'+head+'</h3><p>'+y.d+'。可以去認識這些職業：</p><div class="jg">'+JOBS[t].map(tile).join('')+'</div></section>'
  :'<details class="tg" style="'+st+'" data-t="'+t+'"><summary>'+head+'</summary><p>'+y.d+'。</p><div class="jg">'+JOBS[t].map(tile).join('')+'</div></details>'}
 function compass(s,tops){
@@ -1060,7 +1232,7 @@ function result(){stop();
  if(flat)top=[];
  show('res');
  compass(s,flat?[]:best);
- $('bars').innerHTML=ORDER.split('').map(t=>'<div class="bar" data-t="'+t+'"><span>'+TY[t].ic+' '+TY[t].f+' <small>'+TY[t].en+'</small></span><span>'+s[t]+' 分</span><div class="bt"><i style="background:'+TY[t].c+'" data-w="'+(s[t]/25*100)+'"></i></div></div>').join('');
+ $('bars').innerHTML=ORDER.split('').map(t=>'<div class="bar" data-t="'+t+'"><span>'+TY[t].ic+' '+TY[t].f+' <small>'+tyEn(t)+'</small></span><span>'+s[t]+' 分</span><div class="bt"><i style="background:'+TY[t].c+'" data-w="'+(s[t]/25*100)+'"></i></div></div>').join('');
  setTimeout(()=>document.querySelectorAll('.bt i').forEach(i=>i.style.width=i.dataset.w+'%'),80);
  const nm=top.map(t=>TY[t].ic+' '+TY[t].f).join('、');
  $('top').innerHTML=flat?'你六種興趣今天一樣多！':'你今天最常按「喜歡」的是：<br>'+nm;
@@ -1106,8 +1278,11 @@ document.querySelectorAll('.fc').forEach(b=>b.onclick=()=>pick(+b.dataset.v));
 $('next').onclick=next;
 $('back').onclick=()=>{if(cur>0){cur--;render()}};
 $('say').onclick=()=>{const k=cur;speak(ITEMS[k].e,1,()=>unlock(k))};
-$('chal').onclick=chal;$('csay').onclick=sayC;$('cnext').onclick=chNext;$('cont').onclick=cont;
+$('chal').onclick=chal;$('cgo').onclick=chGo;$('cstem').onclick=ev=>{if(ev.target.closest('#csay'))sayC()};$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
 $('copts').onclick=ev=>{const b=ev.target.closest('.copt');if(b&&!b.disabled)chPick(b)};
+$('chests').onclick=ev=>{const b=ev.target.closest('.chest');if(b&&!b.disabled)chChest(b)};$('chdone').onclick=chRes;$('cdone').onclick=refl;
+/* 六種型的英文：點了唸美式發音；在 <summary> 裡面不要順便開關 */
+document.addEventListener('click',ev=>{const b=ev.target.closest('.tyen');if(b){ev.preventDefault();ev.stopPropagation();sayTy(b.dataset.ty,b)}},true);
 $('replay').onclick=playDemo;
 document.addEventListener('click',ev=>{
  const sb=ev.target.closest('.say1');if(sb){ev.stopPropagation();speak(sb.dataset.e,1);return}

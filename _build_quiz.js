@@ -54,6 +54,29 @@ const TIE = Object.fromEntries(Object.keys(SC).map(e => { const s = SC[e].s, mx 
 const EXTRA = Q.no_data.filter(x => x.show).map(x => x.e);
 const ITEMS = Q.items.map(i => ({ t: i.t, ic: i.ic, zh: i.zh, e: i.e }));
 const QJOBS = [...new Set(ITEMS.map(i => i.e))];
+// ⚡ 圖鑑挑戰（2026-12-17 老師四-2 (2) B、C）：每一站 7 題；STN ＝ 每一站解鎖的職業；SIM ＝ 每個字最像的錯選項；WZ ＝ 每個英文字正下方的中文
+const STN = [0, 1, 2, 3, 4].map(k => [...new Set(ITEMS.slice(k * 6, k * 6 + 6).map(i => i.e))]);
+const ALLW = words.filter(w => w.e !== 'fortune teller').map(w => w.e);
+// 「其實也算對」的組合不當選項（大類／小類、幾乎同義、jobdex 的 CONF）
+const ALSO = [['engineer', 'mechanical engineer'], ['engineer', 'computer engineer'], ['computer engineer', 'programmer'], ['entertainer', 'singer'], ['entertainer', 'actor'], ['entertainer', 'DJ'],
+  ['professional athlete', 'esports player'], ['content creator', 'YouTuber'], ['content creator', 'influencer'], ['YouTuber', 'influencer'], ['doctor', 'veterinarian'], ['doctor', 'nurse'], ['counselor', 'psychologist'],
+  ['chef', 'baker'], ['game tester', 'esports player'], ['designer', 'painter'], ['game tester', 'programmer'], ['designer', 'architect']];
+const also = (a, b) => ALSO.some(g => g.includes(a) && g.includes(b));
+const lev = (a, b) => { const d = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+const simScore = (a, b) => { const x = a.toLowerCase(), y = b.toLowerCase(); return (x[0] === y[0] ? 3 : 0) + (x.slice(-2) === y.slice(-2) ? 2 : 0) + (x.slice(-3) === y.slice(-3) ? 1 : 0) + 6 * (1 - lev(x, y) / Math.max(x.length, y.length))
+  + (x.split(' ').length === y.split(' ').length ? 1 : 0) + (x.split(' ').some(t => y.split(' ').includes(t)) ? 2 : 0); };
+const SIM = Object.fromEntries(ALLW.map(a => [a, ALLW.filter(b => b !== a && !also(a, b)).sort((b, c) => simScore(a, c) - simScore(a, b)).slice(0, 5)]));
+const WZ = { 'professional athlete': [['professional', '職業的'], ['athlete', '運動員']], 'police officer': [['police', '警察'], ['officer', '人員']], 'content creator': [['content', '內容'], ['creator', '創作者']],
+  'esports player': [['esports', '電競'], ['player', '選手']], 'business manager': [['business', '企業'], ['manager', '經理']], 'game tester': [['game', '遊戲'], ['tester', '試玩員']], 'tour guide': [['tour', '旅遊'], ['guide', '帶路的人']],
+  'flight attendant': [['flight', '班機'], ['attendant', '服務員']], 'computer engineer': [['computer', '電腦'], ['engineer', '工程師']], 'real estate agent': [['real estate', '房地產'], ['agent', '仲介']], 'mechanical engineer': [['mechanical', '機械的'], ['engineer', '工程師']] };
+STN.forEach((a, k) => { if (a.length < 5) { console.error('第 ' + (k + 1) + ' 站不到 5 個職業'); process.exit(1); } });
+ALLW.forEach(e => { if (e.includes(' ') && !WZ[e]) { console.error('WZ 少了 ' + e); process.exit(1); } if (SIM[e].length < 5) { console.error('SIM 不夠 ' + e); process.exit(1); } });
+// 老師看板登記用：題組代號 g年級gm_job-qz1～qz5，題庫第幾題 ＝ ALLW 第幾個字 ×2 ＋ 題型（0 聽、1 看圖和中文）
+fs.writeFileSync(path.join(dir, 'evidence', 'quiz_bank.json'), JSON.stringify({ note: '⚡ 圖鑑挑戰（quiz.html）：成績代號 g年級gm_job-qz1～qz5（m:g，一筆 7 題）；題庫第幾題 ＝ ALLW 第幾個字 ×2 ＋ 題型',
+  sets: [1, 2, 3, 4, 5].map(k => ({ set: 'g*gm_job-qz' + k, name: '💼 職業單字｜⚡ 圖鑑挑戰 第 ' + k + ' 站', words: STN[k - 1] })),
+  qs: ALLW.flatMap(e => [{ k: 'g', kn: '⚡ 圖鑑挑戰', q: '🎧 Listen. Which job is it?（聽 ' + e + '）', o: [e, '❌ 沒答對'], say: e }, { k: 'g', kn: '⚡ 圖鑑挑戰', q: 'Which job is this? ' + W[e].ic + ' ' + W[e].z, o: [e, '❌ 沒答對'], say: e }]) }, null, 1) + '\n');
+const tyEn = t => `<button type="button" class="tyen" data-ty="${t}" aria-label="聽 ${TY[t].en} 的美式發音">${TY[t].en}<i>🔊</i></button>`;
 const FACES = [['😍', '好喜歡', 5], ['🙂', '喜歡', 4], ['😐', '不確定', 3], ['🙁', '不喜歡', 2], ['😖', '很不喜歡', 1]];
 const RATED = Math.floor(Q.titles_db.rated / 100) * 100;
 const claim = k => Q.claims.find(c => c.name.startsWith(k));
@@ -79,7 +102,7 @@ const evNo = Q.no_data.map(x => `<tr><td>${W[x.e].ic} <b>${esc(x.e)}</b> ${esc(W
 const evClass = ['esports player', 'entertainer', 'engineer'].map(e => { const j = Q.jobs[e];
   return `<tr><td>${W[e].ic} <b>${e}</b> ${esc(W[e].z)}</td><td>${j.titles ? j.titles.map(t => '“' + esc(t[1]) + '” 列在 ' + t[0]).join('<br>') + '<br>' : ''}${esc(j.note)}</td><td>${j.top3.map(t => TY[t].f + ' ' + j.scores[t]).join('、')}</td></tr>`; }).join('\n');
 const evClaims = Q.claims.filter(c => c.page).map(c => `<tr><td>${esc(c.name)}</td><td>${c.quotes.map(q => '“' + esc(q) + '”').join('<br>')}</td><td><a href="${c.url.replace(/^https:\/\/api\.openalex\.org\/works\/doi:/, 'https://doi.org/')}" target="_blank" rel="noopener">原文</a></td></tr>`).join('\n');
-const evDefs = ORDER.split('').map(t => `<tr><td>${TY[t].ic} ${TY[t].f} ${TY[t].en}</td><td>${TY[t].d}</td><td>“${esc(Q.defs[t])}”</td></tr>`).join('\n');
+const evDefs = ORDER.split('').map(t => `<tr><td>${TY[t].ic} ${TY[t].f} ${tyEn(t)}</td><td>${TY[t].d}</td><td>“${esc(Q.defs[t])}”</td></tr>`).join('\n');
 
 const ipC = claim('改編自'), holC = claim('何倫'), trC = claim('Tracey &'), tr2C = claim('Tracey 2002');
 const teacher = SC.teacher.s, tMax = Math.max(...Object.values(teacher));
@@ -245,23 +268,91 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
 @keyframes tpop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:none}}
 .mt{font-size:var(--t1);font-weight:700;margin:8px 0}
 .ms{font-size:var(--t2);color:var(--soft);margin:0 0 24px}
-.cq{font-size:var(--t1);font-weight:700;margin:8px 0}
 .chn{font-size:var(--t3);color:var(--soft)}
-.bigsay{min-width:120px;min-height:120px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:56px;cursor:pointer;box-shadow:0 0 0 8px var(--gold2);margin:16px 0}
+/* 六種型的英文：點了唸美式發音（2026-12-17，audio/v） */
+.tyen{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:2px 12px;border-radius:14px;border:2px dashed currentColor;background:rgba(255,255,255,.14);color:inherit;font-family:'AndikaEmbed',sans-serif;font-size:max(22px,var(--t3));font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:transform .2s}
+.tyen i{font-style:normal;font-size:.8em}
+.tyen.on{transform:scale(1.15);border-style:solid;background:var(--gold2);color:var(--navy);box-shadow:0 0 0 4px var(--gold)}
+.dcolh .tyen,.tc .tyen{opacity:1;padding:2px 3px;gap:0;flex-direction:column;font-weight:400;line-height:1.15;border-width:1.5px}
+.dcolh .tyen i,.tc .tyen i{font-size:.75em;line-height:1}
+/* ⚡ 圖鑑挑戰（2026-12-17）：每題 15 秒、愈快分數愈高、連對 ✖2、第 7 題總複習 ✖2、寶箱；答錯綠底解說頁 */
+#chal-s{overflow:hidden;max-width:1100px;margin:0 auto}
+#chal-s .cp{display:none}
+#chal-s[data-p=intro] .cp-intro,#chal-s[data-p=play] .cp-play,#chal-s[data-p=wrong] .cp-wrong,#chal-s[data-p=chest] .cp-chest,#chal-s[data-p=res] .cp-res{display:block;animation:fadein .3s ease}
+.ctitle{font-size:var(--t1);font-weight:700;line-height:1.2;margin:8px 0}
+.crule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:16px auto}
+.crule div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--tint);border:2px solid var(--line);font-size:max(22px,var(--t2));font-weight:700;text-align:left;line-height:1.25}
+.crule b{font-size:40px;line-height:1}
+.crule .x2{background:#FFF8E1;border-color:var(--gold)}
+.cbest{font-size:max(22px,var(--t2));font-weight:700;color:var(--goldt);min-height:1.5em}
+.clog{margin:8px 0;min-height:56px}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:max(22px,var(--t3));font-weight:700}
+.chsc{display:inline-flex;align-items:center;gap:6px;padding:4px 16px;border-radius:999px;background:var(--navy);color:#fff}
+.chsc b{color:var(--gold);font-size:1.25em;min-width:3ch;text-align:right}
+.chsc.bump{animation:bump .4s}
+.crys{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.crys i{font-style:normal;width:44px;height:44px;border-radius:12px;border:3px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--soft);transition:all .3s}
+.crys i.now{border-color:var(--navy);transform:scale(1.15)}
+.crys i.ok{background:var(--gold);border-color:#A57A10;color:var(--navy);box-shadow:0 0 12px rgba(217,165,32,.8)}
+.crys i.no{background:#E3E7EF;border-color:#B7BFCF;color:#7B869C}
+.crys i.boss{border-color:var(--gold);border-style:double;border-width:5px}
+.ctime{position:relative;height:28px;border-radius:14px;background:var(--tint);border:2px solid var(--line);overflow:hidden;max-width:900px;margin:0 auto}
+.ctime i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#2E9358,#D9A520);border-radius:12px}
+.ctime.low i{background:linear-gradient(90deg,#CF3F55,#D9692B)}
+.ctime b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--navy)}
+.cban{min-height:40px;font-size:max(22px,var(--t3));font-weight:700;color:var(--goldt);display:flex;justify-content:center;gap:12px;align-items:center;margin-top:4px}
+.cban span{padding:0 14px;border-radius:999px;background:#FFF8E1;border:2px solid var(--gold)}
+.cban .fv{background:#CF3F55;border-color:#9E2437;color:#fff;animation:pulse .8s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#chal-s.fever .cp-play{box-shadow:0 0 0 6px #CF3F55,0 0 40px rgba(207,63,85,.5);border-radius:24px}
+.cp-play{padding:8px 12px 12px;transition:box-shadow .3s}
+.cq{font-size:var(--big);font-weight:700;margin:4px 0 0;line-height:1.25}
+.cq .en{display:block}
+.cq small{display:block;font-size:max(22px,var(--t3));color:var(--soft);font-weight:400}
+.cstem{display:flex;align-items:center;justify-content:center;gap:16px;min-height:112px;margin:4px 0;padding:10px 0}
+.cstem .pic{font-size:72px;line-height:1}
+.cstem .pz{font-size:var(--t1);font-weight:700}
+.bigsay{min-width:104px;min-height:104px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:48px;cursor:pointer;box-shadow:0 0 0 8px var(--gold2)}
 .bigsay.ring{animation:ring 1s ease}
 @keyframes ring{30%{box-shadow:0 0 0 20px var(--gold2)}}
-.copts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
-.copt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(120px,18vh,170px);border-radius:var(--r);border:2px solid var(--line);background:#fff;box-shadow:var(--sh);cursor:pointer;padding:8px;-webkit-tap-highlight-color:transparent}
-.copt i{font-style:normal;font-size:clamp(44px,7vh,68px);line-height:1.1}
-.copt span{font-size:var(--t3);font-weight:700}
+.copts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.copt{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:var(--r);border:3px solid var(--line);background:#fff;box-shadow:var(--sh);cursor:pointer;padding:8px 12px;-webkit-tap-highlight-color:transparent;font-family:'AndikaEmbed',sans-serif;font-size:clamp(24px,calc(14px + 1.4vw),34px);font-weight:700;line-height:1.2;color:var(--navy)}
+.copt:active{transform:scale(.97)}
 .copt.ok{border-color:#2E9358;background:#E9F7EE;animation:pop .4s}
 .copt.no{border-color:#CF3F55;background:#FBE8EB;animation:shake .4s}
-.copt.ans{border-color:#2E9358;box-shadow:0 0 0 4px #BFE6CC}
 .copt[disabled]{cursor:default}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.cfb{min-height:56px;font-size:var(--t2);font-weight:700;margin:16px 0 0}
-.cfb .w{display:block;font-family:'AndikaEmbed',sans-serif;font-size:var(--big)}
-.cnote{font-size:var(--t3);color:var(--soft);margin:16px 0 0}
+.cfb{min-height:44px;font-size:max(22px,var(--t2));font-weight:700;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;align-items:center}
+.cfb .eq{padding:0 12px;border-radius:999px;background:var(--tint)}
+.cfb .sum{color:var(--goldt);font-size:1.2em}
+.cnote{font-size:max(22px,var(--t3));color:var(--soft);margin:12px 0 0}
+/* 答錯：綠底解說頁 */
+.cp-wrong{background:#E3F4E8;border:4px solid #2E9358;border-radius:24px;padding:16px;color:#123D22}
+.cwt{font-size:var(--big);font-weight:700}
+.cwyou{font-size:max(22px,var(--t2));margin:8px 0;min-height:1.5em}
+.cwyou s{display:inline-block;text-decoration:none;font-family:'AndikaEmbed',sans-serif;font-weight:700;color:#B3261E;background:#FBE8EB;border:2px solid #CF3F55;border-radius:12px;padding:0 12px}
+.cwok{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:12px 16px;margin:8px auto;max-width:900px}
+.cwok .pic{font-size:72px;line-height:1}
+.cwok .tk{display:flex;flex-direction:column;align-items:center}
+.cwok .tk b{font-family:'AndikaEmbed',sans-serif;font-size:clamp(34px,calc(18px + 3vw),64px);line-height:1.15;color:var(--navy)}
+.cwok .tk small{font-size:max(22px,var(--t2));font-weight:700;color:#1F7A44}
+.cwz{font-size:var(--big);font-weight:700}
+.cwbar{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cwsay{min-width:72px;min-height:72px;border-radius:50%;border:0;background:#1F7A44;color:#fff;font-size:32px;cursor:pointer}
+/* 寶箱、成績 */
+.chests{display:flex;justify-content:center;gap:24px;margin:24px 0;flex-wrap:wrap}
+.chest{width:clamp(120px,22vw,200px);min-height:clamp(120px,22vw,200px);border-radius:24px;border:4px solid var(--gold);background:linear-gradient(#FFF8E1,#F7E9BE);font-size:clamp(56px,10vw,96px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bob 1.6s ease-in-out infinite}
+.chest:nth-child(2){animation-delay:.2s}.chest:nth-child(3){animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.chest b{font-size:28px;color:var(--goldt);min-height:1.2em}
+.chest.open{animation:pop .5s;background:#fff}.chest.dim{opacity:.55;animation:none}
+.cbig{font-size:clamp(64px,12vw,120px);font-weight:700;color:var(--goldt);line-height:1}
+.cstars{font-size:56px;letter-spacing:8px;line-height:1.2}
+.cstars i{font-style:normal;color:#D5DAE4}.cstars i.on{color:var(--gold);animation:tpop .6s both}
+.crow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.crow div{padding:8px 20px;border-radius:18px;background:var(--tint);border:2px solid var(--line);font-size:max(22px,var(--t2));font-weight:700}
+.crow .up{background:#E9F7EE;border-color:#2E9358;color:#1F7A44}
+.csent{min-height:56px;font-size:max(22px,var(--t2));font-weight:700;margin:8px 0}
 .rlist{max-width:900px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
 .rlist div{padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:var(--t3)}
 .rlist span{font-size:36px;line-height:1}
@@ -277,15 +368,14 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
  .mt{margin:0}.ms{margin:0 0 12px}
  #mid .map{max-width:min(1000px,72vh);padding:8px}
  #mid .startbar,#refl .startbar{margin-top:16px}
- .bigsay{min-width:88px;min-height:88px;font-size:40px;margin:8px 0}
- .cq{font-size:var(--t2);margin:4px 0}
- .copt{min-height:clamp(96px,14vh,140px)}
- .copt i{font-size:clamp(40px,6vh,60px)}
- .cfb{margin-top:8px}
+ .bigsay{min-width:84px;min-height:84px;font-size:38px}
+ .cstem{min-height:88px}.cstem .pic{font-size:56px}
+ .copt{min-height:72px}
+ .crule div{padding:8px 16px}.crule{margin:8px auto}.ctitle{margin:0}
+ .cwok .pic{font-size:56px}.chests{margin:12px 0}
  .rlist div{padding:8px 16px}
  .think{padding:16px 24px;margin-bottom:16px}
 }
-#chal-s{overflow:hidden}
 /* 結果 */
 .warn{max-width:1100px;margin:8px auto 0;padding:16px 24px;border-radius:16px;background:var(--gold2);border:1px solid #E8D18A;font-size:var(--t2)}
 .warn b{color:var(--goldt)}
@@ -426,13 +516,13 @@ details.tg summary small{font-family:'AndikaEmbed',sans-serif;font-size:var(--t3
  .go{min-height:60px;padding:8px 20px}
  #quiz .go{font-size:22px}
  .ghost{min-height:60px;padding:8px 16px}
- .copts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .bigsay{min-width:72px;min-height:72px;font-size:32px;margin:8px 0;box-shadow:0 0 0 6px var(--gold2)}
- .cq{font-size:20px;margin:0}
- .copt{min-height:84px;padding:4px}.copt i{font-size:36px}
- .cfb{margin-top:8px;min-height:0;font-size:18px}.cfb .w{font-size:24px}
- #chal-s .startbar{margin-top:8px!important}#chal-s .go{min-height:56px}
- .cnote{margin-top:8px}
+ .copts{gap:8px}.copt{min-height:72px;padding:4px 6px;font-size:22px}
+ .bigsay{min-width:72px;min-height:72px;font-size:32px;box-shadow:0 0 0 6px var(--gold2)}
+ .cstem{min-height:76px}.cstem .pic{font-size:48px}
+ .crule{grid-template-columns:minmax(0,1fr);gap:6px}.crule div{padding:6px 12px}.crule b{font-size:30px}
+ .crys i{width:34px;height:34px;font-size:18px}.crys{gap:4px}
+ #chal-s .go{min-height:56px}
+ .tyen{padding:2px 8px}
  .medal{font-size:64px}
  .rlist{gap:4px;margin-bottom:12px}.rlist div{padding:8px;gap:8px;font-size:16px;line-height:1.3}.rlist span{font-size:24px}
  .think{padding:12px 16px;font-size:20px;margin-bottom:12px}
@@ -485,7 +575,7 @@ ${SA.CSS}
   <h2 id="h-six">六種興趣</h2>
   <p class="one">每個人六種興趣都有，只是多少不一樣。</p>
   <div class="g6">
-${ORDER.split('').map(t => `   <div class="card tc" style="--c:${TY[t].c}"><span class="ti">${TY[t].ic}</span><span class="tf">${TY[t].f}</span><span class="te">${TY[t].en}</span><span class="td">${TY[t].d}</span></div>`).join('\n')}
+${ORDER.split('').map(t => `   <div class="card tc" style="--c:${TY[t].c}"><span class="ti">${TY[t].ic}</span><span class="tf">${TY[t].f}</span><span class="te">${tyEn(t)}</span><span class="td">${TY[t].d}</span></div>`).join('\n')}
   </div>
  </section>
 
@@ -544,14 +634,51 @@ ${FACES.map(([f, t, v]) => `    <button class="fc" data-v="${v}" aria-label="${t
  <div class="startbar"><button class="go gold" id="chal">⚡ 開始圖鑑挑戰 ▶</button></div>
 </section>
 
-<section class="scr cen" id="chal-s">
- <div class="chn" id="chn"></div>
- <div class="cq">⚡ 圖鑑挑戰：聽英文，選出正確的職業</div>
- <button class="bigsay" id="csay" aria-label="再聽一次英文">🔊</button>
- <div class="copts" id="copts"></div>
- <div class="cfb" id="cfb" aria-live="polite"></div>
- <div class="startbar" style="margin-top:16px"><button class="go" id="cnext" style="visibility:hidden">下一題 ▶</button></div>
- <p class="cnote">⚡ 圖鑑挑戰只練英文，<b>不算進興趣分數</b>。</p>
+<section class="scr cen" id="chal-s" data-p="intro">
+ <div class="cp cp-intro">
+  <div class="ctitle" id="cit"></div>
+  <div class="crule">
+   <div><b>⏱</b><span>每題 15 秒</span></div>
+   <div><b>⚡</b><span>愈快答對，分數愈高</span></div>
+   <div class="x2"><b>🔥</b><span>連對 3 題：分數 ✖2</span></div>
+   <div class="x2"><b>👑</b><span>第 7 題總複習：分數 ✖2</span></div>
+  </div>
+  <div class="cbest" id="cbest"></div>
+  <div class="clog" id="clog"></div>
+  <div class="startbar" style="margin-top:8px"><button class="go gold" id="cgo">▶ 開始挑戰</button></div>
+  <p class="cnote">⚡ 圖鑑挑戰只練英文，<b>不算進興趣分數</b>。</p>
+ </div>
+ <div class="cp cp-play">
+  <div class="chd"><span id="chn"></span><span class="chsc" id="chsc">⚡ <b id="cpts">0</b></span></div>
+  <div class="crys" id="crys"></div>
+  <div class="ctime" id="ctime"><i id="cbar"></i><b id="csec">15</b></div>
+  <div class="cban" id="cban"></div>
+  <div class="cq"><span class="en" id="cqe"></span><small id="cqz"></small></div>
+  <div class="cstem" id="cstem"></div>
+  <div class="copts" id="copts"></div>
+  <div class="cfb" id="cfb" aria-live="polite"></div>
+ </div>
+ <div class="cp cp-wrong" id="cw">
+  <div class="cwt" id="cwt"></div>
+  <div class="cwyou" id="cwyou"></div>
+  <div class="cwt">✅ 正確答案</div>
+  <div class="cwok" id="cwok"></div>
+  <div class="cwbar"><button class="cwsay" id="cwsay" aria-label="再聽一次正確答案">🔊</button><button class="go" id="cwnext" disabled>▶ 下一題</button></div>
+ </div>
+ <div class="cp cp-chest">
+  <div class="ctitle">🎁 選一個寶箱</div>
+  <div class="cbest" id="chwhy"></div>
+  <div class="chests" id="chests"></div>
+  <div class="startbar"><button class="go gold" id="chdone" style="visibility:hidden">▶ 看成績</button></div>
+ </div>
+ <div class="cp cp-res">
+  <div class="ctitle" id="crt"></div>
+  <div class="cbig" id="crp">0</div>
+  <div class="cstars" id="crs"></div>
+  <div class="crow" id="crow"></div>
+  <div class="csent" id="csent"></div>
+  <div class="startbar" style="margin-top:8px"><button class="go gold" id="cdone">▶ 繼續</button></div>
+ </div>
 </section>
 
 <section class="scr cen" id="refl">
@@ -599,7 +726,7 @@ ${FACES.map(([f, t, v]) => `    <button class="fc" data-v="${v}" aria-label="${t
    <button class="b48 rp" id="replay">▶ 再看一次</button>
   </div>
   <div class="dex" id="dex">
-${ORDER.split('').map(t => `   <div class="dcolw" style="--c:${TY[t].c};--b:${TY[t].bg}"><div class="dcolh"><b>${TY[t].ic} ${TY[t].f}</b><small>${TY[t].en}</small></div><div class="dcolb">${DEX[t].map(e => dexCard(e, t)).join('')}</div></div>`).join('\n')}
+${ORDER.split('').map(t => `   <div class="dcolw" style="--c:${TY[t].c};--b:${TY[t].bg}"><div class="dcolh"><b>${TY[t].ic} ${TY[t].f}</b><small>${tyEn(t)}</small></div><div class="dcolb">${DEX[t].map(e => dexCard(e, t)).join('')}</div></div>`).join('\n')}
   </div>
   ${HOW}
   <p class="dexn">兩型同分的職業，兩欄都放，卡片上標「同分」。🔓＝這次探險解鎖的職業。</p>
@@ -656,6 +783,9 @@ ${evEng}
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="pe"><div class="panel" id="panel"></div></div>
 <div class="fx" id="fx"></div>
 <script src="audio/syl/aud.js"></script>
+<script src="audio/v/aud.js"></script>
+<script src="score-url.js"></script>
+<script src="_score_game.js"></script>
 <script>
 const TY=${JSON.stringify(TY)};
 const ORDER='${ORDER}';
@@ -671,12 +801,12 @@ const WHY=${JSON.stringify(Object.fromEntries(Object.keys(SC).concat(EXTRA).map(
 ${SA.JS}
 const QN=${QJOBS.length};
 const $=id=>document.getElementById(id);
-let ans=[],cur=0,heard=[],unlocked=new Set(),lvl=0,chq=[],chk=0,chOk=0,lockT=0;
+let ans=[],cur=0,heard=[],unlocked=new Set(),lvl=0,chk=0,chOk=0,lockT=0;
 /* ---- 聲音 ---- */
 let sayTok=0;
 function speak(t,n,done){n=n||1;const tok=++sayTok;let fin=false;const end=()=>{if(fin||tok!==sayTok)return;fin=true;if(done)done()};
  try{const ss=window.speechSynthesis;ss.cancel();for(let k=0;k<n;k++){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;if(k===n-1){u.onend=end;u.onerror=end}ss.speak(u)}}catch(e){setTimeout(end,10)}}
-function stop(){sayTok++;try{speechSynthesis.cancel()}catch(e){}}
+let stop=function(){sayTok++;try{speechSynthesis.cancel()}catch(e){}}
 /* 2026/12/17 使用者：音效全部刪除（英文發音照常）*/
 function tone(){}
 const sfx={ok:()=>tone([660,880,1320],.18,'triangle'),no:()=>tone([220,180],.22,'square',.06),pop:()=>tone([520,780],.12,'triangle',.12),clap:()=>tone([180],.08,'square',.08),snip:()=>tone([1400,900],.06,'square',.06),lvl:()=>tone([523,659,784,1047],.2,'triangle')};
@@ -755,23 +885,88 @@ function mid(k){lvl=k;stop();
  confetti();sfx.lvl();
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function lvlJobs(k){return [...new Set(ITEMS.slice((k-1)*6,k*6).map(i=>i.e))]}
-function chal(){chq=shuffle(lvlJobs(lvl)).slice(0,3);chk=0;chOk=0;show('chal-s');chRender()}
-function chRender(){const e=chq[chk];
- $('chn').textContent='第 '+lvl+' 站的圖鑑挑戰・第 '+(chk+1)+' / 3 題';
- $('copts').innerHTML=shuffle(lvlJobs(lvl)).map(x=>'<button class="copt" data-e="'+x+'"'+(x===e?' data-ok="1"':'')+'><i>'+WD[x][2]+'</i><span>'+WD[x][1]+'</span></button>').join('');
- $('cfb').innerHTML='';$('cnext').style.visibility='hidden';
- setTimeout(()=>sayC(),300)}
-function sayC(){const b=$('csay');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');speak(chq[chk],1)}
-function chPick(btn){const e=chq[chk];if($('cnext').style.visibility==='visible')return;
- document.querySelectorAll('.copt').forEach(b=>b.disabled=true);
- if(btn.dataset.e===e){chOk++;btn.classList.add('ok');sfx.ok();$('cfb').innerHTML='🎉 答對了！<span class="w">'+colorWord(e)+'</span>'}
- else{btn.classList.add('no');sfx.no();document.querySelector('.copt[data-ok]').classList.add('ans');
-  $('cfb').innerHTML='看清楚：正確答案是 '+WD[e][2]+' '+WD[e][1]+'<span class="w">'+colorWord(e)+'</span>';setTimeout(()=>speak(e,1),500)}
- $('cnext').textContent=chk<2?'下一題 ▶':'完成挑戰 ▶';$('cnext').style.visibility='visible'}
-function chNext(){if(chk<2){chk++;chRender();return}refl()}
+function lvlJobs(k){return STN[k-1]}
+function tyEn(t){return '<button type="button" class="tyen" data-ty="'+t+'" aria-label="聽 '+TY[t].en+' 的美式發音">'+TY[t].en+'<i>🔊</i></button>'}
+/* ══ ⚡ 圖鑑挑戰（2026-12-17 老師四-2 (2) B、C）══
+   B：這一站解鎖的每一個職業都出一題（不到 6 個字 ➜ 用另一種題型再考一次，湊滿 6 題）；第 7 題 ＝ 👑 總複習（第 1 站複習本站；第 2 站起複習走過的每一站，以前答錯的字先出）
+   C：每題 15 秒；答對 100 ＋ 速度（剩幾秒 ÷ 15 × 900）＋ 連對 × 20；🔥 連對 3 題起 ✖2；👑 第 7 題 ✖2；🎁 寶箱只有好事。速度分只是遊戲積分，正確率只看對錯。
+   題型 0 ＝ 🎧 聽英文選字；題型 1 ＝ 看圖和中文選英文。選項全英文；錯的選項 ＝ 長得最像的字（SIM），「其實也算對」的不放（ALSO）。 */
+const STN=${JSON.stringify(STN)},SIM=${JSON.stringify(SIM)},WZ=${JSON.stringify(WZ)},ALLW=${JSON.stringify(ALLW)},ALSO=${JSON.stringify(ALSO)};
+const CT=15;
+let chQs=[],chPts=0,chStreak=0,chLog=[],chT0=0,chTm=0,chOpen=false,chBonus=0,chSecAll=0,chSent=false,chDemo=false,chEnd=false;
+function lsGet(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsPut(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function also(a,b){return ALSO.some(g=>g.indexOf(a)>-1&&g.indexOf(b)>-1)}
+/* 錄好的聲音（audio/syl 的整個字、audio/v 的六種型）；沒有或放不出來 ➜ 裝置語音 */
+let chAu=null;
+function playFile(src,fallback,n,done){stop();const tok=sayTok;let fin=false,left=n||1;const end=()=>{if(fin||tok!==sayTok)return;fin=true;clearTimeout(st);if(done)done()};const st=setTimeout(end,(n||1)*3500+1500);
+ const fb=()=>{if(tok!==sayTok)return;speak(fallback,left,end)};
+ try{if(!chAu)chAu=new Audio();chAu.onended=()=>{if(tok!==sayTok)return;if(--left>0){setTimeout(()=>{if(tok===sayTok){chAu.currentTime=0;chAu.play().catch(fb)}},350)}else end()};chAu.onerror=fb;chAu.src=src;const p=chAu.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}
+const stop0=stop;stop=function(){stop0();try{if(chAu){chAu.onended=null;chAu.onerror=null;chAu.pause()}}catch(e){}};
+function sayW(e,n,done){const A=(window.SYLAUD||{})['word '+e.toLowerCase()];if(A)playFile('audio/syl/'+A[0],e,n,done);else{stop();speak(e,n,done)}}
+function sayTy(t,el){const A=(window.VAUD||{})['ty '+t];document.querySelectorAll('.tyen.on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');const off=()=>{if(el)el.classList.remove('on')};
+ if(A)playFile('audio/v/'+A[0],TY[t].en,1,off);else{stop();speak(TY[t].en,1,off)}}
+function chMake(k){const ws=shuffle(STN[k-1]),qs=ws.map((e,i)=>({e,t:i%2}));let n=0;
+ while(qs.length<6){const e=ws[n++%ws.length];qs.push({e,t:1-qs.filter(q=>q.e===e)[0].t,again:1})}
+ const pool=[...new Set(STN.slice(0,k).reduce((a,b)=>a.concat(b),[]))],old=k>1?[...new Set(STN.slice(0,k-1).reduce((a,b)=>a.concat(b),[]))]:pool,miss=lsGet('jobq_miss',[]).filter(e=>pool.indexOf(e)>-1);
+ const be=miss.length?miss[miss.length-1]:shuffle(old)[0];
+ qs.push({e:be,t:Math.random()<.5?0:1,boss:1,pool});
+ qs.forEach(q=>{let c=SIM[q.e].slice();if(q.boss){const inP=c.filter(x=>q.pool.indexOf(x)>-1),more=shuffle(q.pool.filter(x=>x!==q.e&&inP.indexOf(x)<0&&!also(x,q.e)));c=inP.concat(more).slice(0,5)}
+  q.o=shuffle([q.e].concat(shuffle(c).slice(0,3)))});
+ return qs}
+function chal(){chEnd=false;chk=0;chOk=0;chPts=0;chStreak=0;chLog=[];chBonus=0;chSecAll=0;chSent=false;chQs=chMake(lvl);show('chal-s');chPanel('intro');
+ $('cit').textContent='⚡ 圖鑑挑戰・第 '+lvl+' 站（7 題）';const b=lsGet('jobq_best',{})[lvl];
+ $('cbest').textContent=b?'🏁 你的最高紀錄：'+b.p+' 分・答對 '+b.ok+' / 7':'🏁 第一次挑戰：留下你的紀錄！';SCGM.mount($('clog'))}
+function chPanel(p){$('chal-s').dataset.p=p;window.scrollTo(0,0)}
+function chGo(){chPanel('play');chRender()}
+function chMult(){return (chStreak>=3?2:1)*(chQs[chk].boss?2:1)}
+function chRender(){const q=chQs[chk],e=q.e;chOpen=true;
+ $('chn').textContent='第 '+lvl+' 站・第 '+(chk+1)+' / 7 題';$('cpts').textContent=chPts;
+ $('crys').innerHTML=chQs.map((x,i)=>'<i class="'+(chLog[i]?(chLog[i][0]?'ok':'no'):i===chk?'now':'')+(x.boss?' boss':'')+'">'+(x.boss?'👑':chLog[i]?(chLog[i][0]?'✔':'✖'):i+1)+'</i>').join('');
+ $('cban').innerHTML=(q.boss?'<span>👑 總複習 ✖2</span>':'')+(chStreak>=3?'<span class="fv">🔥 連對 '+chStreak+' 題 ✖2</span>':chStreak>0?'<span>🔥 連對 '+chStreak+'</span>':'');
+ $('chal-s').classList.toggle('fever',chStreak>=3);
+ $('cqe').textContent=q.t===0?'🎧 Listen. Which job is it?':'Which job is this?';$('cqz').textContent=q.t===0?'聽一聽，是哪一個職業？':'這是哪一個職業？';
+ $('cstem').innerHTML=q.t===0?'<button class="bigsay" id="csay" aria-label="再聽一次英文">🔊</button>':'<span class="pic">'+WD[e][2]+'</span><span class="pz">'+WD[e][1]+'</span>';
+ $('copts').innerHTML=q.o.map(x=>'<button class="copt" data-e="'+x+'"'+(x===e?' data-ok="1"':'')+'>'+x+'</button>').join('');
+ $('cfb').innerHTML='';$('cbar').style.width='100%';$('csec').textContent=CT;$('ctime').classList.remove('low');
+ clearInterval(chTm);chT0=0;const my=chk;
+ setTimeout(()=>{if(my!==chk||!chOpen)return;if(q.t===0)sayC();chT0=Date.now();chTm=setInterval(chTick,100)},350)}
+function chTick(){const left=Math.max(0,CT-(Date.now()-chT0)/1000);$('cbar').style.width=(left/CT*100)+'%';$('csec').textContent=Math.ceil(left);$('ctime').classList.toggle('low',left<=5);if(left<=0)chAns(null)}
+function sayC(){const b=$('csay');if(b){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}sayW(chQs[chk].e,1)}
+function chPick(btn){chAns(btn)}
+function chAns(btn){if(!chOpen)return;chOpen=false;clearInterval(chTm);const q=chQs[chk],e=q.e,sec=chT0?Math.min(CT,(Date.now()-chT0)/1000):0,left=CT-sec,ok=!!btn&&btn.dataset.e===e;
+ document.querySelectorAll('.copt').forEach(b=>b.disabled=true);chSecAll+=sec;
+ chLog[chk]=[ok?1:0,!btn?-1:ok?0:1,Math.round(sec*10)/10,btn&&sec<1?1:0,ok?Math.round(left/CT*1000)/1000:0,ALLW.indexOf(e)*2+q.t];
+ let miss=lsGet('jobq_miss',[]).filter(x=>x!==e);
+ if(ok){chOk++;chStreak++;const sp=Math.round(left/CT*900),st=chStreak*20,m=chMult(),add=(100+sp+st)*m;chPts+=add;btn.classList.add('ok');lsPut('jobq_miss',miss);
+  $('cfb').innerHTML='<span>✅ 答對</span><span class="eq">100</span>＋<span class="eq">⚡ 速度 '+sp+'</span>＋<span class="eq">🔥 連對 '+st+'</span>'+(m>1?'<span class="eq">✖'+m+'</span>':'')+'<span class="sum">＝ ＋'+add+'</span>';
+  $('cpts').textContent=chPts;const c=$('chsc');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const cr=$('crys').children[chk];cr.className='ok'+(q.boss?' boss':'');if(!q.boss)cr.textContent='✔';
+  sayW(e,1);const my=chk;setTimeout(()=>{if(my===chk&&$('chal-s').dataset.p==='play'&&$('chal-s').classList.contains('on'))chNext()},1500)}
+ else{chStreak=0;miss.push(e);lsPut('jobq_miss',miss.slice(-40));if(btn)btn.classList.add('no');setTimeout(()=>chWrong(btn?btn.dataset.e:null),btn?450:50)}}
+function tokHTML(e){return (WZ[e]||[[e,WD[e][1]]]).map(p=>'<span class="tk"><b>'+p[0]+'</b><small>'+p[1]+'</small></span>').join('')}
+function chWrong(pick){const e=chQs[chk].e;chPanel('wrong');$('chal-s').classList.remove('fever');
+ $('cwt').textContent=pick?'👀 看清楚，再記一次':'⏰ 時間到！看清楚，再記一次';
+ $('cwyou').innerHTML=pick?'你選的：<s>'+pick+' ✖</s> ＝ '+WD[pick][2]+' '+WD[pick][1]:'';
+ $('cwok').innerHTML='<span class="pic">'+WD[e][2]+'</span>'+tokHTML(e)+(WZ[e]?'<span class="tk"><b>＝</b><small>&nbsp;</small></span><span class="tk"><b style="font-family:inherit">'+WD[e][1]+'</b><small>整個意思</small></span>':'');
+ const n=$('cwnext');n.disabled=true;n.textContent=chk<6?'▶ 下一題':'▶ 完成挑戰';const my=chk;sayW(e,2,()=>{if(my===chk)n.disabled=false})}
+function chNext(){stop();if(chk<6){chk++;chPanel('play');chRender();return}if(chEnd)return;chEnd=true;chFin()}
+function chFin(){$('chal-s').classList.remove('fever');
+ if(chOk>=4){chPanel('chest');$('chwhy').textContent='答對 '+chOk+' 題，送你一個寶箱（只有好事）';const v=shuffle([100,200,300]);
+  $('chests').innerHTML=v.map(x=>'<button class="chest" data-v="'+x+'" aria-label="寶箱">🎁<b></b></button>').join('');$('chdone').style.visibility='hidden'}
+ else chRes()}
+function chChest(b){if(chBonus)return;chBonus=+b.dataset.v;chPts+=chBonus;document.querySelectorAll('.chest').forEach(x=>{x.disabled=true;x.classList.add(x===b?'open':'dim');x.firstChild.textContent=x===b?'💎':'📦';x.querySelector('b').textContent='＋'+x.dataset.v});
+ $('chwhy').textContent='💎 多拿 ＋'+chBonus+' 分！';$('chdone').style.visibility='visible'}
+function chSend(){if(chSent||!SCGM.id())return chSent;chSent=SCGM.send({set:'gm_job-qz'+lvl,name:'職業單字・⚡ 圖鑑挑戰 第 '+lvl+' 站',m:'g',qs:chLog,raw:chPts,sec:chSecAll});return chSent}
+function chRes(){chPanel('res');const B=lsGet('jobq_best',{}),old=B[lvl]||null,stars=chOk>=7?3:chOk>=5?2:chOk>=3?1:0,tot=SCGM.pts(chPts);
+ $('crt').textContent=chOk===7?'🏆 全對！第 '+lvl+' 站完美通過':'⚡ 第 '+lvl+' 站挑戰完成';$('crp').textContent=chPts;
+ $('crs').innerHTML=[1,2,3].map(i=>'<i'+(i<=stars?' class="on" style="animation-delay:'+(i*.25)+'s"':'')+'>★</i>').join('');
+ $('crow').innerHTML='<div>✔ 答對 '+chOk+' / 7</div>'+(old?'<div class="'+(chPts>old.p?'up':'')+'">上一次最高 '+old.p+' ➜ 這一次 '+chPts+(chPts>old.p?' ⬆ 新紀錄':'')+'</div>':'<div class="up">🏁 第一次紀錄</div>')+'<div>⚡ 個人積分 '+tot+'</div>';
+ if(!old||chPts>old.p){B[lvl]={p:chPts,ok:chOk,s:stars};lsPut('jobq_best',B)}
+ chSentPaint();if(chOk===7)confetti()}
+function chSentPaint(){const el=$('csent');if(!SCGM.on()){el.textContent='';return}
+ if(chSend())el.textContent='✅ 成績已經記下來，送給老師了';else{el.innerHTML='<button class="scgm" id="clater">🔑 登入，把這次成績送給老師</button>';$('clater').onclick=()=>SCGM.login(chSentPaint)}}
 function refl(){show('refl');
- $('rscore').textContent='⚡ 圖鑑挑戰答對 '+chOk+' / 3 題'+(chOk===3?'，太厲害了！':'，下一站再挑戰！');
+ $('rscore').textContent='⚡ 圖鑑挑戰答對 '+chOk+' / 7 題・'+chPts+' 分'+(chOk===7?'，太厲害了！':'，下一站再挑戰！');
  $('rlist').innerHTML=ITEMS.slice((lvl-1)*6,lvl*6).map(i=>'<div class="card"><span>'+i.ic+'</span>'+i.zh+'</div>').join('');
  $('cont').textContent=lvl<5?'⛵ 前往第 '+(lvl+1)+' 站 ▶':'🧭 打開我的興趣羅盤 ▶'}
 function cont(){if(lvl>=5){result();return}cur=lvl*6;show('quiz');render()}
@@ -779,7 +974,7 @@ function cont(){if(lvl>=5){result();return}cur=lvl*6;show('quiz');render()}
 function score(){const s={};for(const t of ORDER)s[t]=0;ITEMS.forEach((it,i)=>s[it.t]+=ans[i]||0);return s}
 function tile(e){const w=WD[e];return '<button class="jt" data-e="'+e+'"><span class="ji">'+w[2]+'</span><span class="je en">'+colorWord(e)+'</span><span class="jz">'+w[1]+'</span></button>'}
 function group(t,open){const y=TY[t],st='--c:'+y.c+';--b:'+y.bg;
- const head=y.ic+' '+y.f+' <small>'+y.en+'</small>';
+ const head=y.ic+' '+y.f+' <small>'+tyEn(t)+'</small>';
  return open?'<section class="tg" style="'+st+'" data-t="'+t+'"><h3>'+head+'</h3><p>'+y.d+'。可以去認識這些職業：</p><div class="jg">'+JOBS[t].map(tile).join('')+'</div></section>'
  :'<details class="tg" style="'+st+'" data-t="'+t+'"><summary>'+head+'</summary><p>'+y.d+'。</p><div class="jg">'+JOBS[t].map(tile).join('')+'</div></details>'}
 function compass(s,tops){
@@ -808,7 +1003,7 @@ function result(){stop();
  if(flat)top=[];
  show('res');
  compass(s,flat?[]:best);
- $('bars').innerHTML=ORDER.split('').map(t=>'<div class="bar" data-t="'+t+'"><span>'+TY[t].ic+' '+TY[t].f+' <small>'+TY[t].en+'</small></span><span>'+s[t]+' 分</span><div class="bt"><i style="background:'+TY[t].c+'" data-w="'+(s[t]/25*100)+'"></i></div></div>').join('');
+ $('bars').innerHTML=ORDER.split('').map(t=>'<div class="bar" data-t="'+t+'"><span>'+TY[t].ic+' '+TY[t].f+' <small>'+tyEn(t)+'</small></span><span>'+s[t]+' 分</span><div class="bt"><i style="background:'+TY[t].c+'" data-w="'+(s[t]/25*100)+'"></i></div></div>').join('');
  setTimeout(()=>document.querySelectorAll('.bt i').forEach(i=>i.style.width=i.dataset.w+'%'),80);
  const nm=top.map(t=>TY[t].ic+' '+TY[t].f).join('、');
  $('top').innerHTML=flat?'你六種興趣今天一樣多！':'你今天最常按「喜歡」的是：<br>'+nm;
@@ -854,8 +1049,11 @@ document.querySelectorAll('.fc').forEach(b=>b.onclick=()=>pick(+b.dataset.v));
 $('next').onclick=next;
 $('back').onclick=()=>{if(cur>0){cur--;render()}};
 $('say').onclick=()=>{const k=cur;speak(ITEMS[k].e,1,()=>unlock(k))};
-$('chal').onclick=chal;$('csay').onclick=sayC;$('cnext').onclick=chNext;$('cont').onclick=cont;
+$('chal').onclick=chal;$('cgo').onclick=chGo;$('cstem').onclick=ev=>{if(ev.target.closest('#csay'))sayC()};$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
 $('copts').onclick=ev=>{const b=ev.target.closest('.copt');if(b&&!b.disabled)chPick(b)};
+$('chests').onclick=ev=>{const b=ev.target.closest('.chest');if(b&&!b.disabled)chChest(b)};$('chdone').onclick=chRes;$('cdone').onclick=refl;
+/* 六種型的英文：點了唸美式發音；在 <summary> 裡面不要順便開關 */
+document.addEventListener('click',ev=>{const b=ev.target.closest('.tyen');if(b){ev.preventDefault();ev.stopPropagation();sayTy(b.dataset.ty,b)}},true);
 $('replay').onclick=playDemo;
 document.addEventListener('click',ev=>{
  const sb=ev.target.closest('.say1');if(sb){ev.stopPropagation();speak(sb.dataset.e,1);return}

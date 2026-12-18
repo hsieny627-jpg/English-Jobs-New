@@ -1,0 +1,766 @@
+{
+ "note": "⚡ 圖鑑挑戰（quiz.html）：成績代號 g年級gm_job-qz1～qz5（m:g，一筆 7 題）；題庫第幾題 ＝ ALLW 第幾個字 ×2 ＋ 題型",
+ "sets": [
+  {
+   "set": "g*gm_job-qz1",
+   "name": "💼 職業單字｜⚡ 圖鑑挑戰 第 1 站",
+   "words": [
+    "mechanic",
+    "veterinarian",
+    "painter",
+    "teacher",
+    "business manager",
+    "programmer"
+   ]
+  },
+  {
+   "set": "g*gm_job-qz2",
+   "name": "💼 職業單字｜⚡ 圖鑑挑戰 第 2 站",
+   "words": [
+    "baker",
+    "game tester",
+    "designer",
+    "nurse",
+    "lawyer",
+    "flight attendant"
+   ]
+  },
+  {
+   "set": "g*gm_job-qz3",
+   "name": "💼 職業單字｜⚡ 圖鑑挑戰 第 3 站",
+   "words": [
+    "firefighter",
+    "doctor",
+    "singer",
+    "counselor",
+    "real estate agent",
+    "police officer"
+   ]
+  },
+  {
+   "set": "g*gm_job-qz4",
+   "name": "💼 職業單字｜⚡ 圖鑑挑戰 第 4 站",
+   "words": [
+    "professional athlete",
+    "mechanical engineer",
+    "actor",
+    "tour guide",
+    "chef",
+    "programmer"
+   ]
+  },
+  {
+   "set": "g*gm_job-qz5",
+   "name": "💼 職業單字｜⚡ 圖鑑挑戰 第 5 站",
+   "words": [
+    "hairstylist",
+    "psychologist",
+    "DJ",
+    "doctor",
+    "business manager"
+   ]
+  }
+ ],
+ "qs": [
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 doctor）",
+   "o": [
+    "doctor",
+    "❌ 沒答對"
+   ],
+   "say": "doctor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🩺 醫生",
+   "o": [
+    "doctor",
+    "❌ 沒答對"
+   ],
+   "say": "doctor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 professional athlete）",
+   "o": [
+    "professional athlete",
+    "❌ 沒答對"
+   ],
+   "say": "professional athlete"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🏃 職業運動員",
+   "o": [
+    "professional athlete",
+    "❌ 沒答對"
+   ],
+   "say": "professional athlete"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 YouTuber）",
+   "o": [
+    "YouTuber",
+    "❌ 沒答對"
+   ],
+   "say": "YouTuber"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 📹 YouTube 創作者",
+   "o": [
+    "YouTuber",
+    "❌ 沒答對"
+   ],
+   "say": "YouTuber"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 lawyer）",
+   "o": [
+    "lawyer",
+    "❌ 沒答對"
+   ],
+   "say": "lawyer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? ⚖️ 律師",
+   "o": [
+    "lawyer",
+    "❌ 沒答對"
+   ],
+   "say": "lawyer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 actor）",
+   "o": [
+    "actor",
+    "❌ 沒答對"
+   ],
+   "say": "actor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎭 演員",
+   "o": [
+    "actor",
+    "❌ 沒答對"
+   ],
+   "say": "actor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 programmer）",
+   "o": [
+    "programmer",
+    "❌ 沒答對"
+   ],
+   "say": "programmer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 💻 程式設計師",
+   "o": [
+    "programmer",
+    "❌ 沒答對"
+   ],
+   "say": "programmer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 veterinarian）",
+   "o": [
+    "veterinarian",
+    "❌ 沒答對"
+   ],
+   "say": "veterinarian"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🐶 獸醫",
+   "o": [
+    "veterinarian",
+    "❌ 沒答對"
+   ],
+   "say": "veterinarian"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 police officer）",
+   "o": [
+    "police officer",
+    "❌ 沒答對"
+   ],
+   "say": "police officer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 👮 警察",
+   "o": [
+    "police officer",
+    "❌ 沒答對"
+   ],
+   "say": "police officer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 engineer）",
+   "o": [
+    "engineer",
+    "❌ 沒答對"
+   ],
+   "say": "engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 👷 工程師",
+   "o": [
+    "engineer",
+    "❌ 沒答對"
+   ],
+   "say": "engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 content creator）",
+   "o": [
+    "content creator",
+    "❌ 沒答對"
+   ],
+   "say": "content creator"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎥 內容創作者",
+   "o": [
+    "content creator",
+    "❌ 沒答對"
+   ],
+   "say": "content creator"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 esports player）",
+   "o": [
+    "esports player",
+    "❌ 沒答對"
+   ],
+   "say": "esports player"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎮 電競選手",
+   "o": [
+    "esports player",
+    "❌ 沒答對"
+   ],
+   "say": "esports player"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 teacher）",
+   "o": [
+    "teacher",
+    "❌ 沒答對"
+   ],
+   "say": "teacher"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧑‍🏫 老師",
+   "o": [
+    "teacher",
+    "❌ 沒答對"
+   ],
+   "say": "teacher"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 business manager）",
+   "o": [
+    "business manager",
+    "❌ 沒答對"
+   ],
+   "say": "business manager"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 💼 企業經理",
+   "o": [
+    "business manager",
+    "❌ 沒答對"
+   ],
+   "say": "business manager"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 game tester）",
+   "o": [
+    "game tester",
+    "❌ 沒答對"
+   ],
+   "say": "game tester"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎮 遊戲試玩員",
+   "o": [
+    "game tester",
+    "❌ 沒答對"
+   ],
+   "say": "game tester"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 pilot）",
+   "o": [
+    "pilot",
+    "❌ 沒答對"
+   ],
+   "say": "pilot"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? ✈️ 機師",
+   "o": [
+    "pilot",
+    "❌ 沒答對"
+   ],
+   "say": "pilot"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 influencer）",
+   "o": [
+    "influencer",
+    "❌ 沒答對"
+   ],
+   "say": "influencer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 📣 網紅",
+   "o": [
+    "influencer",
+    "❌ 沒答對"
+   ],
+   "say": "influencer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 counselor）",
+   "o": [
+    "counselor",
+    "❌ 沒答對"
+   ],
+   "say": "counselor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧠 心理諮商師",
+   "o": [
+    "counselor",
+    "❌ 沒答對"
+   ],
+   "say": "counselor"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 firefighter）",
+   "o": [
+    "firefighter",
+    "❌ 沒答對"
+   ],
+   "say": "firefighter"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🚒 消防員",
+   "o": [
+    "firefighter",
+    "❌ 沒答對"
+   ],
+   "say": "firefighter"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 entertainer）",
+   "o": [
+    "entertainer",
+    "❌ 沒答對"
+   ],
+   "say": "entertainer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎭 演藝人員",
+   "o": [
+    "entertainer",
+    "❌ 沒答對"
+   ],
+   "say": "entertainer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 baker）",
+   "o": [
+    "baker",
+    "❌ 沒答對"
+   ],
+   "say": "baker"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🍞 麵包糕點師",
+   "o": [
+    "baker",
+    "❌ 沒答對"
+   ],
+   "say": "baker"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 nurse）",
+   "o": [
+    "nurse",
+    "❌ 沒答對"
+   ],
+   "say": "nurse"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 💉 護理師",
+   "o": [
+    "nurse",
+    "❌ 沒答對"
+   ],
+   "say": "nurse"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 tour guide）",
+   "o": [
+    "tour guide",
+    "❌ 沒答對"
+   ],
+   "say": "tour guide"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧭 導遊",
+   "o": [
+    "tour guide",
+    "❌ 沒答對"
+   ],
+   "say": "tour guide"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 psychologist）",
+   "o": [
+    "psychologist",
+    "❌ 沒答對"
+   ],
+   "say": "psychologist"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧠 心理師",
+   "o": [
+    "psychologist",
+    "❌ 沒答對"
+   ],
+   "say": "psychologist"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 painter）",
+   "o": [
+    "painter",
+    "❌ 沒答對"
+   ],
+   "say": "painter"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎨 畫家",
+   "o": [
+    "painter",
+    "❌ 沒答對"
+   ],
+   "say": "painter"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 designer）",
+   "o": [
+    "designer",
+    "❌ 沒答對"
+   ],
+   "say": "designer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🖌️ 設計師",
+   "o": [
+    "designer",
+    "❌ 沒答對"
+   ],
+   "say": "designer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 flight attendant）",
+   "o": [
+    "flight attendant",
+    "❌ 沒答對"
+   ],
+   "say": "flight attendant"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧳 空服員",
+   "o": [
+    "flight attendant",
+    "❌ 沒答對"
+   ],
+   "say": "flight attendant"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 singer）",
+   "o": [
+    "singer",
+    "❌ 沒答對"
+   ],
+   "say": "singer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎤 歌手",
+   "o": [
+    "singer",
+    "❌ 沒答對"
+   ],
+   "say": "singer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 mechanic）",
+   "o": [
+    "mechanic",
+    "❌ 沒答對"
+   ],
+   "say": "mechanic"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🔧 汽車技師",
+   "o": [
+    "mechanic",
+    "❌ 沒答對"
+   ],
+   "say": "mechanic"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 computer engineer）",
+   "o": [
+    "computer engineer",
+    "❌ 沒答對"
+   ],
+   "say": "computer engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🖥️ 電腦工程師",
+   "o": [
+    "computer engineer",
+    "❌ 沒答對"
+   ],
+   "say": "computer engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 real estate agent）",
+   "o": [
+    "real estate agent",
+    "❌ 沒答對"
+   ],
+   "say": "real estate agent"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🏠 房仲",
+   "o": [
+    "real estate agent",
+    "❌ 沒答對"
+   ],
+   "say": "real estate agent"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 hairstylist）",
+   "o": [
+    "hairstylist",
+    "❌ 沒答對"
+   ],
+   "say": "hairstylist"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? ✂️ 髮型師",
+   "o": [
+    "hairstylist",
+    "❌ 沒答對"
+   ],
+   "say": "hairstylist"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 architect）",
+   "o": [
+    "architect",
+    "❌ 沒答對"
+   ],
+   "say": "architect"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🏛️ 建築師",
+   "o": [
+    "architect",
+    "❌ 沒答對"
+   ],
+   "say": "architect"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 DJ）",
+   "o": [
+    "DJ",
+    "❌ 沒答對"
+   ],
+   "say": "DJ"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🎧 DJ（放音樂的人）",
+   "o": [
+    "DJ",
+    "❌ 沒答對"
+   ],
+   "say": "DJ"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 mechanical engineer）",
+   "o": [
+    "mechanical engineer",
+    "❌ 沒答對"
+   ],
+   "say": "mechanical engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? ⚙️ 機械工程師",
+   "o": [
+    "mechanical engineer",
+    "❌ 沒答對"
+   ],
+   "say": "mechanical engineer"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "🎧 Listen. Which job is it?（聽 chef）",
+   "o": [
+    "chef",
+    "❌ 沒答對"
+   ],
+   "say": "chef"
+  },
+  {
+   "k": "g",
+   "kn": "⚡ 圖鑑挑戰",
+   "q": "Which job is this? 🧑‍🍳 廚師",
+   "o": [
+    "chef",
+    "❌ 沒答對"
+   ],
+   "say": "chef"
+  }
+ ]
+}

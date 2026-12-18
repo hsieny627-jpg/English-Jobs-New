@@ -27,7 +27,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
     ok(!r.small.length, `${name}：按鈕太小 ${r.small.join('、')}`);
     ok(!r.tiny.length, `${name}：字太小 ${r.tiny.join('、')}`);
     ok(!r.clip.length, `${name}：字超出卡片 ${r.clip.join('、')}`);
-    ok(r.links === 1 + 1 + 4 + 36 + 2 + 10 + 4, `${name}：首頁連結數 ${r.links}`);
+    ok(r.links === 1 + 1 + 1 + 4 + 36 + 2 + 10 + 4, `${name}：首頁連結數 ${r.links}`);
     ok(!errs.length, `${name}：首頁錯誤 ${errs.join(' ')}`);
     await p.close();
   }
@@ -54,6 +54,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
     } else if (hash === 'rev') ok(await vis('V') && (await p.$eval('#vt', e => e.textContent)).includes('36'), `${href}：沒有出現複習全部 36 個字`);
     else if ((m = hash.match(/^adv(\d)$/))) ok(await vis('P') && await p.$eval('.tb.on', e => e.dataset.t) === m[1], `${href}：沒有出現大人榜單 ${m[1]}`);
     else if ((m = hash.match(/^g(\d+)$/))) ok(await vis('play') && await p.evaluate(() => G && G.id) === +m[1] - 1, `${href}：沒有開始遊戲 ${m[1]}`);
+    else if (href === 'heroes.html') ok(await p.$$eval('.hc', x => x.length) === 4, `${href}：沒有出現 4 位代表人物`);   // 2026-12-17；細節量測在 _verify_1217.js
     else bad(href + '：不認得的連結');
     ok(await p.$(href === 'jobdex.html' ? 'a.homeln2[href="index.html"]' : 'a.homeln[href="index.html"]').then(e => e && e.isVisible()), `${href}：看不到 🏠 首頁`);   // jobdex：🏠 在下面固定的那一排（2026/10/9）
   }
@@ -238,16 +239,24 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
           ok(await scr() === 'mid' && await q.$$eval('#map2 .st.lit', x => x.length) === (k + 1) / 6, `${name}：第 ${(k + 1) / 6} 站完成沒有點亮`);
           await look('#mid', '關卡完成'); await inView('#chal', '「開始圖鑑挑戰」');
           await q.click('#chal'); await q.waitForTimeout(400);
-          for (let c = 0; c < 3; c++) {
-            await look('#chal-s', '圖鑑挑戰'); await inView('#copts', '挑戰選項');
+          await inView('#cgo', '挑戰「開始」'); await q.click('#cgo'); await q.waitForTimeout(450);
+          for (let c = 0; c < 7; c++) { // 2026-12-17：每站 7 題（6 個字＋👑 總複習）、每題 15 秒、答錯 ➜ 綠底解說頁
+            if (c < 2 || c === 6) { await look('#chal-s', '圖鑑挑戰'); await inView('#copts', '挑戰選項'); }
             const lvjobs = await q.$$eval('.copt', b => b.map(x => x.dataset.e));
-            ok(lvjobs.length >= 4 && lvjobs.every(e => Q.items.slice(k - 5, k + 1).some(i => i.e === e)), `${name}：挑戰選項不是這一站解鎖的職業`);
+            ok(lvjobs.length === 4 && new Set(lvjobs).size === 4, `${name}：挑戰不是 4 個不同的選項`);
             await q.click(c === 1 ? '.copt:not([data-ok])' : '.copt[data-ok]');
-            if (c === 1) ok(await q.$('.copt.ans') !== null && (await q.$eval('#cfb', e => e.textContent)).includes('正確答案'), `${name}：答錯沒有顯示正確答案`);
-            await inView('#cnext', '挑戰「下一題」');
-            await q.click('#cnext'); await q.waitForTimeout(150);
+            if (c === 1) { await q.waitForTimeout(700);
+              ok(await q.$eval('#chal-s', e => e.dataset.p) === 'wrong' && (await q.$eval('#cwok', e => e.textContent)).length > 3, `${name}：答錯沒有綠底解說頁`);
+              await look('#chal-s', '挑戰答錯頁');
+              await q.waitForFunction(() => !document.getElementById('cwnext').disabled, null, { timeout: 12000 }).catch(() => ok(false, `${name}：答錯頁「下一題」一直沒有亮`));
+              await inView('#cwnext', '答錯頁「下一題」'); await q.click('#cwnext'); }
+            else { await q.waitForTimeout(150); await q.evaluate(() => chNext()); }
+            await q.waitForTimeout(450);
           }
-          ok(await scr() === 'refl' && (await q.$eval('#rscore', e => e.textContent)).includes('2 / 3'), `${name}：挑戰答對數不對或沒有「想一想」`);
+          ok(await q.$eval('#chal-s', e => e.dataset.p) === 'chest', `${name}：答對 6 題沒有寶箱`);
+          await look('#chal-s', '挑戰寶箱'); await q.click('.chest', { force: true }); await inView('#chdone', '寶箱「看成績」'); await q.click('#chdone'); await q.waitForTimeout(200);
+          await look('#chal-s', '挑戰成績'); await inView('#cdone', '挑戰成績「繼續」'); await q.click('#cdone'); await q.waitForTimeout(200);
+          ok(await scr() === 'refl' && (await q.$eval('#rscore', e => e.textContent)).includes('6 / 7'), `${name}：挑戰答對數不對或沒有「想一想」`);
           ok(await q.$$eval('#rlist .card', x => x.length) === 6, `${name}：想一想沒有列出 6 件事`);
           await look('#refl', '想一想'); await inView('#cont', '「繼續」');
           await q.click('#cont'); await q.waitForTimeout(200);
@@ -311,7 +320,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
     // 計分：全部「不確定」＝一樣多；只喜歡 🎨 ＝ 🎨 最高
     const run = async f => { await q.goto(url('quiz.html')); await q.evaluate(() => { start(); document.getElementById('sail').click(); });
       for (let k = 0; k < 30; k++) { const t = await q.evaluate(k => ITEMS[k].t, k); await q.evaluate(([v, k]) => { pick(v); unlock(k); next(); }, [f(t), k]);
-        if (k % 6 === 5) await q.evaluate(() => { chal(); for (let c = 0; c < 3; c++) { chPick(document.querySelector('.copt[data-ok]')); chNext(); } cont(); }); }
+        if (k % 6 === 5) await q.evaluate(() => { chal(); chGo(); for (let c = 0; c < 7; c++) { chPick(document.querySelector('.copt[data-ok]')); chNext(); } cont(); }); }
       return q.evaluate(() => ({ top: document.getElementById('top').textContent, tops: [...document.querySelectorAll('#tops .tg')].map(g => g.dataset.t), oth: document.querySelectorAll('#others .tg').length })); };
     let r = await run(() => 3);
     ok(r.top.includes('一樣多') && r.tops.length === 0 && r.oth === 6, `計分：全部不確定，結果不對 ${JSON.stringify(r)}`);

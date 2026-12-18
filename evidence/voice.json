@@ -1,0 +1,584 @@
+{
+ "model": "k1|af_bella|0.85",
+ "asr": "whisper small.en",
+ "items": [
+  {
+   "k": "ty R",
+   "say": "Realistic",
+   "heard": "Realistic",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ty I",
+   "say": "Investigative",
+   "heard": "Investigative",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ty A",
+   "say": "Artistic",
+   "heard": "artistic",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ty S",
+   "say": "Social",
+   "heard": "Social",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ty E",
+   "say": "Enterprising",
+   "heard": "enterprising",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ty C",
+   "say": "Conventional",
+   "heard": "conventional",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 0",
+   "say": "Show-hey Oh-tah-nee is a baseball player from Japan.",
+   "heard": "Shouhei Otani is a baseball player from Japan.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "h ohtani 1",
+   "say": "He plays for the Los Angeles Dodgers.",
+   "heard": "He plays for the Los Angeles Dodgers.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 2",
+   "say": "He can pitch and hit.",
+   "heard": "He can pitch and hit.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 3",
+   "say": "In high school, he made a goal sheet.",
+   "heard": "In high school, he made a goal sheet.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 4",
+   "say": "He wrote his big dream in the center.",
+   "heard": "He wrote his big dream in the center.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 5",
+   "say": "Around it, he wrote things to do.",
+   "heard": "Around it, he wrote things to do.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 6",
+   "say": "One of them was, pick up the trash.",
+   "heard": "One of them was \"Pick up the Trash.\"",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 7",
+   "say": "He followed his plan step by step.",
+   "heard": "He followed his plan step by step.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 8",
+   "say": "In twenty twenty-four, he hit fifty home runs.",
+   "heard": "In 2024, he hit 50 home runs.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 9",
+   "say": "He also stole fifty bases that year.",
+   "heard": "He also stole 50 bases that year.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h ohtani 10",
+   "say": "He was the first in M L B history.",
+   "heard": "He was the first in MLB history.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "hl ohtani",
+   "say": "Make a plan. Follow it step by step.",
+   "heard": "Make a plan. Follow it step by step.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha ohtani 0",
+   "say": "Japan",
+   "heard": "Japan",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha ohtani 1",
+   "say": "the Dodgers",
+   "heard": "The Dodgers",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha ohtani 2",
+   "say": "in high school",
+   "heard": "in high school.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha ohtani 3",
+   "say": "his big dream",
+   "heard": "His big dream.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha ohtani 4",
+   "say": "fifty home runs and fifty stolen bases",
+   "heard": "50 home runs and 50 stolen bases.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 0",
+   "say": "Moh-moh-eh Yah-mah-goo-chee was a singer in Japan.",
+   "heard": "Momoe Yamaguchi was a singer in Japan.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "h momoe 1",
+   "say": "She started singing in nineteen seventy-three.",
+   "heard": "She started singing in 1973.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 2",
+   "say": "She became a very big star.",
+   "heard": "She became a very big star.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 3",
+   "say": "In nineteen eighty, she was only twenty-one.",
+   "heard": "In 1980, she was only 21.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 4",
+   "say": "She gave her last concert in Tokyo.",
+   "heard": "She gave her last concert in Tokyo.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 5",
+   "say": "She put her microphone on the stage.",
+   "heard": "She put her microphone on the stage.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 6",
+   "say": "Then she walked off the stage.",
+   "heard": "Then she walked off the stage.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 7",
+   "say": "She never sang on stage again.",
+   "heard": "She never sang on stage again.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 8",
+   "say": "She chose to be a wife and mother.",
+   "heard": "She chose to be a wife and mother.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 9",
+   "say": "Later, she made a quilt book.",
+   "heard": "Later, she made a quilt book.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h momoe 10",
+   "say": "She knew what she wanted.",
+   "heard": "She knew what she wanted.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "hl momoe",
+   "say": "Know what you want.",
+   "heard": "Know what you want.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha momoe 0",
+   "say": "a singer",
+   "heard": "A singer.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha momoe 1",
+   "say": "in nineteen seventy-three",
+   "heard": "in 1973.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha momoe 2",
+   "say": "twenty-one",
+   "heard": "21",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha momoe 3",
+   "say": "on the stage",
+   "heard": "On the stage.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha momoe 4",
+   "say": "She never sang on stage again.",
+   "heard": "She never sang on stage again.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 0",
+   "say": "Tie Tsoo-ying is from Gow-shyong, Taiwan.",
+   "heard": "Tai Tzuying is from Gao Shaiang, Taiwan.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "h tai 1",
+   "say": "She was a badminton player.",
+   "heard": "She was a badminton player.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 2",
+   "say": "She started playing in elementary school.",
+   "heard": "She started playing in elementary school.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 3",
+   "say": "In twenty sixteen, she became world number one.",
+   "heard": "In 2016, she became world number one.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 4",
+   "say": "She was the first from Taiwan.",
+   "heard": "She was the first from Taiwan.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 5",
+   "say": "She was number one for two hundred fourteen weeks.",
+   "heard": "She was number one for 214 weeks.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 6",
+   "say": "That is a record number.",
+   "heard": "That is a record number.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 7",
+   "say": "She won silver at the Tokyo Olympics.",
+   "heard": "She won silver at the Tokyo Olympics.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 8",
+   "say": "In twenty twenty-five, she said goodbye to badminton.",
+   "heard": "In 2025, she said goodbye to badminton.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h tai 9",
+   "say": "She said, thank you, badminton.",
+   "heard": "She said, \"Thank you, Badminton.\"",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "hl tai",
+   "say": "Start small. Keep going.",
+   "heard": "Start small, keep going.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha tai 0",
+   "say": "Gow-shyong",
+   "heard": "Gao Xiong",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "ha tai 1",
+   "say": "badminton",
+   "heard": "badminton",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha tai 2",
+   "say": "in elementary school",
+   "heard": "in elementary school.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha tai 3",
+   "say": "two hundred fourteen weeks",
+   "heard": "214 weeks",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha tai 4",
+   "say": "a silver medal",
+   "heard": "A silver medal.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 0",
+   "say": "Chen Jyeh-shyen is a baseball player from Taiwan.",
+   "heard": "Chen Jie Shian is a baseball player from Taiwan.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "h chen 1",
+   "say": "He plays for the Uni President Lions.",
+   "heard": "He plays for the Uni President Lions.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 2",
+   "say": "In twenty twenty-four, he was Team Taiwan's captain.",
+   "heard": "In 2024, he was Team Taiwan's captain.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 3",
+   "say": "The team played in the Premier Twelve.",
+   "heard": "The team played in the Premier 12.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 4",
+   "say": "The final game was in Tokyo.",
+   "heard": "The final game was in Tokyo.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 5",
+   "say": "Chen hit a three-run home run.",
+   "heard": "Chen hit a three-run home run.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "h chen 6",
+   "say": "Taiwan beat Japan, four to zero.",
+   "heard": "Taiwan beat Japan 4-0",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 7",
+   "say": "Taiwan won the Premier Twelve for the first time.",
+   "heard": "Taiwan won the premiere 12 for the first time.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "h chen 8",
+   "say": "Chen was named the M V P.",
+   "heard": "Chen was named the MVP.",
+   "spd": 0.85,
+   "ok": true,
+   "name": true
+  },
+  {
+   "k": "hl chen",
+   "say": "A good captain helps the team win.",
+   "heard": "A good captain helps the team win.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha chen 0",
+   "say": "baseball",
+   "heard": "Baseball",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha chen 1",
+   "say": "Team Taiwan's captain",
+   "heard": "Team Taiwan's captain",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha chen 2",
+   "say": "in Tokyo",
+   "heard": "in Tokyo",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha chen 3",
+   "say": "Taiwan four, Japan zero",
+   "heard": "Taiwan 4, Japan 0",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  },
+  {
+   "k": "ha chen 4",
+   "say": "a three-run home run",
+   "heard": "A three-run home run.",
+   "spd": 0.85,
+   "ok": true,
+   "name": false
+  }
+ ],
+ "fail": [],
+ "name": [
+  "h ohtani 0",
+  "h momoe 0",
+  "h tai 0",
+  "ha tai 0",
+  "h chen 0",
+  "h chen 5",
+  "h chen 8"
+ ]
+}

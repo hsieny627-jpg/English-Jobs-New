@@ -1,0 +1,289 @@
+{
+ "note": "🌟 職業代表人物 閱讀測驗（heroes.html）：成績代號 g年級gm_job-h-人物（m:q，一筆 5 題；題庫第幾題 ＝ 第幾題）",
+ "sets": [
+  {
+   "set": "g*gm_job-h-ohtani",
+   "name": "💼 職業單字｜🌟 代表人物 大谷翔平 閱讀測驗",
+   "qs": [
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "Where is Shohei Ohtani from?（大谷翔平來自哪裡？）",
+     "o": [
+      "Japan",
+      "Taiwan",
+      "Korea",
+      "America"
+     ],
+     "say": "Japan",
+     "ev": "Shohei Ohtani is a baseball player from Japan."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What team does he play for?（他在哪一隊打球？）",
+     "o": [
+      "the Dodgers",
+      "the Lions",
+      "the Giants",
+      "the Tigers"
+     ],
+     "say": "the Dodgers",
+     "ev": "He plays for the Los Angeles Dodgers."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "When did he make his goal sheet?（他什麼時候做目標表？）",
+     "o": [
+      "in high school",
+      "in elementary school",
+      "in college",
+      "in 2024"
+     ],
+     "say": "in high school",
+     "ev": "In high school, he made a goal sheet."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What did he write in the center?（他在正中間寫什麼？）",
+     "o": [
+      "his big dream",
+      "his name",
+      "his school",
+      "his team"
+     ],
+     "say": "his big dream",
+     "ev": "He wrote his big dream in the center."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What did he do in 2024?（2024 年他做到什麼？）",
+     "o": [
+      "50 home runs and 50 stolen bases",
+      "50 home runs and 15 stolen bases",
+      "15 home runs and 50 stolen bases",
+      "15 home runs and 15 stolen bases"
+     ],
+     "say": "fifty home runs and fifty stolen bases",
+     "ev": "In 2024, he hit 50 home runs."
+    }
+   ]
+  },
+  {
+   "set": "g*gm_job-h-momoe",
+   "name": "💼 職業單字｜🌟 代表人物 山口百惠 閱讀測驗",
+   "qs": [
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What was Momoe Yamaguchi's job?（山口百惠以前的工作是什麼？）",
+     "o": [
+      "a singer",
+      "a dancer",
+      "a teacher",
+      "a baker"
+     ],
+     "say": "a singer",
+     "ev": "Momoe Yamaguchi was a singer in Japan."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "When did she start singing?（她什麼時候開始唱歌？）",
+     "o": [
+      "in 1973",
+      "in 1937",
+      "in 1980",
+      "in 1983"
+     ],
+     "say": "in nineteen seventy-three",
+     "ev": "She started singing in 1973."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "How old was she in 1980?（1980 年她幾歲？）",
+     "o": [
+      "21",
+      "12",
+      "20",
+      "31"
+     ],
+     "say": "twenty-one",
+     "ev": "In 1980, she was only 21."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "Where did she put her microphone?（她把麥克風放在哪裡？）",
+     "o": [
+      "on the stage",
+      "on the table",
+      "in her bag",
+      "in her car"
+     ],
+     "say": "on the stage",
+     "ev": "She put her microphone on the stage."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What did she do after her last concert?（最後一場演唱會以後，她怎麼做？）",
+     "o": [
+      "She never sang on stage again.",
+      "She sang on stage every year.",
+      "She gave one more concert.",
+      "She became a baseball player."
+     ],
+     "say": "She never sang on stage again.",
+     "ev": "She never sang on stage again."
+    }
+   ]
+  },
+  {
+   "set": "g*gm_job-h-tai",
+   "name": "💼 職業單字｜🌟 代表人物 戴資穎 閱讀測驗",
+   "qs": [
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "Where is Tai Tzu-ying from?（戴資穎來自哪裡？）",
+     "o": [
+      "Kaohsiung",
+      "Taipei",
+      "Tainan",
+      "Tokyo"
+     ],
+     "say": "Gow-shyong",
+     "ev": "Tai Tzu-ying is from Kaohsiung, Taiwan."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What sport did she play?（她打什麼球？）",
+     "o": [
+      "badminton",
+      "baseball",
+      "basketball",
+      "tennis"
+     ],
+     "say": "badminton",
+     "ev": "She was a badminton player."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "When did she start playing?（她什麼時候開始打球？）",
+     "o": [
+      "in elementary school",
+      "in junior high school",
+      "in high school",
+      "in 2016"
+     ],
+     "say": "in elementary school",
+     "ev": "She started playing in elementary school."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "How long was she world number one?（她當了多久的世界第一？）",
+     "o": [
+      "214 weeks",
+      "214 days",
+      "124 weeks",
+      "21 weeks"
+     ],
+     "say": "two hundred fourteen weeks",
+     "ev": "She was number one for 214 weeks."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What did she win at the Tokyo Olympics?（她在東京奧運拿到什麼？）",
+     "o": [
+      "a silver medal",
+      "a gold medal",
+      "a bronze medal",
+      "no medal"
+     ],
+     "say": "a silver medal",
+     "ev": "She won silver at the Tokyo Olympics."
+    }
+   ]
+  },
+  {
+   "set": "g*gm_job-h-chen",
+   "name": "💼 職業單字｜🌟 代表人物 陳傑憲 閱讀測驗",
+   "qs": [
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What sport does Chen Chieh-hsien play?（陳傑憲打什麼球？）",
+     "o": [
+      "baseball",
+      "basketball",
+      "badminton",
+      "soccer"
+     ],
+     "say": "baseball",
+     "ev": "Chen Chieh-hsien is a baseball player from Taiwan."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What was Chen in 2024?（2024 年陳傑憲是什麼？）",
+     "o": [
+      "Team Taiwan's captain",
+      "Team Japan's captain",
+      "Team Taiwan's coach",
+      "Team Taiwan's doctor"
+     ],
+     "say": "Team Taiwan's captain",
+     "ev": "In 2024, he was Team Taiwan's captain."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "Where was the final game?（冠軍賽在哪裡？）",
+     "o": [
+      "in Tokyo",
+      "in Taipei",
+      "in Kaohsiung",
+      "in Los Angeles"
+     ],
+     "say": "in Tokyo",
+     "ev": "The final game was in Tokyo."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What was the score?（比數是多少？）",
+     "o": [
+      "Taiwan 4, Japan 0",
+      "Taiwan 0, Japan 4",
+      "Taiwan 4, Japan 1",
+      "Taiwan 14, Japan 0"
+     ],
+     "say": "Taiwan four, Japan zero",
+     "ev": "Taiwan beat Japan, 4 to 0."
+    },
+    {
+     "k": "q",
+     "kn": "📖 閱讀測驗",
+     "q": "What did Chen hit in the final game?（冠軍賽陳傑憲打出什麼？）",
+     "o": [
+      "a three-run home run",
+      "a two-run home run",
+      "a solo home run",
+      "no home run"
+     ],
+     "say": "a three-run home run",
+     "ev": "Chen hit a three-run home run."
+    }
+   ]
+  }
+ ]
+}
