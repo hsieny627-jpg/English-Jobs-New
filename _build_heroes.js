@@ -77,6 +77,12 @@ h1{font-size:var(--t1);line-height:1.2;margin:8px 0;text-align:center}
 .hc .jb{font-size:var(--t3)}
 .hc .th{font-size:var(--t3);font-weight:700;padding:2px 12px;border-radius:999px;background:#fff;border:2px solid var(--c)}
 .hc .st{font-size:var(--t3);color:var(--goldt);font-weight:700;min-height:1.4em}
+.hc{position:relative}
+.hc.lk{cursor:not-allowed}.hc.lk>*:not(.hlk){opacity:.28;filter:grayscale(1)}
+.hc .hlk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:21px;color:#1B2B4B}
+.hc .hlk i{font-style:normal;font-size:clamp(64px,9vw,110px);line-height:1}
+.hc .hlk b{font-size:var(--t2);background:#fff;border:3px solid #1B2B4B;border-radius:16px;padding:4px 14px}
+.hc .hlk small{max-width:94%;font-size:var(--t3);font-weight:700;background:#fff;border-radius:12px;padding:2px 10px}
 .note{font-size:var(--t3);color:var(--soft);text-align:center;margin:16px auto 0;max-width:1000px}
 /* 短文動畫 */
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--t3);font-weight:700}
@@ -258,10 +264,13 @@ function play(key,text,els,done){halt();const my=tok,A=(window.VAUD||{})[key],ra
  try{if(!au)au=new Audio();au.onerror=fb;au.onended=end;au.src='audio/v/'+A[0];au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(fb);
   const step=()=>{if(my!==tok||fin)return;const d=au.duration&&isFinite(au.duration)?au.duration:dur;mark(Math.min(.999,Math.max(0,(au.currentTime-.1)/Math.max(.2,d-.25))));raf=requestAnimationFrame(step)};step()}catch(e){fb()}}
 /* ── 人物選單 ── */
+/* 📌 老師的任務（2026-12-18）：有任務正在進行、沒開這一位 ＝ 🔒（_score_game.js 的 SCGM.lockOf；沒登入 ＝ 不鎖）。鎖的是整位人物（短文＋測驗）。 */
+function hLock(x){return SCGM.lockOf('gm_job-h-'+x.id)}
 function menu(){halt();show('menu');const B=lsGet('hero_best',{});
- $('cards').innerHTML=H.map((x,i)=>'<button class="hc" data-i="'+i+'" style="--c:'+x.c+';--b:'+x.bg+'">'+SCN[x.scene]+'<span class="nz">'+x.ic+' '+x.zh+'</span><span class="ne en">'+x.en+'</span><span class="jb"><span class="en">'+x.job+'</span>・'+x.jobZh+'</span><span class="th">'+x.theme+'</span><span class="st">'+(B[x.id]?'🏁 最高 '+B[x.id].p+' 分・答對 '+B[x.id].ok+' / 5':'📖 '+x.n+' 個英文字')+'</span></button>').join('');
+ $('cards').innerHTML=H.map((x,i)=>'<button class="hc" data-i="'+i+'" style="--c:'+x.c+';--b:'+x.bg+'">'+SCN[x.scene]+'<span class="nz">'+x.ic+' '+x.zh+'</span><span class="ne en">'+x.en+'</span><span class="jb"><span class="en">'+x.job+'</span>・'+x.jobZh+'</span><span class="th">'+x.theme+'</span><span class="st">'+(B[x.id]?'🏁 最高 '+B[x.id].p+' 分・答對 '+B[x.id].ok+' / 5':'📖 '+x.n+' 個英文字')+'</span>'+(hLock(x)?'<span class="hlk"><i>🔒</i><b>老師 還沒 開放</b><small>'+hLock(x).txt+'</small></span>':'')+'</button>').join('');
+ [...$('cards').children].forEach((b,i)=>{if(hLock(H[i])){b.classList.add('lk');b.setAttribute('aria-disabled','true')}});
  SCGM.mount($('mlog'))}
-function open(i){h=H[i];si=0;heard=[];paused=false;document.documentElement.style.setProperty('--c',h.c);document.documentElement.style.setProperty('--b',h.bg);
+function open(i){if(hLock(H[i])){menu();return}h=H[i];si=0;heard=[];paused=false;document.documentElement.style.setProperty('--c',h.c);document.documentElement.style.setProperty('--b',h.bg);
  $('who').innerHTML=h.ic+' <span class="en">'+h.en+'</span> '+h.zh;$('scene').innerHTML=SCN[h.scene];show('story');sent()}
 /* ── 短文動畫：一句一句出現、自動唸、唸完才能下一句 ── */
 function sent(){const s=h.s[si];$('cnt').textContent='第 '+(si+1)+' / '+h.s.length+' 句';
@@ -319,6 +328,7 @@ $('fulls').onclick=e=>{const b=e.target.closest('.fl');if(!b)return;document.que
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)qAns(b)};
 $('wsay').onclick=()=>wSay();$('wnext').onclick=qNext;
 menu();
+SCGM.onTask(()=>{const on=document.querySelector('.scr.on');if(on&&(on.id==='menu'||(on.id==='story'&&h&&hLock(h))))menu()});   /* 任務晚一點才讀到：還在讀短文 ＝ 回選單；已經在測驗 ＝ 讓他做完 */
 if(location.hash==='#src')src();else{const k=H.findIndex(x=>'#'+x.id===location.hash);if(k>-1)open(k)}
 </script>
 </body>

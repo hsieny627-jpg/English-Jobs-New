@@ -185,6 +185,8 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
 .three span{flex:none;font-size:1.2em;line-height:1.2}
 .three em{font-style:normal;color:var(--goldt);background:linear-gradient(transparent 60%,var(--gold2) 60%)}
 .startbar{text-align:center;margin:32px 0 0}
+.qlk{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px auto 0;max-width:640px;padding:14px;border:3px solid #1B2B4B;border-radius:24px;background:#F4F6FA}
+.qlk[hidden],#chal[hidden]{display:none}.qlk i{font-style:normal;font-size:72px;line-height:1}.qlk b{font-size:28px}.qlk small{font-size:22px;font-weight:700}.qlk .go{min-height:60px}
 .note{max-width:980px;margin:24px auto 0;padding:16px 24px;border-radius:16px;background:var(--tint);font-size:var(--t3);color:var(--soft);text-align:left}
 .note b{color:var(--navy)}
 /* 地圖 */
@@ -632,6 +634,7 @@ ${FACES.map(([f, t, v]) => `    <button class="fc" data-v="${v}" aria-label="${t
  <div class="ms" id="ms"></div>
  <div class="map" id="map2"></div>
  <div class="startbar"><button class="go gold" id="chal">⚡ 開始圖鑑挑戰 ▶</button></div>
+ <div class="qlk" id="qlk" hidden><i>🔒</i><b>⚡ 圖鑑挑戰：老師 還沒 開放</b><small id="qlkt"></small><button class="go" id="qlkgo">▶ 繼續探險</button></div>
 </section>
 
 <section class="scr cen" id="chal-s" data-p="intro">
@@ -882,8 +885,12 @@ function mid(k){lvl=k;stop();
  $('ms').textContent=k<5?'已經探險 '+k*6+' 件事，還有 '+(ITEMS.length-k*6)+' 件。':'30 件事全部完成！最後一個挑戰之後，打開你的興趣羅盤。';
  show('mid');mapSVG($('map2'),k,false);
  const st=$('map2').querySelectorAll('.st')[k-1];if(st){st.classList.add('pop')}
- confetti();sfx.lvl();
+ confetti();sfx.lvl();qLockPaint();
 }
+/* 📌 老師的任務（2026-12-18）：有任務正在進行、沒開這一站的 ⚡ 圖鑑挑戰 ＝ 🔒，可以直接繼續探險（不卡住）。SCGM.lockOf 在 _score_game.js；沒登入 ＝ 不鎖。 */
+function qLock(){return SCGM.lockOf('gm_job-qz'+lvl)}
+function qLockPaint(){const L=qLock();$('chal').hidden=!!L;$('qlk').hidden=!L;if(L)$('qlkt').textContent=L.txt}
+function qLockSkip(){chOk=0;chPts=0;refl();$('rscore').textContent='🔒 這一站的圖鑑挑戰：老師還沒開放'}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function lvlJobs(k){return STN[k-1]}
 function tyEn(t){return '<button type="button" class="tyen" data-ty="'+t+'" aria-label="聽 '+TY[t].en+' 的美式發音">'+TY[t].en+'<i>🔊</i></button>'}
@@ -914,7 +921,7 @@ function chMake(k){const ws=shuffle(STN[k-1]),qs=ws.map((e,i)=>({e,t:i%2}));let 
  qs.forEach(q=>{let c=SIM[q.e].slice();if(q.boss){const inP=c.filter(x=>q.pool.indexOf(x)>-1),more=shuffle(q.pool.filter(x=>x!==q.e&&inP.indexOf(x)<0&&!also(x,q.e)));c=inP.concat(more).slice(0,5)}
   q.o=shuffle([q.e].concat(shuffle(c).slice(0,3)))});
  return qs}
-function chal(){chEnd=false;chk=0;chOk=0;chPts=0;chStreak=0;chLog=[];chBonus=0;chSecAll=0;chSent=false;chQs=chMake(lvl);show('chal-s');chPanel('intro');
+function chal(){if(qLock()){qLockPaint();return}chEnd=false;chk=0;chOk=0;chPts=0;chStreak=0;chLog=[];chBonus=0;chSecAll=0;chSent=false;chQs=chMake(lvl);show('chal-s');chPanel('intro');
  $('cit').textContent='⚡ 圖鑑挑戰・第 '+lvl+' 站（7 題）';const b=lsGet('jobq_best',{})[lvl];
  $('cbest').textContent=b?'🏁 你的最高紀錄：'+b.p+' 分・答對 '+b.ok+' / 7':'🏁 第一次挑戰：留下你的紀錄！';SCGM.mount($('clog'))}
 function chPanel(p){$('chal-s').dataset.p=p;window.scrollTo(0,0)}
@@ -1049,7 +1056,7 @@ document.querySelectorAll('.fc').forEach(b=>b.onclick=()=>pick(+b.dataset.v));
 $('next').onclick=next;
 $('back').onclick=()=>{if(cur>0){cur--;render()}};
 $('say').onclick=()=>{const k=cur;speak(ITEMS[k].e,1,()=>unlock(k))};
-$('chal').onclick=chal;$('cgo').onclick=chGo;$('cstem').onclick=ev=>{if(ev.target.closest('#csay'))sayC()};$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
+$('chal').onclick=chal;$('qlkgo').onclick=qLockSkip;SCGM.onTask(()=>{if(document.body.dataset.s==='mid')qLockPaint()});$('cgo').onclick=chGo;$('cstem').onclick=ev=>{if(ev.target.closest('#csay'))sayC()};$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
 $('copts').onclick=ev=>{const b=ev.target.closest('.copt');if(b&&!b.disabled)chPick(b)};
 $('chests').onclick=ev=>{const b=ev.target.closest('.chest');if(b&&!b.disabled)chChest(b)};$('chdone').onclick=chRes;$('cdone').onclick=refl;
 /* 六種型的英文：點了唸美式發音；在 <summary> 裡面不要順便開關 */

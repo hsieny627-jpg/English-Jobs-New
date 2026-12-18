@@ -236,14 +236,6 @@
   },
   {
    "k": "h momoe 6",
-   "say": "Then she walked off the stage.",
-   "heard": "Then she walked off the stage.",
-   "spd": 0.85,
-   "ok": true,
-   "name": false
-  },
-  {
-   "k": "h momoe 7",
    "say": "She never sang on stage again.",
    "heard": "She never sang on stage again.",
    "spd": 0.85,
@@ -251,7 +243,7 @@
    "name": false
   },
   {
-   "k": "h momoe 8",
+   "k": "h momoe 7",
    "say": "She chose to be a wife and mother.",
    "heard": "She chose to be a wife and mother.",
    "spd": 0.85,
@@ -259,7 +251,7 @@
    "name": false
   },
   {
-   "k": "h momoe 9",
+   "k": "h momoe 8",
    "say": "Later, she made a quilt book.",
    "heard": "Later, she made a quilt book.",
    "spd": 0.85,
@@ -267,7 +259,7 @@
    "name": false
   },
   {
-   "k": "h momoe 10",
+   "k": "h momoe 9",
    "say": "She knew what she wanted.",
    "heard": "She knew what she wanted.",
    "spd": 0.85,

@@ -48,7 +48,6 @@ module.exports = {
         { w: [['In', '在'], ['1980,', '1980 年'], ['she', '她'], ['was', '是'], ['only', '只有'], ['21.', '21 歲']], zh: '1980 年，她只有 21 歲。', say: 'In nineteen eighty, she was only twenty-one.', f: [1] },
         { w: [['She', '她'], ['gave', '舉辦'], ['her', '她的'], ['last', '最後的'], ['concert', '演唱會'], ['in', '在'], ['Tokyo.', '東京']], zh: '她在東京舉辦最後一場演唱會。', f: [2] },
         { w: [['She', '她'], ['put', '放'], ['her', '她的'], ['microphone', '麥克風'], ['on', '在…上'], ['the', '這'], ['stage.', '舞台']], zh: '她把麥克風放在舞台上。', f: [2] },
-        { w: [['Then', '然後'], ['she', '她'], ['walked', '走'], ['off', '離開'], ['the', '這個'], ['stage.', '舞台']], zh: '然後她走下舞台。', f: [2] },
         { w: [['She', '她'], ['never', '從不'], ['sang', '唱歌'], ['on', '在…上'], ['stage', '舞台'], ['again.', '再一次']], zh: '她再也沒有上台唱歌。', f: [3] },
         { w: [['She', '她'], ['chose', '選擇'], ['to', '去'], ['be', '當'], ['a', '一位'], ['wife', '妻子'], ['and', '和'], ['mother.', '媽媽']], zh: '她選擇當妻子和媽媽。', f: [3] },
         { w: [['Later,', '後來'], ['she', '她'], ['made', '做了'], ['a', '一本'], ['quilt', '拼布'], ['book.', '書']], zh: '後來，她出了一本拼布作品集。', f: [3] },
@@ -59,7 +58,7 @@ module.exports = {
         { q: 'When did she start singing?', qz: '她什麼時候開始唱歌？', o: ['in 1973', 'in 1937', 'in 1980', 'in 1983'], oz: ['1973 年', '1937 年', '1980 年', '1983 年'], ev: 1, say: 'in nineteen seventy-three' },
         { q: 'How old was she in 1980?', qz: '1980 年她幾歲？', o: ['21', '12', '20', '31'], oz: ['21 歲', '12 歲', '20 歲', '31 歲'], ev: 3, say: 'twenty-one' },
         { q: 'Where did she put her microphone?', qz: '她把麥克風放在哪裡？', o: ['on the stage', 'on the table', 'in her bag', 'in her car'], oz: ['舞台上', '桌子上', '包包裡', '車子裡'], ev: 5 },
-        { q: 'What did she do after her last concert?', qz: '最後一場演唱會以後，她怎麼做？', o: ['She never sang on stage again.', 'She sang on stage every year.', 'She gave one more concert.', 'She became a baseball player.'], oz: ['再也沒有上台唱歌', '每年都上台唱歌', '又開了一場演唱會', '變成棒球選手'], ev: 7 },
+        { q: 'What did she do after her last concert?', qz: '最後一場演唱會以後，她怎麼做？', o: ['She never sang on stage again.', 'She sang on stage every year.', 'She gave one more concert.', 'She became a baseball player.'], oz: ['再也沒有上台唱歌', '每年都上台唱歌', '又開了一場演唱會', '變成棒球選手'], ev: 6 },
       ],
       src: [
         { fact: '日本歌手，1973 年出道', name: 'FRIDAY DIGITAL 英文版（講談社）2023-06-27', url: 'https://en.friday.news/article/17921', quote: 'She made her debut on May 21, 1973 with “Toshikoro”', op: 1 },
