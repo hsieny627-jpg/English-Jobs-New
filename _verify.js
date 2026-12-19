@@ -254,7 +254,12 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
             await q.waitForTimeout(450);
           }
           ok(await q.$eval('#chal-s', e => e.dataset.p) === 'chest', `${name}：答對 6 題沒有寶箱`);
-          await look('#chal-s', '挑戰寶箱'); await q.click('.chest', { force: true }); await inView('#chdone', '寶箱「看成績」'); await q.click('#chdone'); await q.waitForTimeout(200);
+          // 2026-12-19 第二次：新寶箱 ＝ 三選一 ➜ 點 3 下 ➜ 職業徽章 ➜ 徽章櫃 ➜〔▶ 看成績〕
+          ok(await q.evaluate(() => $('bxstage').dataset.p === 'pick' && document.querySelectorAll('#bxchests .bxchest').length === 3), `${name}：寶箱不是三選一`);
+          await q.click('#bxchests .bxchest', { force: true }); await q.waitForFunction(() => $('bxstage').dataset.p === 'open', null, { timeout: 5000 }).catch(() => ok(false, `${name}：選了寶箱沒有進開箱`));
+          for (let i = 0; i < 3; i++) await q.click('#bxbig', { force: true }); await q.waitForFunction(() => $('bxstage').dataset.p === 'show', null, { timeout: 12000 }).catch(() => ok(false, `${name}：點 3 下沒有開出徽章`));
+          ok(await q.evaluate(() => bxCur.tier >= 1 && bxCur.tier <= 3 && bxOwn[bxCur.e] === bxCur.tier && chBonus === bxCur.pt), `${name}：答對 6 題的徽章應該是銀／金／鑽石，而且存起來、加積分`);
+          await inView('#bxtocab', '寶箱「放進徽章櫃」'); await q.click('#bxtocab'); await inView('#bxcabx', '徽章櫃「看成績」'); await q.click('#bxcabx'); await q.waitForTimeout(200);
           await look('#chal-s', '挑戰成績'); await inView('#cdone', '挑戰成績「繼續」'); await q.click('#cdone'); await q.waitForTimeout(200);
           ok(await scr() === 'refl' && (await q.$eval('#rscore', e => e.textContent)).includes('6 / 7'), `${name}：挑戰答對數不對或沒有「想一想」`);
           ok(await q.$$eval('#rlist .card', x => x.length) === 6, `${name}：想一想沒有列出 6 件事`);

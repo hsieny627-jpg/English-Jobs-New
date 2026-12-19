@@ -13,6 +13,7 @@ ok(!/fetch\(|XMLHttpRequest|sendBeacon|score-url|_score_game|firebase/i.test(htm
 ok((html.match(/localStorage\.(get|set)Item\(KEY/g) || []).length === 2 && !/localStorage\.(get|set|remove)Item\((?!KEY)/.test(html) && html.includes("KEY='pv1219_chest'"), '存資料沒有只用自己的鑰匙 pv1219_chest');
 ok(html.includes('這是預覽頁，老師說「同意」才會換進正式版'), '最上面沒有那一行大字');
 ok(!html.includes('只有好事'), '還有「只有好事」');
+ok(/<div id="bxdone"[^>]*>✅ 已經換進正式版/.test(html) && html.indexOf('id="bxdone"') < html.indexOf('id="bxnote"'), '最上面沒有「✅ 已經換進正式版」');
 { const q = fs.readFileSync(path.join(root, 'quiz.html'), 'utf8'), a = q.match(/const STN=(\[\[.*?\]\]),SIM=/), b = q.match(/const WD=(\{.*?\});/);
   ok(a && b && a[1] === m[1] && b[1] === m[2], '資料跟 quiz.html 不一樣了：重跑 node preview/2026-12-19_chest/_build.js'); }
 ok(ALL.length === 36, '職業不是 36 個：' + ALL.length);
