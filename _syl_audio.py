@@ -118,7 +118,10 @@ def main():
     old = {}
     if os.path.exists(man_p): old = json.loads(re.search(r'=\s*(\{.*\});', open(man_p, encoding='utf8').read(), re.S).group(1))
     man = {}
+    # 人工修過的聲音（例：2026-12-19 teacher，_tts/fix_teacher.py）：照 audio/syl/_fix.json 留著，不重做、不刪
+    fix_p = os.path.join(OUT, '_fix.json'); fix = json.load(open(fix_p, encoding='utf8')) if os.path.exists(fix_p) else {}
     for key, ph in items:
+        if key in fix and os.path.exists(os.path.join(OUT, fix[key][0])): man[key] = fix[key]; continue
         fn = hashlib.sha1((MODEL + '|' + key + '|' + ph).encode()).hexdigest()[:12] + '.mp3'
         if key in old and old[key][0] == fn and os.path.exists(os.path.join(OUT, fn)): man[key] = old[key]; continue
         smp = say_word(T, ph[1:], ipa_of[key]) if ph.startswith('§') else say_syl(T, ph, piece_of[key])

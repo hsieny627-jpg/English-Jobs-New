@@ -328,6 +328,161 @@ body:not([data-s=start]):not([data-s=res]) #ev{display:none}
 .cfb .eq{padding:0 12px;border-radius:999px;background:var(--tint)}
 .cfb .sum{color:var(--goldt);font-size:1.2em}
 .cnote{font-size:max(22px,var(--t3));color:var(--soft);margin:12px 0 0}
+/* ══ ⚡ 圖鑑挑戰 新玩法（2026-12-19 老師同意：丙 兩個輪流）：第 1、3、5 站 ＝ 玩法 A 🛰 訊號鎖定；第 2、4 站 ＝ 玩法 B 🪪 徵才快判。class 一律 pv 開頭。 ══ */
+#chal-s[data-p=play] .pvplay{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;gap:6px;padding:8px 14px 10px;color:#e8eefc;text-align:center;animation:pvfade .3s ease;border-radius:0;
+ background:#070b14;background-image:radial-gradient(1200px 700px at 80% -10%,#16233f 0,transparent 60%),radial-gradient(900px 600px at 0 110%,#10283a 0,transparent 60%)}
+@keyframes pvfade{from{opacity:0}}
+#chal-s.fever .pvplay{box-shadow:none;border-radius:0}
+.pvplay .chd{color:#bcd0ff;font-size:22px}
+.pvplay .chsc{border:1.5px solid #38508a;background:#141d31}
+.pvhelp{min-height:56px;padding:0 16px;border-radius:14px;background:#141d31;border:2px solid #2a3a5e;color:#e8eefc;font-size:22px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.pvplay .crys{margin:0}
+.pvplay .crys i{background:#141d31;border-color:#2a3a5e;color:#7f93ba}
+.pvplay .crys i.now{border-color:#ffd45e;color:#ffd45e;box-shadow:0 0 12px #ffd45e88}
+.pvplay .crys i.ok{background:#12492f;border-color:#35d08a;color:#b7ffdc;box-shadow:none}
+.pvplay .crys i.no{background:#4a1a22;border-color:#ff6b7d;color:#ffc9d0}
+.pvplay .crys i.boss{border-color:#ffd45e}
+.pvplay .ctime{background:#141d31;border-color:#2a3a5e;width:100%;max-width:none;flex:none}
+.pvplay .ctime i{background:linear-gradient(90deg,#39d7ff,#5c8dff)}
+.pvplay .ctime.low i{background:linear-gradient(90deg,#ff5d6c,#ff9a3c)}
+.pvplay .ctime b{color:#fff;text-shadow:0 1px 3px #000}
+.pvplay .cban{color:#ffd97a;min-height:36px;margin:0;font-size:22px}
+.pvplay .cban span{background:#241c06;border-color:#c99a25}
+.pvplay .cban .fv{background:#3a1305;border-color:#ff8a3c;color:#ffc59a}
+.pvplay .cq{margin:0;font-size:26px;display:flex;justify-content:center;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.pvplay .cq small{color:#9fb4dc;font-size:22px}
+.pvplay .cfb{margin:0;min-height:48px;font-size:22px}
+.pvplay .cfb .eq{background:#141d31;border:1.5px solid #2a3a5e}
+.pvplay .cfb .sum{color:#ffd45e}
+.pvhint{color:#8fa3c8;font-weight:500;font-size:22px}
+#pvarena{flex:1;min-height:0;position:relative;border-radius:24px;overflow:hidden;border:1.5px solid #24365c;background:#0a1120}
+#chal-s.fever #pvarena{border-color:#ff8a3c;box-shadow:0 0 0 2px #ff8a3c55,0 0 36px #ff6a0044 inset}
+.pvpic{font-size:72px;line-height:1}
+.pvzh{font-size:26px;font-weight:700;color:#fff}
+.pvsay{width:112px;height:112px;border-radius:50%;border:0;color:#fff;font-size:50px;cursor:pointer;background:radial-gradient(circle at 35% 30%,#5aa0ff,#1c3fb8);box-shadow:0 0 0 6px #2b5cff33,0 0 30px #2b5cff88;touch-action:manipulation}
+.pvsay.ring{animation:pvring .7s}
+@keyframes pvring{0%{box-shadow:0 0 0 0 #7fb0ffcc}100%{box-shadow:0 0 0 34px #7fb0ff00}}
+/* 玩法 A：訊號鎖定 */
+#pvA{position:absolute;inset:0;display:none}
+.pvplay[data-m=A] #pvA{display:block}
+.pvscope{position:absolute;left:50%;top:50%;width:min(94%,150vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 58px,#1d3b5c55 58px 60px),radial-gradient(circle,#0e2a3d 0,#0a1120 70%)}
+.pvsweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#39d7ff00 0 300deg,#39d7ff55 358deg,#39d7ff00 360deg);animation:pvspin 4s linear infinite}
+@keyframes pvspin{to{transform:rotate(360deg)}}
+.pvaxis{position:absolute;inset:0;background:linear-gradient(#1d3b5c66,#1d3b5c66) center/100% 2px no-repeat,linear-gradient(#1d3b5c66,#1d3b5c66) center/2px 100% no-repeat}
+.pvlock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pvlock line{stroke:#ffd45e;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 8;opacity:0}
+.pvlock line.on{opacity:1}
+.pvlock line.no{stroke:#ff6b7d}
+#pvcoreA,.pvtcore{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 22px;border-radius:24px;background:#0b1526ee;border:2px solid #39d7ff88;box-shadow:0 0 30px #39d7ff33;text-align:center;max-width:42%}
+.pvblip{position:absolute;transform:translate(-50%,-50%);min-height:66px;min-width:190px;max-width:44%;padding:8px 18px;border-radius:18px;background:linear-gradient(180deg,#14324a,#0d2233);border:2px solid #39d7ffaa;color:#eaffff;cursor:pointer;touch-action:manipulation;
+ font-family:'AndikaEmbed',"Segoe UI",Arial,sans-serif;font-size:27px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 0 18px #39d7ff44;animation:pvdrift 5s ease-in-out infinite}
+.pvblip:nth-of-type(2){animation-duration:6.2s;animation-direction:reverse}.pvblip:nth-of-type(3){animation-duration:5.6s;animation-delay:-2s}.pvblip:nth-of-type(4){animation-duration:6.8s;animation-delay:-3s;animation-direction:reverse}
+@keyframes pvdrift{0%,100%{translate:-9px 4px}25%{translate:6px -7px}50%{translate:9px 5px}75%{translate:-5px 8px}}
+.pvscr{display:inline-block;margin-left:3px;letter-spacing:2px;color:#39d7ff;animation:pvscr .5s steps(2) infinite}
+@keyframes pvscr{50%{opacity:.25}}
+.pvblip.full{border-color:#eaffff}
+.pvblip.ok{background:linear-gradient(180deg,#17794c,#0e5234);border-color:#7dffc0;box-shadow:0 0 34px #35d08acc;animation:none}
+.pvblip.no{background:linear-gradient(180deg,#7a2230,#501520);border-color:#ff9aa6;animation:pvshake .4s}
+.pvblip.dim{opacity:.25}
+@keyframes pvshake{20%{translate:-12px 0}40%{translate:12px 0}60%{translate:-8px 0}80%{translate:8px 0}}
+/* 玩法 B：徵才快判 */
+#pvB{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-evenly;padding:10px;background:linear-gradient(180deg,#0c1528,#0a1120)}
+.pvplay[data-m=B] #pvB{display:flex}
+#pvcoreB,.pvtcoreB{display:flex;align-items:center;gap:16px;padding:8px 22px;border-radius:20px;background:#0b1526;border:2px solid #5c8dff88}
+#pvcoreB .pvpic{font-size:64px}
+#pvcoreB .pvsay{width:88px;height:88px;font-size:40px}
+#pvcoreB>small{font-size:22px;color:#9fb4dc}
+#pvdeck{position:relative;width:min(560px,86%);height:clamp(150px,34%,260px)}
+.pvcard{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,#f7f9ff,#dfe7fa);color:#0e1830;border:3px solid #fff;box-shadow:0 18px 40px #000a,0 0 0 6px #5c8dff33;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .22s,opacity .22s}
+.pvcard.drag{transition:none;cursor:grabbing}
+.pvcard::before{content:"";position:absolute;top:10px;left:50%;width:74px;height:12px;margin-left:-37px;border-radius:8px;background:#0e183033}
+.pvct{font-family:'AndikaEmbed',sans-serif;font-size:22px;font-weight:800;letter-spacing:3px;color:#3350a8}
+.pvcw{font-family:'AndikaEmbed',sans-serif;font-size:clamp(34px,5.2vmin,54px);font-weight:800;text-align:center;line-height:1.1;padding:0 14px}
+.pvstamp{font-family:'AndikaEmbed',sans-serif;position:absolute;top:16px;font-size:26px;font-weight:900;padding:2px 14px;border-radius:10px;border:4px solid;opacity:0;letter-spacing:2px;line-height:1.3}
+.pvstamp.h{right:16px;color:#0c8a4f;transform:rotate(10deg)}.pvstamp.p{left:16px;color:#c22a3c;transform:rotate(-10deg)}
+.pvcard.back{transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none}
+.pvcard.outL{transform:translateX(-130%) rotate(-18deg);opacity:0}
+.pvcard.ok{box-shadow:0 0 0 6px #35d08a,0 0 46px #35d08acc}.pvcard.ok .pvstamp.h{opacity:1}
+.pvcard.no{box-shadow:0 0 0 6px #ff6b7d,0 0 40px #ff6b7daa;animation:pvshake .4s}
+#pvbtns{display:flex;gap:18px;width:min(560px,86%)}
+#pvbtns button,.pvtbtn{flex:1;min-height:72px;border-radius:20px;font-family:'AndikaEmbed',"PingFang TC","Noto Sans TC",sans-serif;font-size:26px;font-weight:800;line-height:1.2;cursor:pointer;touch-action:manipulation}
+#pvpass,.pvtbtn.p{background:linear-gradient(180deg,#3a2230,#2a1620);border:2px solid #ff8394;color:#ffd4da}
+#pvhire,.pvtbtn.h{background:linear-gradient(180deg,#135a3b,#0d3f2a);border:2px solid #57e6a3;color:#d4ffe9}
+#pvbtns small,.pvtbtn small{display:block;font-size:22px;font-weight:500;opacity:.85}
+/* 開場說明：3 幕秒懂動畫（🎯 怎麼玩 ➜ ⚠ 注意 ➜ 📘 你會學會） */
+.pvtut{max-width:900px;margin:8px auto 0;--pvk:1}
+.pvtabs{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.pvtabs i{font-style:normal;flex:1;max-width:260px;padding:6px 8px;border-radius:14px;border:2px solid var(--line);background:var(--tint);color:var(--soft);font-size:22px;font-weight:700;line-height:1.3;white-space:nowrap}
+.pvtabs i.on{background:#1B2B4B;border-color:#1B2B4B;color:#ffd45e;box-shadow:0 0 0 3px #D9A52066}
+.pvtabs i.did{border-color:#2E9358;color:#1F7A44}
+.pvstage{position:relative;height:clamp(250px,36vh,400px);border-radius:22px;overflow:hidden;background:#0a1120;border:2px solid #24365c;color:#e8eefc;text-align:center}
+.pvstage *{box-sizing:border-box}
+.pvstage .pvblip{cursor:default;min-width:0;min-height:56px;font-size:24px;padding:6px 14px;animation:none;transition:opacity .3s,background .3s}
+.pvstage .pvpic{font-size:52px}.pvstage .pvzh{font-size:24px}
+.pvtcore{padding:8px 16px}
+.pvstage .pvscope{width:min(90%,560px)}
+.pvfing{position:absolute;z-index:5;font-size:54px;line-height:1;left:50%;top:110%;transition:left calc(.6s*var(--pvk)),top calc(.6s*var(--pvk)),opacity .3s;pointer-events:none;filter:drop-shadow(0 4px 6px #000a)}
+.pvfing.tap{animation:pvtap .45s}
+@keyframes pvtap{50%{transform:scale(.72)}}
+.pvcol{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:10px 14px}
+.pvrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;width:100%}
+.pvrow.on{opacity:1;transform:none}
+.pvlab{font-size:24px;font-weight:700;white-space:nowrap}
+.pvmeter{flex:1;max-width:360px;height:26px;border-radius:999px;background:#141d31;border:1px solid #2a3a5e;overflow:hidden}
+.pvmeter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#39d7ff,#ffd45e);transition:width calc(.9s*var(--pvk))}
+.pvnum{font-family:'AndikaEmbed',sans-serif;font-size:32px;font-weight:800;color:#ffd45e;min-width:110px;text-align:left}
+.pvnum.lo{color:#9fb4dc}
+.pvbad{font-size:26px;font-weight:800;color:#ff9aa6}
+.pvchip{padding:6px 16px;border-radius:999px;background:#141d31;border:1.5px solid #38508a;font-size:22px;font-weight:700;white-space:nowrap}
+.pvsyl{font-family:'AndikaEmbed',sans-serif;font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1.1;white-space:nowrap}
+.pvsyl span{color:#33486e;transition:color .3s,text-shadow .3s;padding:0 2px}
+.pvsyl span.on{color:#39d7ff;text-shadow:0 0 18px #39d7ff88}
+.pvsyl.all span{color:#fff;text-shadow:0 0 22px #ffd45eaa}
+.pvsyl span.same{color:#5d6f92}.pvsyl span.diff{color:#ffd45e;text-shadow:0 0 18px #ffd45e99;border-bottom:5px solid #ffd45e}
+.pvtdeck{position:relative;width:min(380px,74%);height:104px;flex:none}
+.pvstage .pvtcoreB{padding:2px 16px;gap:10px}.pvstage .pvtcoreB .pvpic{font-size:42px}
+.pvtop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.pvtop .pvchip{opacity:0;transition:opacity .4s}.pvtop .pvchip.on{opacity:1}
+.pvtdeck .pvcard{cursor:default;transition:transform calc(.5s*var(--pvk)),opacity .3s}
+.pvtdeck .pvcw{font-size:36px;line-height:1}.pvtdeck .pvct{font-size:22px;letter-spacing:1px;line-height:1.1;margin-top:8px}.pvtdeck .pvcard{gap:2px}
+.pvtdeck .pvstamp{font-size:22px;top:8px;transition:opacity .3s}.pvtdeck .pvstamp.on{opacity:1}
+.pvtdeck .pvx{position:absolute;right:10px;bottom:-4px;line-height:1;font-size:60px;font-weight:900;color:#ff4d63;opacity:0;transform:scale(2);transition:opacity .25s,transform .25s;text-shadow:0 0 14px #000;z-index:3}
+.pvtdeck .pvx.on{opacity:1;transform:none}
+.pvtbtns{display:flex;gap:12px;width:min(380px,74%)}
+.pvtbtn{min-height:50px;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:default;transition:box-shadow .3s,transform .3s}
+.pvtbtn.on{box-shadow:0 0 0 4px #ffd45e,0 0 22px #ffd45e88;transform:scale(1.05)}
+.pvpair{display:flex;gap:18px;justify-content:center;width:100%}
+.pvpair>div{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:400px}
+.pvpair .pvtdeck{width:100%}
+.pvcap{min-height:44px;margin:8px 0 4px;font-size:clamp(24px,calc(15px + 1.2vw),32px);font-weight:700;line-height:1.3}
+.pvctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pvctl button{min-height:56px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:22px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.pvctl button.on{background:#1B2B4B;border-color:#1B2B4B;color:#fff}
+.pvpaused *{animation-play-state:paused!important}
+.cp-intro .ctitle small{display:block;font-size:max(22px,var(--t2));color:var(--goldt)}
+.cp-intro .startbar{margin-top:8px}
+.cp-intro .cbest{min-height:0}.cp-intro .clog{min-height:0;margin:4px 0}
+#cgo:disabled{background:#B7BFCF;color:#fff;box-shadow:none}
+#cgo.pvready{animation:pvglow 1.2s ease-in-out infinite}
+@keyframes pvglow{50%{box-shadow:0 4px 0 #A57A10,0 0 0 8px #D9A52055,0 0 30px #D9A520}}
+/* 挑戰中〔❓ 怎麼玩〕：整個蓋住、計時暫停 */
+#pvhelpbox{position:fixed;inset:0;z-index:36;background:#070b14f2;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+#pvhelpbox[hidden]{display:none}
+.pvhelpin{width:min(940px,100%);text-align:center;color:#e8eefc}
+.pvhelpin .pvtabs i{background:#141d31;border-color:#2a3a5e;color:#8fa3c8}
+.pvhelpin .pvtabs i.on{background:#ffd45e;border-color:#ffd45e;color:#1B2B4B}
+.pvhelpin .pvctl button{background:#141d31;border-color:#2a3a5e;color:#e8eefc}
+.pvhelpin .pvctl button.on{background:#2b5cff;border-color:#8fb0ff}
+.pvhelpin .go{margin-top:10px}
+.pvhpz{font-size:22px;color:#8fa3c8;margin-bottom:6px}
+@media (max-height:860px) and (orientation:landscape){
+ .pvplay .crys i{width:38px;height:38px;font-size:22px}.pvpic{font-size:60px}.pvsay{width:96px;height:96px;font-size:44px}
+ .pvstage{height:clamp(230px,33vh,300px)}.cp-intro .ctitle{font-size:30px}.pvcap{margin:4px 0 2px;min-height:38px}
+ .cp-intro .cnote{margin:6px 0 0}
+}
+@media (max-width:560px){.pvtabs i{font-size:22px;white-space:normal}.pvblip{min-width:150px}.cp-intro .startbar{position:sticky;bottom:6px;z-index:3}.cp-intro .ctitle{font-size:26px}.pvstage{height:200px}}
+@media (prefers-reduced-motion:reduce){.pvblip,.pvsweep,.pvscr,#cgo.pvready{animation:none}}
 /* 答錯：綠底解說頁 */
 .cp-wrong{background:#E3F4E8;border:4px solid #2E9358;border-radius:24px;padding:16px;color:#123D22}
 .cwt{font-size:var(--big);font-weight:700}
@@ -640,27 +795,34 @@ ${FACES.map(([f, t, v]) => `    <button class="fc" data-v="${v}" aria-label="${t
 <section class="scr cen" id="chal-s" data-p="intro">
  <div class="cp cp-intro">
   <div class="ctitle" id="cit"></div>
-  <div class="crule">
-   <div><b>⏱</b><span>每題 15 秒</span></div>
-   <div><b>⚡</b><span>愈快答對，分數愈高</span></div>
-   <div class="x2"><b>🔥</b><span>連對 3 題：分數 ✖2</span></div>
-   <div class="x2"><b>👑</b><span>第 7 題總複習：分數 ✖2</span></div>
-  </div>
+  <div class="pvtut" id="pvtut"></div>
+  <div class="startbar"><button class="go gold" id="cgo" disabled>👌 懂了，開始！</button></div>
   <div class="cbest" id="cbest"></div>
   <div class="clog" id="clog"></div>
-  <div class="startbar" style="margin-top:8px"><button class="go gold" id="cgo">▶ 開始挑戰</button></div>
-  <p class="cnote">⚡ 圖鑑挑戰只練英文，<b>不算進興趣分數</b>。</p>
+  <p class="cnote">⏱ 每題 15 秒　🔥 連對 3 題 ✖2　👑 第 7 題總複習 ✖2　｜　只練英文，<b>不算進興趣分數</b></p>
  </div>
- <div class="cp cp-play">
-  <div class="chd"><span id="chn"></span><span class="chsc" id="chsc">⚡ <b id="cpts">0</b></span></div>
+ <div class="cp cp-play pvplay" id="pvplay" data-m="A">
+  <div class="chd"><span id="chn"></span><button type="button" class="pvhelp" id="pvhelp">❓ 怎麼玩</button><span class="chsc" id="chsc">⚡ <b id="cpts">0</b></span></div>
   <div class="crys" id="crys"></div>
   <div class="ctime" id="ctime"><i id="cbar"></i><b id="csec">15</b></div>
   <div class="cban" id="cban"></div>
   <div class="cq"><span class="en" id="cqe"></span><small id="cqz"></small></div>
-  <div class="cstem" id="cstem"></div>
-  <div class="copts" id="copts"></div>
+  <div id="pvarena">
+   <div id="pvA">
+    <div class="pvscope"><div class="pvaxis"></div><div class="pvsweep"></div></div>
+    <svg class="pvlock"><line id="pvline" x1="0" y1="0" x2="0" y2="0"/></svg>
+    <div id="pvcoreA"></div>
+    <div id="pvblips"></div>
+   </div>
+   <div id="pvB">
+    <div id="pvcoreB"></div>
+    <div id="pvdeck"></div>
+    <div id="pvbtns"><button type="button" id="pvpass">✖ PASS<small>不是，換下一張</small></button><button type="button" id="pvhire">✔ HIRE<small>就是這個！</small></button></div>
+   </div>
+  </div>
   <div class="cfb" id="cfb" aria-live="polite"></div>
  </div>
+ <div id="pvhelpbox" hidden><div class="pvhelpin"><div class="pvhpz">⏸ 計時暫停中</div><div class="pvtut" id="pvtut2"></div><button type="button" class="go gold" id="pvback">▶ 回到挑戰</button></div></div>
  <div class="cp cp-wrong" id="cw">
   <div class="cwt" id="cwt"></div>
   <div class="cwyou" id="cwyou"></div>
@@ -896,7 +1058,7 @@ function lvlJobs(k){return STN[k-1]}
 function tyEn(t){return '<button type="button" class="tyen" data-ty="'+t+'" aria-label="聽 '+TY[t].en+' 的美式發音">'+TY[t].en+'<i>🔊</i></button>'}
 /* ══ ⚡ 圖鑑挑戰（2026-12-17 老師四-2 (2) B、C）══
    B：這一站解鎖的每一個職業都出一題（不到 6 個字 ➜ 用另一種題型再考一次，湊滿 6 題）；第 7 題 ＝ 👑 總複習（第 1 站複習本站；第 2 站起複習走過的每一站，以前答錯的字先出）
-   C：每題 15 秒；答對 100 ＋ 速度（剩幾秒 ÷ 15 × 900）＋ 連對 × 20；🔥 連對 3 題起 ✖2；👑 第 7 題 ✖2；🎁 寶箱只有好事。速度分只是遊戲積分，正確率只看對錯。
+   C：每題 15 秒；答對 100 ＋ 速度（剩幾秒 ÷ 15 × 900）＋ 連對 × 20；🔥 連對 3 題起 ✖2；👑 第 7 題 ✖2；🎁 寶箱不扣分。速度分只是遊戲積分，正確率只看對錯。
    題型 0 ＝ 🎧 聽英文選字；題型 1 ＝ 看圖和中文選英文。選項全英文；錯的選項 ＝ 長得最像的字（SIM），「其實也算對」的不放（ALSO）。 */
 const STN=${JSON.stringify(STN)},SIM=${JSON.stringify(SIM)},WZ=${JSON.stringify(WZ)},ALLW=${JSON.stringify(ALLW)},ALSO=${JSON.stringify(ALSO)};
 const CT=15;
@@ -922,43 +1084,130 @@ function chMake(k){const ws=shuffle(STN[k-1]),qs=ws.map((e,i)=>({e,t:i%2}));let 
   q.o=shuffle([q.e].concat(shuffle(c).slice(0,3)))});
  return qs}
 function chal(){if(qLock()){qLockPaint();return}chEnd=false;chk=0;chOk=0;chPts=0;chStreak=0;chLog=[];chBonus=0;chSecAll=0;chSent=false;chQs=chMake(lvl);show('chal-s');chPanel('intro');
- $('cit').textContent='⚡ 圖鑑挑戰・第 '+lvl+' 站（7 題）';const b=lsGet('jobq_best',{})[lvl];
+ const M=pvMode(),g=$('cgo');$('cit').innerHTML='⚡ 圖鑑挑戰・第 '+lvl+' 站（7 題）<small>'+(M==='A'?'玩法 🛰 <span class="en">Signal Lock</span> 訊號鎖定':'玩法 🪪 <span class="en">Hire or Pass</span> 徵才快判')+'</small>';
+ g.disabled=!pvSeen(M);g.classList.toggle('pvready',!g.disabled);pvTut($('pvtut'),M,false);const b=lsGet('jobq_best',{})[lvl];
  $('cbest').textContent=b?'🏁 你的最高紀錄：'+b.p+' 分・答對 '+b.ok+' / 7':'🏁 第一次挑戰：留下你的紀錄！';SCGM.mount($('clog'))}
 function chPanel(p){$('chal-s').dataset.p=p;window.scrollTo(0,0)}
-function chGo(){chPanel('play');chRender()}
+function chGo(){pvTStop();stop();chPanel('play');chRender()}
 function chMult(){return (chStreak>=3?2:1)*(chQs[chk].boss?2:1)}
 function chRender(){const q=chQs[chk],e=q.e;chOpen=true;
  $('chn').textContent='第 '+lvl+' 站・第 '+(chk+1)+' / 7 題';$('cpts').textContent=chPts;
  $('crys').innerHTML=chQs.map((x,i)=>'<i class="'+(chLog[i]?(chLog[i][0]?'ok':'no'):i===chk?'now':'')+(x.boss?' boss':'')+'">'+(x.boss?'👑':chLog[i]?(chLog[i][0]?'✔':'✖'):i+1)+'</i>').join('');
  $('cban').innerHTML=(q.boss?'<span>👑 總複習 ✖2</span>':'')+(chStreak>=3?'<span class="fv">🔥 連對 '+chStreak+' 題 ✖2</span>':chStreak>0?'<span>🔥 連對 '+chStreak+'</span>':'');
  $('chal-s').classList.toggle('fever',chStreak>=3);
- $('cqe').textContent=q.t===0?'🎧 Listen. Which job is it?':'Which job is this?';$('cqz').textContent=q.t===0?'聽一聽，是哪一個職業？':'這是哪一個職業？';
- $('cstem').innerHTML=q.t===0?'<button class="bigsay" id="csay" aria-label="再聽一次英文">🔊</button>':'<span class="pic">'+WD[e][2]+'</span><span class="pz">'+WD[e][1]+'</span>';
- $('copts').innerHTML=q.o.map(x=>'<button class="copt" data-e="'+x+'"'+(x===e?' data-ok="1"':'')+'>'+x+'</button>').join('');
- $('cfb').innerHTML='';$('cbar').style.width='100%';$('csec').textContent=CT;$('ctime').classList.remove('low');
+ const M=pvMode(),core=q.t===0?'<button type="button" class="pvsay" id="csay" aria-label="再聽一次英文">🔊</button>':'<span class="pvpic">'+WD[e][2]+'</span><span class="pvzh">'+WD[e][1]+'</span>';$('pvplay').dataset.m=M;
+ $('cqe').textContent=M==='A'?(q.t===0?'🎧 Listen. Lock the right signal.':'Which job is this? Lock the right signal.'):(q.t===0?'🎧 Listen. Is this the job?':'Is this the job?');
+ $('cqz').textContent=M==='A'?(q.t===0?'聽一聽，鎖定對的訊號':'這是哪一個職業？鎖定對的訊號'):(q.t===0?'聽一聽，這張工作證對嗎？':'這張工作證對嗎？');
+ clearInterval(pvRevT);$('pvcoreA').innerHTML='';$('pvcoreB').innerHTML='';$('pvblips').innerHTML='';$('pvdeck').innerHTML='';
+ if(M==='A'){$('pvcoreA').innerHTML=core;$('pvline').setAttribute('class','');const pos=shuffle([[26,16],[74,16],[26,84],[74,84]]);q.rev=1;
+  $('pvblips').innerHTML=q.o.map((x,i)=>'<button type="button" class="pvblip" data-e="'+pvEsc(x)+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%">'+pvRev(x,1)+'</button>').join('');pvFull()}
+ else{if(!q.d)q.d=pvDeck(q);pvCardI=0;$('pvcoreB').innerHTML=core+(q.t===0?'<small>再聽一次</small>':'');pvDraw()}
+ $('cfb').innerHTML='<span class="pvhint">'+(M==='A'?'⚡ 愈早鎖定，分數愈高':'👉 往右滑 ＝ HIRE　👈 往左滑 ＝ PASS')+'</span>';$('cbar').style.width='100%';$('csec').textContent=CT;$('ctime').classList.remove('low');
  clearInterval(chTm);chT0=0;const my=chk;
- setTimeout(()=>{if(my!==chk||!chOpen)return;if(q.t===0)sayC();chT0=Date.now();chTm=setInterval(chTick,100)},350)}
+ setTimeout(()=>{if(my!==chk||!chOpen)return;if(q.t===0)sayC();chT0=Date.now();chTm=setInterval(chTick,100);if(M==='A')pvRevT=setInterval(pvRevStep,PVF?150:900)},350)}
 function chTick(){const left=Math.max(0,CT-(Date.now()-chT0)/1000);$('cbar').style.width=(left/CT*100)+'%';$('csec').textContent=Math.ceil(left);$('ctime').classList.toggle('low',left<=5);if(left<=0)chAns(null)}
 function sayC(){const b=$('csay');if(b){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}sayW(chQs[chk].e,1)}
 function chPick(btn){chAns(btn)}
-function chAns(btn){if(!chOpen)return;chOpen=false;clearInterval(chTm);const q=chQs[chk],e=q.e,sec=chT0?Math.min(CT,(Date.now()-chT0)/1000):0,left=CT-sec,ok=!!btn&&btn.dataset.e===e;
- document.querySelectorAll('.copt').forEach(b=>b.disabled=true);chSecAll+=sec;
+function chAns(btn,why){if(!chOpen)return;chOpen=false;clearInterval(chTm);clearInterval(pvRevT);const pass=why==='pass',q=chQs[chk],e=q.e,sec=chT0?Math.min(CT,(Date.now()-chT0)/1000):0,left=CT-sec,ok=!!btn&&!pass&&btn.dataset.e===e;
+ document.querySelectorAll('#pvblips .pvblip').forEach(b=>{b.disabled=true;b.innerHTML=pvEsc(b.dataset.e);if(b!==btn)b.classList.add('dim')});if(btn&&btn.classList.contains('pvblip'))pvLine(btn,ok);chSecAll+=sec;
  chLog[chk]=[ok?1:0,!btn?-1:ok?0:1,Math.round(sec*10)/10,btn&&sec<1?1:0,ok?Math.round(left/CT*1000)/1000:0,ALLW.indexOf(e)*2+q.t];
  let miss=lsGet('jobq_miss',[]).filter(x=>x!==e);
  if(ok){chOk++;chStreak++;const sp=Math.round(left/CT*900),st=chStreak*20,m=chMult(),add=(100+sp+st)*m;chPts+=add;btn.classList.add('ok');lsPut('jobq_miss',miss);
   $('cfb').innerHTML='<span>✅ 答對</span><span class="eq">100</span>＋<span class="eq">⚡ 速度 '+sp+'</span>＋<span class="eq">🔥 連對 '+st+'</span>'+(m>1?'<span class="eq">✖'+m+'</span>':'')+'<span class="sum">＝ ＋'+add+'</span>';
   $('cpts').textContent=chPts;const c=$('chsc');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const cr=$('crys').children[chk];cr.className='ok'+(q.boss?' boss':'');if(!q.boss)cr.textContent='✔';
   sayW(e,1);const my=chk;setTimeout(()=>{if(my===chk&&$('chal-s').dataset.p==='play'&&$('chal-s').classList.contains('on'))chNext()},1500)}
- else{chStreak=0;miss.push(e);lsPut('jobq_miss',miss.slice(-40));if(btn)btn.classList.add('no');setTimeout(()=>chWrong(btn?btn.dataset.e:null),btn?450:50)}}
+ else{chStreak=0;miss.push(e);lsPut('jobq_miss',miss.slice(-40));if(btn&&!pass)btn.classList.add('no');setTimeout(()=>chWrong(pass?null:btn?btn.dataset.e:null,pass),btn?450:50)}}
+/* ══ 新玩法（2026-12-19 老師同意：丙 兩個輪流）══ 第 1、3、5 站 ＝ 玩法 A 🛰 Signal Lock 訊號鎖定；第 2、4 站 ＝ 玩法 B 🪪 Hire or Pass 徵才快判。
+   出題（chMake）、計分（chAns 的算式）、綠底解說頁、寶箱、成績、chLog 格式都沒變；換的只有「怎麼作答」。
+   玩法 B：每題 5 張工作證（1 張正確＋4 張最像的錯字），正確那一張隨機在第 1～4 張，永遠不是最後一張；畫面不顯示第幾張、剩幾張 ➜ 不能用「只剩最後一張」來猜。
+   量測旗標：window.__PVFAST ＝ 開場說明動畫快轉、音節解開加快。 */
+const PVF=!!window.__PVFAST;
+let pvRevT=0,pvCardI=0,pvPz=0;
+function pvMode(){return lvl%2?'A':'B'}
+function pvEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function pvParts(e){const out=[],s=SYL[e]&&SYL[e].replace(/-/g,'')===e?SYL[e]:e;s.split(' ').forEach((w,i)=>w.split('-').forEach((x,j)=>out.push((i&&!j?' ':'')+x)));return out}
+function pvRev(e,n){const p=pvParts(e);return n>=p.length?pvEsc(e):pvEsc(p.slice(0,n).join(''))+'<span class="pvscr">▒▒</span>'}
+function pvFull(){document.querySelectorAll('#pvblips .pvblip').forEach(b=>b.classList.toggle('full',!b.querySelector('.pvscr')))}
+function pvRevStep(){if(!chOpen||pvPz)return;const q=chQs[chk];q.rev++;document.querySelectorAll('#pvblips .pvblip').forEach(b=>{b.innerHTML=pvRev(b.dataset.e,q.rev)});pvFull()}
+function pvLine(el,ok){const a=$('pvA').getBoundingClientRect(),r=el.getBoundingClientRect(),l=$('pvline');l.setAttribute('x1',a.width/2);l.setAttribute('y1',a.height/2);l.setAttribute('x2',r.left+r.width/2-a.left);l.setAttribute('y2',r.top+r.height/2-a.top);l.setAttribute('class','on'+(ok?'':' no'))}
+function pvDeck(q){const e=q.e,w=q.o.filter(x=>x!==e),can=x=>x!==e&&w.indexOf(x)<0&&!also(x,e);
+ let more=shuffle((q.boss?q.pool:SIM[e]).filter(can));if(!more.length)more=shuffle(STN[lvl-1].filter(can));if(!more.length)more=shuffle(ALLW.filter(can));
+ const d=shuffle(w.concat(more.slice(0,1)));d.splice(Math.floor(Math.random()*Math.min(4,d.length)),0,e);return d}
+function pvDraw(){const q=chQs[chk],d=$('pvdeck'),w=q.d[pvCardI],nx=q.d[pvCardI+1];
+ d.innerHTML=(nx?'<div class="pvcard back"><span class="pvct">JOB ID</span></div>':'')+'<div class="pvcard" id="pvcard" data-e="'+pvEsc(w)+'"><span class="pvstamp p">PASS</span><span class="pvstamp h">HIRED</span><span class="pvct">JOB ID</span><span class="pvcw">'+pvEsc(w)+'</span></div>';
+ const c=$('pvcard');let sx=0,dx=0,on=false;
+ c.onpointerdown=ev=>{if(!chOpen||pvPz)return;on=true;sx=ev.clientX;dx=0;c.classList.add('drag');try{c.setPointerCapture(ev.pointerId)}catch(e){}};
+ c.onpointermove=ev=>{if(!on)return;dx=ev.clientX-sx;c.style.transform='translateX('+dx+'px) rotate('+(dx/22)+'deg)';c.querySelector('.h').style.opacity=dx>30?Math.min(1,dx/110):0;c.querySelector('.p').style.opacity=dx<-30?Math.min(1,-dx/110):0};
+ c.onpointerup=c.onpointercancel=()=>{if(!on)return;on=false;c.classList.remove('drag');c.style.transform='';c.querySelector('.h').style.opacity='';c.querySelector('.p').style.opacity='';if(dx>100)pvDecide(true);else if(dx<-100)pvDecide(false)}}
+function pvDecide(hire){if(!chOpen||pvPz||pvMode()!=='B')return;const q=chQs[chk],c=$('pvcard');if(!c)return;const w=c.dataset.e;
+ if(hire)return chAns(c);
+ if(w===q.e)return chAns(c,'pass');
+ c.classList.add('outL');c.id='';pvCardI++;$('cfb').innerHTML='<span class="pvhint">✔ <b class="en">'+pvEsc(w)+'</b> 不是。下一張 ➜</span>';
+ const my=chk;setTimeout(()=>{if(my===chk&&chOpen)pvDraw()},PVF?40:200)}
+/* 挑戰中〔❓ 怎麼玩〕：整個畫面蓋住、計時和音節解開都暫停；〔▶ 回到挑戰〕接著算（選這個做法 ＝ 簡單可靠，而且看說明的時候看不到題目）。 */
+function pvHelp(){if(!chOpen||pvPz||!chT0)return;pvPz=Date.now();clearInterval(chTm);clearInterval(pvRevT);stop();$('pvhelpbox').hidden=false;pvTut($('pvtut2'),pvMode(),true)}
+function pvBack(){if(!pvPz)return;pvTStop();$('pvhelpbox').hidden=true;chT0+=Date.now()-pvPz;pvPz=0;if(!chOpen)return;chTm=setInterval(chTick,100);if(pvMode()==='A')pvRevT=setInterval(pvRevStep,PVF?150:900)}
+/* ── 開場說明：3 幕自動播放（🎯 怎麼玩 ➜ ⚠ 注意 ➜ 📘 你會學會），用遊戲本身的元件示範。三幕演完〔👌 懂了，開始！〕才亮；看過一次（這台平板記住）下次直接亮。 ── */
+let pvT={q:[],i:0,tm:0,paused:false,slow:false,host:null,m:'A',help:false,done:false};
+const PVCAP={A:['看出是哪一個字，就點它鎖定！','愈早鎖定分數愈高；鎖錯 ＝ 答錯','看前面的音節，就讀出整個字'],B:['是它 ➜ 往右滑；不是 ➜ 往左滑','錄取錯的、放掉對的，都算答錯','仔細讀每個字母，分清楚很像的字']};
+const PVEX={a:'firefighter',ao:['flight attendant','painter','designer'],b:'doctor',bo:'actor'};
+function pvSeen(m){return !!lsGet('jobq_tut'+m,0)}
+function pvTStop(){clearTimeout(pvT.tm);pvT.q=[];pvT.i=0}
+function pvQ(s){return pvT.host.querySelector(s)}
+function pvQA(s){return [].slice.call(pvT.host.querySelectorAll(s))}
+function pvTut(host,m,help){pvTStop();pvT={q:[],i:0,tm:0,paused:false,slow:false,host:host,m:m,help:!!help,done:false};host.classList.remove('pvpaused');host.style.setProperty('--pvk',1);
+ host.innerHTML='<div class="pvtabs"><i>🎯 怎麼玩</i><i>⚠ 注意</i><i>📘 你會學會</i></div><div class="pvstage"></div><div class="pvcap" aria-live="polite"></div><div class="pvctl"><button type="button" data-a="pause">⏸ 暫停</button><button type="button" data-a="replay">🔁 再播一次</button><button type="button" data-a="slow">🐢 慢速</button></div>';
+ host.onclick=ev=>{const b=ev.target.closest('.pvctl button');if(!b)return;const a=b.dataset.a;
+  if(a==='pause'){pvT.paused=!pvT.paused;b.classList.toggle('on',pvT.paused);b.textContent=pvT.paused?'▶ 繼續':'⏸ 暫停';host.classList.toggle('pvpaused',pvT.paused);clearTimeout(pvT.tm);if(!pvT.paused)pvTNext()}
+  else if(a==='slow'){pvT.slow=!pvT.slow;b.classList.toggle('on',pvT.slow);host.style.setProperty('--pvk',pvT.slow?2:1)}
+  else{const p=pvQ('[data-a=pause]');pvT.paused=false;p.classList.remove('on');p.textContent='⏸ 暫停';host.classList.remove('pvpaused');pvTPlay()}};
+ pvTPlay()}
+function pvTPlay(){clearTimeout(pvT.tm);pvT.q=pvSteps(pvT.m);pvT.i=0;pvT.host.dataset.sc='';pvQA('.pvtabs i').forEach(x=>{x.className=''});pvTNext()}
+function pvTNext(){if(pvT.paused)return;if(pvT.i>=pvT.q.length)return;const s=pvT.q[pvT.i];pvT.tm=setTimeout(()=>{pvT.i++;s[1]();pvTNext()},PVF?Math.min(30,s[0]):s[0]*(pvT.slow?2:1))}
+function pvScene(n,html){pvQA('.pvtabs i').forEach((x,i)=>{x.className=i===n?'on':i<n?'did':''});pvQ('.pvstage').innerHTML=html+'<span class="pvfing">👆</span>';pvQ('.pvcap').textContent=PVCAP[pvT.m][n];pvT.host.dataset.sc=n+1}
+function pvFing(x,y){const f=pvQ('.pvfing');f.style.left=x;f.style.top=y;f.style.opacity=1}
+function pvTap(){const f=pvQ('.pvfing');f.classList.remove('tap');void f.offsetWidth;f.classList.add('tap')}
+function pvOn(s,c){pvQA(s).forEach(x=>x.classList.add(c||'on'))}
+function pvTEnd(){pvT.done=true;pvT.host.dataset.sc='end';pvQA('.pvtabs i').forEach(x=>{x.className='did'});if(pvT.help)return;lsPut('jobq_tut'+pvT.m,1);pvReady()}
+function pvReady(){const g=$('cgo');g.disabled=false;g.classList.add('pvready')}
+function pvCardH(w){return '<div class="pvcard" data-w="'+w+'"><span class="pvstamp p">PASS</span><span class="pvstamp h">HIRED</span><span class="pvct">JOB ID</span><span class="pvcw">'+w+'</span></div>'}
+function pvSteps(m){const X=PVEX;
+ if(m==='A'){const ws=[X.a].concat(X.ao),pos=[[25,20],[76,20],[24,82],[75,82]],parts=pvParts(X.a);let rv=1;
+  const blips=()=>ws.map((w,i)=>'<span class="pvblip" data-e="'+w+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%">'+pvRev(w,rv)+'</span>').join('');
+  const up=()=>{rv++;pvQA('.pvstage .pvblip').forEach(b=>{b.innerHTML=pvRev(b.dataset.e,rv)})};
+  return [[200,()=>{rv=1;pvScene(0,'<div class="pvscope"><div class="pvaxis"></div><div class="pvsweep"></div></div><svg class="pvlock"><line x1="50%" y1="50%" x2="'+pos[0][0]+'%" y2="'+pos[0][1]+'%"/></svg><div class="pvtcore"><span class="pvpic">'+WD[X.a][2]+'</span><span class="pvzh">'+WD[X.a][1]+'</span></div>'+blips())}],
+   [1100,up],[1100,up],[700,()=>pvFing('60%','60%')],[500,()=>pvFing(pos[0][0]+'%',(pos[0][1]+8)+'%')],
+   [800,()=>{pvTap();pvQA('.pvstage .pvblip').forEach((b,i)=>{b.innerHTML=pvEsc(b.dataset.e);b.classList.add(i?'dim':'ok')});pvOn('.pvlock line')}],
+   [1900,()=>pvScene(1,'<div class="pvcol"><div class="pvrow"><span class="pvchip">⏱ 每題 15 秒</span></div><div class="pvrow"><span class="pvlab">⚡ 早鎖定</span><span class="pvmeter"><i data-w="92"></i></span><span class="pvnum">＋900</span></div><div class="pvrow"><span class="pvlab">🐢 晚鎖定</span><span class="pvmeter"><i data-w="22"></i></span><span class="pvnum lo">＋200</span></div><div class="pvrow"><span class="pvblip no" style="position:static;transform:none">'+X.ao[1]+' ✖</span><span class="pvbad">鎖錯 ＝ 答錯</span></div></div>')],
+   [300,()=>pvOn('.pvrow:nth-child(1)')],[700,()=>{pvOn('.pvrow:nth-child(2)');const i=pvQ('.pvrow:nth-child(2) i');i.style.width=i.dataset.w+'%'}],[1200,()=>{pvOn('.pvrow:nth-child(3)');const i=pvQ('.pvrow:nth-child(3) i');i.style.width=i.dataset.w+'%'}],[1300,()=>pvOn('.pvrow:nth-child(4)')],
+   [2200,()=>pvScene(2,'<div class="pvcol"><div class="pvsyl">'+parts.map(p=>'<span>'+p+'</span>').join('')+'</div><div class="pvrow"><span class="pvpic">'+WD[X.a][2]+'</span><span class="pvzh">'+WD[X.a][1]+'</span></div></div>')]]
+   .concat(parts.map((p,i)=>[800,()=>pvQA('.pvsyl span')[i].classList.add('on')]))
+   .concat([[800,()=>{pvQ('.pvsyl').classList.add('all');pvOn('.pvrow');if(!pvT.help&&!PVF)sayW(X.a,1)}],[1300,pvTEnd]])}
+ const core='<div class="pvtcoreB"><span class="pvpic">'+WD[X.b][2]+'</span><span class="pvzh">'+WD[X.b][1]+'</span></div>',A=X.bo,B=X.b;
+ let k=0;while(k<A.length&&k<B.length&&A[A.length-1-k]===B[B.length-1-k])k++;
+ const dif=w=>'<span class="pvd">'+w.slice(0,w.length-k)+'</span><span class="pvs">'+w.slice(w.length-k)+'</span>';
+ return [[200,()=>pvScene(0,'<div class="pvcol">'+core+'<div class="pvtdeck">'+pvCardH(A)+'</div><div class="pvtbtns"><span class="pvtbtn p">✖ PASS</span><span class="pvtbtn h">✔ HIRE</span></div></div>')],
+  [700,()=>pvFing('50%','46%')],[800,()=>{pvFing('36%','46%');const c=pvQ('.pvtdeck .pvcard');c.style.transform='translateX(-90px) rotate(-7deg)';pvOn('.pvtdeck .pvstamp.p')}],
+  [1100,()=>{pvQ('.pvtdeck .pvcard').classList.add('outL');pvQ('.pvtdeck .pvcard').style.transform=''}],
+  [500,()=>{pvQ('.pvtdeck').innerHTML=pvCardH(B);pvFing('50%','46%')}],
+  [900,()=>{pvFing('64%','46%');const c=pvQ('.pvtdeck .pvcard');c.style.transform='translateX(90px) rotate(7deg)';pvOn('.pvtdeck .pvstamp.h')}],
+  [1000,()=>{const c=pvQ('.pvtdeck .pvcard');c.style.transform='';c.classList.add('ok');pvQ('.pvfing').style.opacity=0}],
+  [900,()=>{pvOn('.pvtbtn');pvFing('66%','84%')}],[500,pvTap],
+  [1700,()=>pvScene(1,'<div class="pvcol"><div class="pvtop">'+core+'<span class="pvchip">👀 一次只看得到一張</span><span class="pvchip">⏱ 每題 15 秒</span></div><div class="pvpair"><div><div class="pvtdeck">'+pvCardH(A)+'<span class="pvx">✖</span></div><span class="pvbad">錄取錯的</span></div><div><div class="pvtdeck">'+pvCardH(B)+'<span class="pvx">✖</span></div><span class="pvbad">放掉對的</span></div></div></div>')],
+  [700,()=>pvQ('.pvpair>div:nth-child(1) .pvstamp.h').classList.add('on')],[600,()=>pvQ('.pvpair>div:nth-child(1) .pvx').classList.add('on')],
+  [800,()=>pvQ('.pvpair>div:nth-child(2) .pvstamp.p').classList.add('on')],[600,()=>pvQ('.pvpair>div:nth-child(2) .pvx').classList.add('on')],[700,()=>pvOn('.pvtop .pvchip')],
+  [2200,()=>pvScene(2,'<div class="pvcol"><div class="pvrow"><span class="pvpic">'+WD[B][2]+'</span><span class="pvsyl">'+dif(B)+'</span><span class="pvzh">'+WD[B][1]+'</span></div><div class="pvrow"><span class="pvpic">'+WD[A][2]+'</span><span class="pvsyl">'+dif(A)+'</span><span class="pvzh">'+WD[A][1]+'</span></div><div class="pvrow"><span class="pvchip">🟡 不一樣的字母，看清楚</span></div></div>')],
+  [300,()=>{pvOn('.pvrow:nth-child(1)');pvOn('.pvsyl span')}],[900,()=>pvOn('.pvrow:nth-child(2)')],
+  [1100,()=>{pvQA('.pvsyl .pvs').forEach(x=>{x.className='pvs same'});pvQA('.pvsyl .pvd').forEach(x=>{x.className='pvd diff'});pvOn('.pvrow:nth-child(3)')}],[1800,pvTEnd]]}
 function tokHTML(e){return (WZ[e]||[[e,WD[e][1]]]).map(p=>'<span class="tk"><b>'+p[0]+'</b><small>'+p[1]+'</small></span>').join('')}
-function chWrong(pick){const e=chQs[chk].e;chPanel('wrong');$('chal-s').classList.remove('fever');
- $('cwt').textContent=pick?'👀 看清楚，再記一次':'⏰ 時間到！看清楚，再記一次';
- $('cwyou').innerHTML=pick?'你選的：<s>'+pick+' ✖</s> ＝ '+WD[pick][2]+' '+WD[pick][1]:'';
+function chWrong(pick,pass){const e=chQs[chk].e;chPanel('wrong');$('chal-s').classList.remove('fever');
+ $('cwt').textContent=pass?'🪪 你放掉了正確的工作證':pick?'👀 看清楚，再記一次':'⏰ 時間到！看清楚，再記一次';
+ $('cwyou').innerHTML=pass?'👀 看清楚，再記一次':pick?'你選的：<s>'+pick+' ✖</s> ＝ '+WD[pick][2]+' '+WD[pick][1]:'';
  $('cwok').innerHTML='<span class="pic">'+WD[e][2]+'</span>'+tokHTML(e)+(WZ[e]?'<span class="tk"><b>＝</b><small>&nbsp;</small></span><span class="tk"><b style="font-family:inherit">'+WD[e][1]+'</b><small>整個意思</small></span>':'');
  const n=$('cwnext');n.disabled=true;n.textContent=chk<6?'▶ 下一題':'▶ 完成挑戰';const my=chk;sayW(e,2,()=>{if(my===chk)n.disabled=false})}
 function chNext(){stop();if(chk<6){chk++;chPanel('play');chRender();return}if(chEnd)return;chEnd=true;chFin()}
 function chFin(){$('chal-s').classList.remove('fever');
- if(chOk>=4){chPanel('chest');$('chwhy').textContent='答對 '+chOk+' 題，送你一個寶箱（只有好事）';const v=shuffle([100,200,300]);
+ if(chOk>=4){chPanel('chest');$('chwhy').textContent='答對 '+chOk+' 題，送你一個寶箱';const v=shuffle([100,200,300]);
   $('chests').innerHTML=v.map(x=>'<button class="chest" data-v="'+x+'" aria-label="寶箱">🎁<b></b></button>').join('');$('chdone').style.visibility='hidden'}
  else chRes()}
 function chChest(b){if(chBonus)return;chBonus=+b.dataset.v;chPts+=chBonus;document.querySelectorAll('.chest').forEach(x=>{x.disabled=true;x.classList.add(x===b?'open':'dim');x.firstChild.textContent=x===b?'💎':'📦';x.querySelector('b').textContent='＋'+x.dataset.v});
@@ -1056,8 +1305,7 @@ document.querySelectorAll('.fc').forEach(b=>b.onclick=()=>pick(+b.dataset.v));
 $('next').onclick=next;
 $('back').onclick=()=>{if(cur>0){cur--;render()}};
 $('say').onclick=()=>{const k=cur;speak(ITEMS[k].e,1,()=>unlock(k))};
-$('chal').onclick=chal;$('qlkgo').onclick=qLockSkip;SCGM.onTask(()=>{if(document.body.dataset.s==='mid')qLockPaint()});$('cgo').onclick=chGo;$('cstem').onclick=ev=>{if(ev.target.closest('#csay'))sayC()};$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
-$('copts').onclick=ev=>{const b=ev.target.closest('.copt');if(b&&!b.disabled)chPick(b)};
+$('chal').onclick=chal;$('qlkgo').onclick=qLockSkip;SCGM.onTask(()=>{if(document.body.dataset.s==='mid')qLockPaint()});$('cgo').onclick=chGo;$('pvarena').onclick=ev=>{if(ev.target.closest('#csay'))return sayC();const b=ev.target.closest('#pvblips .pvblip');if(b&&!b.disabled&&chOpen&&!pvPz)chPick(b)};$('pvhire').onclick=()=>pvDecide(true);$('pvpass').onclick=()=>pvDecide(false);$('pvhelp').onclick=pvHelp;$('pvback').onclick=pvBack;$('cwsay').onclick=()=>sayW(chQs[chk].e,1);$('cwnext').onclick=chNext;$('cont').onclick=cont;
 $('chests').onclick=ev=>{const b=ev.target.closest('.chest');if(b&&!b.disabled)chChest(b)};$('chdone').onclick=chRes;$('cdone').onclick=refl;
 /* 六種型的英文：點了唸美式發音；在 <summary> 裡面不要順便開關 */
 document.addEventListener('click',ev=>{const b=ev.target.closest('.tyen');if(b){ev.preventDefault();ev.stopPropagation();sayTy(b.dataset.ty,b)}},true);

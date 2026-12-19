@@ -1,0 +1,48 @@
+{
+ "old": {
+  "word teacher": {
+   "sec": 0.63,
+   "hear": "teacher",
+   "seg": "VVVVvvSSSSvVVVVVVVVVVvvv.SSSSSSSSSSvVVVVVVVVVVVVVVVVVVVVVVVVVvv"
+  },
+  "syl teacher 0": {
+   "sec": 0.48,
+   "hear": "a T",
+   "seg": "vVVVvvvSSSSSSSvVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVvvv"
+  },
+  "syl teacher 1": {
+   "sec": 0.47,
+   "hear": "char",
+   "seg": "vSSSSSSSSSSSSvVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVvv"
+  }
+ },
+ "new": {
+  "word teacher": {
+   "sec": 0.65,
+   "hear": "teacher",
+   "seg": "SSSSSSvVVVVVVVVVVVVVvv...SSSSSSSSSSSSvVVVVVVVVVVVVVVVVVVVVVVVVVvv",
+   "file": "eaa6f2b9e99f.mp3"
+  },
+  "syl teacher 0": {
+   "sec": 0.5,
+   "hear": "T",
+   "seg": "vVSSSSSSSSSSSSvVVVVVVVVVVVVVVVVVVVVVVVVVVvVVVVVvvv",
+   "file": "9101cbc70200.mp3"
+  },
+  "syl teacher 1": {
+   "sec": 0.41,
+   "hear": "Sure.",
+   "seg": "SSSSSSSSSSSSVVVVVVVVVVVVVVVVVVVVVVVVVVVvv",
+   "file": "ac4d72c4d257.mp3"
+  }
+ },
+ "alt": {
+  "word teacher": {
+   "sec": 0.58,
+   "hear": "teacher",
+   "seg": "vSSSSvVVVVVVVVVVvvv.SSSSSSSSSSSVVVVVVVVVVVVVVVVVVVVVVVVvvv"
+  }
+ },
+ "ok": true,
+ "note": "「cher」單獨一節電腦聽寫沒辦法核對（不是一個英文字），請老師用耳朵聽"
+}

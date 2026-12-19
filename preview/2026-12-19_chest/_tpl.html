@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>預覽｜🎁 寶箱新機制：職業金屬徽章（老師同意才換）</title>
+<style>
+/*FONT*/
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:#070b14;color:#e8eefc;font:22px/1.35 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden;
+ background-image:radial-gradient(1200px 700px at 80% -10%,#16233f 0,transparent 60%),radial-gradient(900px 600px at 0 110%,#10283a 0,transparent 60%);background-attachment:fixed}
+.en{font-family:'AndikaEmbed',"Segoe UI",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+#bxapp{max-width:1400px;margin:0 auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
+#bxnote{font-size:26px;font-weight:800;text-align:center;padding:8px 12px;border-radius:16px;background:#3a2a05;border:2px solid #f0a51c;color:#ffe08a}
+.bxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bxbar>span{font-size:22px;color:#8fa3c8;white-space:nowrap}
+.bxbtn{min-height:60px;padding:0 16px;border-radius:14px;background:#141d31;border:2px solid #2a3a5e;font-size:22px;font-weight:700;white-space:nowrap}
+.bxbar>span .bxbtn{color:#e8eefc}
+.bxbtn.on{background:linear-gradient(180deg,#2b5cff,#1b3fc0);border-color:#8fb0ff}
+.bxbtn.gold{background:linear-gradient(180deg,#ffd45e,#f0a51c);color:#231700;border-color:#ffe9a8}
+.bxbtn.t0{border-color:#c98a55}.bxbtn.t1{border-color:#c9d6e6}.bxbtn.t2{border-color:#ffd45e}.bxbtn.t3{border-color:#6fe6ff}.bxbtn.t4{border-color:#ff8ad8}
+#bxstage{flex:1;position:relative;min-height:540px;border-radius:24px;border:1.5px solid #24365c;background:#0a1120;overflow:hidden;display:flex}
+.bxp{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px;position:relative;min-width:0}
+#bxstage:not([data-p=cab]){max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+#bxstage[data-p=idle] #bxidle,#bxstage[data-p=pick] #bxpick,#bxstage[data-p=open] #bxopen,#bxstage[data-p=show] #bxshow,#bxstage[data-p=cab] #bxcab{display:flex}
+.bxh{font-size:34px;font-weight:800}
+.bxs{font-size:24px;color:#a9bbdf}
+#bxidle table{border-collapse:collapse;font-size:22px;max-width:980px}
+#bxidle th,#bxidle td{border:1.5px solid #2a3a5e;padding:8px 12px;text-align:left}
+#bxidle th{background:#141d31;color:#ffd45e;white-space:nowrap}
+/* ── 寶箱（純 CSS 畫的）── */
+#bxchests{display:flex;gap:clamp(14px,4vw,48px);align-items:flex-end;justify-content:center}
+.bxchest{position:relative;width:clamp(150px,22vw,230px);aspect-ratio:1/.86;background:none;padding:0;animation:bxbob 2.2s ease-in-out infinite;filter:drop-shadow(0 0 12px #ffd45e66) drop-shadow(0 8px 8px #000a)}
+.bxchest:nth-child(2){animation-delay:-.7s}.bxchest:nth-child(3){animation-delay:-1.4s}
+@keyframes bxbob{50%{transform:translateY(-10px)}}
+.bxlid,.bxbox{position:absolute;left:0;right:0;border:4px solid #1c0f05;background:linear-gradient(180deg,#8a5a2c,#5a3819)}
+.bxlid{top:0;height:42%;border-radius:46% 46% 8px 8px/70% 70% 8px 8px;background:linear-gradient(180deg,#a8703a,#6e4520);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bxbox{bottom:0;height:60%;border-radius:8px 8px 14px 14px}
+.bxlid::before,.bxbox::before{content:"";position:absolute;top:0;bottom:0;left:16%;width:12%;background:linear-gradient(90deg,#b8862a,#ffd45e,#b8862a);box-shadow:calc(clamp(150px,22vw,230px)*.56) 0 0 #d9a520;border-left:2px solid #0b0f1a;border-right:2px solid #0b0f1a}
+.bxbox::after{content:"";position:absolute;left:50%;top:-14%;width:20%;aspect-ratio:1/1.15;transform:translateX(-50%);border-radius:6px 6px 40% 40%;background:radial-gradient(circle at 50% 42%,#0b0f1a 0 16%,transparent 17%),linear-gradient(180deg,#ffe08a,#d9a520);border:3px solid #0b0f1a}
+.bxseam{position:absolute;left:4%;right:4%;top:40%;height:6%;border-radius:50%;background:var(--bxc,#fff);filter:blur(6px);opacity:0;transition:opacity .25s,height .25s}
+.bxcrack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bxcrack path{fill:none;stroke:var(--bxc,#fff);stroke-width:2.2;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 5px var(--bxc,#fff))}
+.bxchest[data-hit="1"] .bxcrack path:nth-child(-n+2),.bxchest[data-hit="2"] .bxcrack path:nth-child(-n+5),.bxchest[data-hit="3"] .bxcrack path{opacity:1}
+.bxchest[data-hit="1"] .bxseam{opacity:.5}.bxchest[data-hit="2"] .bxseam{opacity:.8;height:9%}.bxchest[data-hit="3"] .bxseam{opacity:1;height:14%}
+.bxchest.dim{opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s;animation:none;pointer-events:none}
+/* 開箱 */
+#bxopen{justify-content:flex-end;padding-bottom:28px;gap:10px}
+#bxbig{width:clamp(200px,30vmin,300px);animation:none;z-index:3}
+#bxbig.s1{animation:bxsh1 .35s}#bxbig.s2{animation:bxsh2 .4s}#bxbig.s3{animation:bxsh3 .5s}
+@keyframes bxsh1{25%{transform:translateX(-5px) rotate(-1deg)}75%{transform:translateX(5px) rotate(1deg)}}
+@keyframes bxsh2{20%{transform:translateX(-10px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+@keyframes bxsh3{15%{transform:translate(-16px,3px) rotate(-3deg)}30%{transform:translate(16px,-3px) rotate(3deg)}45%{transform:translate(-14px,2px) rotate(-2deg)}60%{transform:translate(14px,-2px) rotate(2deg)}80%{transform:translate(-6px,0)}}
+#bxbig.pop .bxlid{transform:translateY(-34%) rotate(-24deg)}
+#bxbig.pop .bxseam{opacity:1;height:22%;filter:blur(10px)}
+#bxpips{display:flex;gap:12px;justify-content:center}
+#bxpips i{width:22px;height:22px;border-radius:50%;border:3px solid #5d6f92;transition:all .2s}
+#bxpips i.on{background:#ffd45e;border-color:#ffd45e;box-shadow:0 0 14px #ffd45e}
+#bxtap{font-size:30px;font-weight:800;min-height:42px}
+#bxbeam{position:absolute;left:50%;bottom:22%;width:clamp(90px,16vmin,170px);height:0;transform:translateX(-50%);border-radius:60px 60px 0 0;opacity:0;z-index:2;
+ background:linear-gradient(0deg,var(--bxc) 0,color-mix(in srgb,var(--bxc) 55%,transparent) 55%,transparent 100%);filter:blur(3px);transition:height .5s cubic-bezier(.2,.9,.3,1),opacity .3s,width .3s}
+#bxbeam.on{height:80%;opacity:.95}
+#bxbeam.rb{background:linear-gradient(90deg,#ff5d6c,#ffb03a,#ffe75e,#5fe38a,#4fc3ff,#b07cff,#ff7ad9);-webkit-mask:linear-gradient(0deg,#000 0,#000 50%,transparent 100%);mask:linear-gradient(0deg,#000 0,#000 50%,transparent 100%);filter:blur(2px)}
+#bxbeam.w1{width:clamp(110px,20vmin,210px)}#bxbeam.w2{width:clamp(130px,24vmin,250px)}#bxbeam.w3{width:clamp(150px,28vmin,290px)}#bxbeam.w4{width:clamp(180px,34vmin,340px)}
+#bxbeam.jump{animation:bxjump .45s}
+@keyframes bxjump{0%{filter:blur(3px) brightness(3)}40%{transform:translateX(-50%) scaleX(1.5)}100%{filter:blur(3px) brightness(1)}}
+#bxtier{position:absolute;left:0;right:0;top:9%;font-size:clamp(40px,8vmin,84px);font-weight:900;letter-spacing:6px;color:var(--bxc);text-shadow:0 0 26px var(--bxc);opacity:0;z-index:4;pointer-events:none}
+#bxtier.on{opacity:1;animation:bxtin .4s}
+@keyframes bxtin{from{transform:scale(1.8);opacity:0}}
+#bxstage.quake{animation:bxquake .45s}
+@keyframes bxquake{20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(4px,-2px)}}
+#bxflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#bxflash.on{animation:bxflash .7s ease-out}
+#bxflash.long{animation:bxflash 1.3s ease-out}
+@keyframes bxflash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+/* 開出來 */
+#bxshow{gap:8px}
+#bxrays{position:absolute;left:50%;top:44%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;opacity:.0;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--bxc) 34%,transparent) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 46%);mask:radial-gradient(circle,#000 0,transparent 46%);animation:bxspin 26s linear infinite}
+#bxshow.go #bxrays{opacity:.8;transition:opacity .8s}
+@keyframes bxspin{to{transform:rotate(360deg)}}
+#bxstage.legend{background:radial-gradient(circle at 50% 44%,#5a4206 0,#2a1d02 55%,#120c00 100%);border-color:#ffd45e;box-shadow:0 0 0 3px #ffd45e88,0 0 60px #ffb03a88 inset}
+#bxstage.legend #bxrays{background:repeating-conic-gradient(from 0deg,#ffe9a8aa 0 6deg,transparent 6deg 15deg)}
+#bxnew{font-size:34px;font-weight:900;letter-spacing:2px;padding:2px 22px;border-radius:999px;background:#ff3d6e;color:#fff;box-shadow:0 0 24px #ff3d6eaa;opacity:0;z-index:2}
+#bxnew.up{background:linear-gradient(90deg,#2b5cff,#8a5cff)}
+#bxshow.go #bxnew{opacity:1;animation:bxtin .45s .9s both}
+#bxbadgeW{position:relative;z-index:2;width:clamp(210px,36vmin,330px);aspect-ratio:1;opacity:0}
+#bxshow.go #bxbadgeW{opacity:1;animation:bxout 1.1s cubic-bezier(.2,1.3,.4,1) both}
+#bxstage.legend #bxshow.go #bxbadgeW{animation-duration:1.9s}
+@keyframes bxout{0%{transform:scale(.05) rotateY(900deg);filter:brightness(4)}70%{filter:brightness(1.6)}100%{transform:none;filter:none}}
+#bxtname{font-size:clamp(34px,6vmin,58px);font-weight:900;letter-spacing:4px;color:var(--bxc);text-shadow:0 0 22px var(--bxc);z-index:2;line-height:1.1}
+#bxword{z-index:2;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:center;background:none;padding:4px 10px;min-height:60px;border-radius:14px}
+#bxword b{font-family:'AndikaEmbed',sans-serif;font-size:clamp(34px,5.4vmin,52px);color:#fff}
+#bxword span{font-size:26px;color:#cfe0ff}
+#bxplus{z-index:2;font-size:24px;font-weight:700;color:#ffd45e}
+#bxshow .bxbar{z-index:2}
+.bxpt{position:absolute;left:50%;top:44%;width:12px;height:12px;border-radius:3px;background:var(--bxc);pointer-events:none;z-index:1;animation:bxpt 1.4s ease-out forwards}
+@keyframes bxpt{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+/* ── 徽章（SVG＋CSS：厚度、反光掃過、等級顏色）── */
+.bxbadge{position:relative;display:block;width:100%;aspect-ratio:1;background:none;padding:0;border-radius:50%}
+.bxbadge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 0 var(--bxd)) drop-shadow(0 9px 10px #000a)}
+.bxbadge .bxic{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);font-size:var(--bxi,84px);line-height:1;text-align:center;filter:drop-shadow(0 3px 3px #0009)}
+.bxbadge .bxshine{position:absolute;inset:7%;border-radius:50%;overflow:hidden;pointer-events:none}
+.bxbadge .bxshine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:bxsweep 3.2s ease-in-out infinite}
+@keyframes bxsweep{0%,55%{left:-60%}100%{left:130%}}
+.bxbadge[data-t="4"]::before{content:"";position:absolute;inset:-5%;border-radius:50%;background:conic-gradient(#ff5d6c,#ffb03a,#ffe75e,#5fe38a,#4fc3ff,#b07cff,#ff7ad9,#ff5d6c);filter:blur(9px);opacity:.85;animation:bxspin 6s linear infinite}
+.bxstars{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:calc(var(--bxi,84px)*.2);letter-spacing:1px;color:#fff;text-shadow:0 1px 2px #000}
+.t0{--bxc:#e0a06a;--bxd:#5b3413}.t1{--bxc:#dfe9f5;--bxd:#56616f}.t2{--bxc:#ffd45e;--bxd:#8a5f06}.t3{--bxc:#6fe6ff;--bxd:#0d5a78}.t4{--bxc:#ff9ae0;--bxd:#7a3fb0}
+/* 徽章櫃 */
+#bxcab{justify-content:flex-start;gap:10px;padding:14px 10px}
+#bxcabh{font-size:32px;font-weight:800}
+#bxcabh b{color:#ffd45e;font-family:'AndikaEmbed',sans-serif}
+#bxcnt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#bxcnt span{padding:3px 14px;border-radius:999px;border:2px solid var(--bxc);color:var(--bxc);font-size:22px;font-weight:700;background:#0b1526}
+#bxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:100%;min-width:0}
+.bxcell{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:16px;background:#0e1830;border:1.5px solid #22324f;min-height:190px}
+.bxcell .bxbadge{width:96px;--bxi:38px}
+.bxcell.new{border-color:#ffd45e;box-shadow:0 0 0 3px #ffd45e88,0 0 26px #ffd45e66;animation:bxtin .5s}
+.bxcell b{font-family:'AndikaEmbed',sans-serif;font-size:20px;line-height:1.15;text-align:center;color:#fff;overflow-wrap:anywhere;max-width:100%}
+.bxcell small{font-size:20px;color:#a9bbdf;line-height:1.2;text-align:center}
+.bxcell em{font-style:normal;font-size:20px;font-weight:800;color:var(--bxc)}
+.bxlock{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1c2740,#0b111f);border:3px dashed #2f4064;display:grid;place-items:center;font-size:44px;font-weight:900;color:#3d5180}
+.bxcell.hid .bxlock{border-color:#5a3f86;color:#6f52a3}
+@media (prefers-reduced-motion:reduce){
+ .bxchest,#bxrays,.bxbadge .bxshine::after,.bxbadge[data-t="4"]::before{animation:none}
+ #bxbig.s1,#bxbig.s2,#bxbig.s3,#bxstage.quake,#bxbeam.jump{animation:none}
+ #bxshow.go #bxbadgeW{animation:bxfade .5s both}.bxpt{display:none}
+ @keyframes bxfade{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+<div id="bxapp">
+ <div id="bxnote">這是預覽頁，老師說「同意」才會換進正式版</div>
+ <div class="bxbar" id="bxrun">
+  <button class="bxbtn gold" data-b="4">🎁 答對 4 題的寶箱</button>
+  <button class="bxbtn gold" data-b="5">🎁 答對 5～6 題的寶箱</button>
+  <button class="bxbtn gold" data-b="7">🎁 7 題全對的寶箱</button>
+  <button class="bxbtn" id="bxcabb">🏅 看徽章櫃</button>
+  <button class="bxbtn" id="bxreset">🔄 清空重來</button>
+ </div>
+ <div class="bxbar" id="bxdirect"><span>直接看開箱：</span>
+  <button class="bxbtn t0" data-t="0">銅</button><button class="bxbtn t1" data-t="1">銀</button><button class="bxbtn t2" data-t="2">金</button><button class="bxbtn t3" data-t="3">鑽石</button><button class="bxbtn t4" data-t="4">傳說</button>
+  <span>　剛剛考的是：</span><span id="bxstns"></span>
+ </div>
+ <div id="bxstage" data-p="idle">
+  <section class="bxp" id="bxidle">
+   <div class="bxh">🎁 寶箱裡不再只是分數 ➜ 是「職業金屬徽章」</div>
+   <table>
+    <tr><th>現在</th><td>三選一，打開 ＝ ＋100／200／300 分</td></tr>
+    <tr><th>新的</th><td>打開 ＝ 一枚<b>職業徽章</b>（剛剛這一站考的字）＋ 原本的分數照給</td></tr>
+    <tr><th>5 個等級</th><td>銅 ➜ 銀 ➜ 金 ➜ 鑽石 ➜ 傳說。<b>答對愈多題，愈容易開到高等級</b></td></tr>
+    <tr><th>重複了</th><td>不浪費：那一枚徽章<b>升一級</b></td></tr>
+    <tr><th>🏅 徽章櫃</th><td>36 個職業各一枚；10 個「隱藏職業」要全對或收滿一站才有機會</td></tr>
+   </table>
+   <div class="bxs">👆 按上面金色的按鈕試試看</div>
+  </section>
+  <section class="bxp" id="bxpick">
+   <div class="bxh" id="bxwhy"></div>
+   <div id="bxchests"></div>
+   <div class="bxs">選一個寶箱</div>
+  </section>
+  <section class="bxp" id="bxopen">
+   <div id="bxtier" class="en"></div>
+   <div id="bxbeam"></div>
+   <button class="bxchest" id="bxbig" aria-label="點 3 下打開寶箱"></button>
+   <div id="bxpips"><i></i><i></i><i></i></div>
+   <div id="bxtap">👆 點 3 下，打開它！</div>
+  </section>
+  <section class="bxp" id="bxshow">
+   <div id="bxrays"></div>
+   <div id="bxnew" class="en">NEW!</div>
+   <div id="bxbadgeW"></div>
+   <div id="bxtname"></div>
+   <button id="bxword" aria-label="聽這個職業的英文"></button>
+   <div id="bxplus"></div>
+   <div class="bxbar"><button class="bxbtn gold" id="bxtocab">🏅 放進徽章櫃 ▶</button></div>
+  </section>
+  <section class="bxp" id="bxcab">
+   <div id="bxcabh"></div>
+   <div id="bxcnt"></div>
+   <div id="bxgrid"></div>
+  </section>
+  <div id="bxflash"></div>
+ </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="bxg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c79a"/><stop offset=".35" stop-color="#b9713a"/><stop offset=".6" stop-color="#e9b383"/><stop offset="1" stop-color="#7a4318"/></linearGradient>
+ <linearGradient id="bxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#9aa7b8"/><stop offset=".6" stop-color="#eef4fb"/><stop offset="1" stop-color="#6c7888"/></linearGradient>
+ <linearGradient id="bxg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#d79a12"/><stop offset=".6" stop-color="#ffe36e"/><stop offset="1" stop-color="#9a6a05"/></linearGradient>
+ <linearGradient id="bxg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".35" stop-color="#37b9e6"/><stop offset=".6" stop-color="#bff6ff"/><stop offset="1" stop-color="#136e94"/></linearGradient>
+ <linearGradient id="bxg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset=".3" stop-color="#ffb03a"/><stop offset=".55" stop-color="#ff7ad9"/><stop offset=".8" stop-color="#8f7bff"/><stop offset="1" stop-color="#4fc3ff"/></linearGradient>
+ <radialGradient id="bxen" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#2a3d66"/><stop offset="1" stop-color="#0a1120"/></radialGradient>
+</defs></svg>
+<script src="../../audio/syl/aud.js"></script>
+<script>
+/*DATA*/
+/* 🎁 寶箱新機制預覽（2026-12-19）。只有預覽：不送成績、不登入、不碰正式版的資料（自己的鑰匙 pv1219_chest）、沒有音效（只有錄好的英文發音）。
+   量測用：?fast=1（動畫縮短、自動開箱 6 秒 ➜ 0.6 秒）；window.__bx。 */
+var P=new URLSearchParams(location.search),FAST=P.get('fast')==='1',K=FAST?.1:1,RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),KEY='pv1219_chest';
+var $=function(i){return document.getElementById(i)};
+var TIER=[{zh:'銅',en:'BRONZE',c:'#e0a06a',pt:100},{zh:'銀',en:'SILVER',c:'#dfe9f5',pt:100},{zh:'金',en:'GOLD',c:'#ffd45e',pt:200},{zh:'鑽石',en:'DIAMOND',c:'#6fe6ff',pt:300},{zh:'傳說',en:'LEGEND',c:'#ff9ae0',pt:300}];
+/* 等級機率（看這一站答對幾題）：4 題 ➜ 銅 70／銀 25／金 5；5～6 題 ➜ 銀 50／金 35／鑽石 15；7 題全對 ➜ 金 50／鑽石 35／傳說 15 */
+var ODDS={4:[70,25,5,0,0],5:[0,50,35,15,0],7:[0,0,50,35,15]};
+var ALL=Object.keys(WD),INSTN={};STN.forEach(function(a){a.forEach(function(e){INSTN[e]=1})});var HID=ALL.filter(function(e){return !INSTN[e]});
+if(FAST){var fs=document.createElement('style');fs.textContent='*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}';document.head.appendChild(fs)}
+var lvl=1,own=load(),cur=null,hits=0,autoT=0,busy=false,tok=0,au=null,saidN=0;
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(own))}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rollTier(b){var o=ODDS[b],r=Math.random()*100,s=0;for(var i=0;i<5;i++){s+=o[i];if(r<s)return i}return o.lastIndexOf(Math.max.apply(null,o))}
+/* 抽哪一個職業：剛剛這一站考的字，還沒有的優先；7 題全對（或這一站都收齊了）有機會開到「隱藏職業」（不在五站裡的 10 個字）；都有了 ➜ 等級最低的那一枚升級 */
+function pickJob(b){var ws=STN[lvl-1].filter(function(e,i,a){return a.indexOf(e)===i}),fresh=ws.filter(function(e){return own[e]==null}),hid=HID.filter(function(e){return own[e]==null});
+ if(hid.length&&((b===7&&Math.random()<.4)||(!fresh.length&&Math.random()<.5)))return shuffle(hid)[0];
+ if(fresh.length)return shuffle(fresh)[0];
+ var low=Math.min.apply(null,ws.map(function(e){return own[e]}));return shuffle(ws.filter(function(e){return own[e]===low}))[0]}
+function draw(b,force){var t=force!=null?force:rollTier(b),e=pickJob(b),had=own[e],fin=had==null?t:Math.min(4,Math.max(had+1,t));
+ return {e:e,b:b,roll:t,from:had==null?-1:had,tier:fin,max:had===4,pt:TIER[fin].pt}}
+/* 聲音：只有錄好的整個字 */
+function stop(){tok++;try{if(au){au.onended=null;au.pause()}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function sayW(e){stop();saidN++;if(FAST)return;var A=(window.SYLAUD||{})['word '+e.toLowerCase()];
+ function fb(){try{var u=new SpeechSynthesisUtterance(e);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(x){}}
+ if(!A)return fb();try{if(!au)au=new Audio();au.src='../../audio/syl/'+A[0];var p=au.play();if(p&&p.catch)p.catch(fb)}catch(x){fb()}}
+/* ── 徽章：每一個等級外框不一樣（銅 圓／銀 齒輪邊／金 太陽邊／鑽石 六角切面／傳說 八角星＋皇冠＋彩虹光）── */
+function poly(n,r1,r2,rot){var p=[];for(var i=0;i<n*2;i++){var a=Math.PI*i/n+(rot||0),r=i%2?r2:r1;p.push((100+r*Math.sin(a)).toFixed(1)+','+(100-r*Math.cos(a)).toFixed(1))}return p.join(' ')}
+function badge(e,t){var g='url(#bxg'+t+')',s='';
+ if(t===0)s='<circle cx="100" cy="100" r="92" fill="'+g+'"/>';
+ else if(t===1)s='<polygon points="'+poly(18,95,88)+'" fill="'+g+'"/>';
+ else if(t===2)s='<polygon points="'+poly(16,98,84)+'" fill="'+g+'"/><circle cx="100" cy="100" r="80" fill="'+g+'" transform="rotate(90 100 100)"/>';
+ else if(t===3){var h=poly(3,97,97,0).split(' ');s='<polygon points="'+h.join(' ')+'" fill="'+g+'"/>'+h.map(function(p,i){return '<polygon points="100,100 '+p+' '+h[(i+1)%6]+'" fill="#fff" opacity="'+[.38,.05,.2,.02,.3,.12][i]+'"/>'}).join('')}
+ else s='<polygon points="'+poly(8,99,72)+'" fill="'+g+'"/><polygon points="'+poly(8,86,66,Math.PI/8)+'" fill="'+g+'" transform="rotate(180 100 100)" opacity=".85"/><path d="M78 20 L84 6 L92 15 L100 2 L108 15 L116 6 L122 20 Z" fill="#fff3b0" stroke="#9a6a05" stroke-width="2"/>';
+ s+='<circle cx="100" cy="100" r="'+(t===4?57:62)+'" fill="url(#bxen)" stroke="'+g+'" stroke-width="5"/><circle cx="100" cy="100" r="'+(t===4?50:55)+'" fill="none" stroke="#ffffff33" stroke-width="1.5"/>';
+ return '<button class="bxbadge t'+t+'" data-t="'+t+'" data-e="'+e+'" aria-label="'+TIER[t].zh+'徽章 '+e+'"><svg viewBox="0 0 200 200">'+s+'</svg><span class="bxic">'+WD[e][2]+'</span><span class="bxshine"></span><span class="bxstars">'+'★★★★★'.slice(0,t+1)+'</span></button>'}
+function chestHTML(){return '<div class="bxlid"></div><div class="bxbox"></div><div class="bxseam"></div><svg class="bxcrack" viewBox="0 0 100 86" preserveAspectRatio="none"><path d="M50 36 L46 50 L53 60"/><path d="M20 38 L27 52"/><path d="M72 37 L66 49 L74 58 L70 70"/><path d="M33 40 L38 56 L31 66"/><path d="M84 40 L88 54"/><path d="M12 44 L18 60 L13 72"/><path d="M58 40 L61 54 L55 66 L60 78"/><path d="M42 62 L47 76"/></svg>'}
+function panel(p){var s=$('bxstage');s.dataset.p=p;if(p!=='idle'&&s.scrollIntoView)s.scrollIntoView({block:p==='cab'?'start':'end'})}
+function wait(ms,f){return setTimeout(f,RM?Math.min(ms,250)*K:ms*K)}
+/* ── ① 選寶箱 ── */
+function begin(b,force){stop();clearTimeout(autoT);busy=false;$('bxstage').className='';cur=draw(b,force);hits=0;
+ $('bxwhy').textContent=force!=null&&!b?'直接看：'+TIER[force].zh+' 的開箱':(b===7?'🏆 7 題全對！':'答對 '+(b===5?'5～6':b)+' 題，')+'送你一個寶箱';
+ $('bxchests').innerHTML=[0,1,2].map(function(){return '<button class="bxchest" aria-label="寶箱">'+chestHTML()+'</button>'}).join('');panel('pick')}
+/* ── ② 點 3 下（6 秒沒點自己開）── */
+function choose(btn){if(busy)return;busy=true;[].forEach.call(document.querySelectorAll('#bxchests .bxchest'),function(x){if(x!==btn)x.classList.add('dim')});
+ wait(350,function(){var b=$('bxbig');b.innerHTML=chestHTML();b.className='bxchest';b.dataset.hit=0;b.style.setProperty('--bxc','#fff');b.disabled=false;$('bxbeam').className='';$('bxtier').className='en';$('bxtier').textContent='';
+  [].forEach.call($('bxpips').children,function(i){i.className=''});$('bxtap').textContent='👆 點 3 下，打開它！';$('bxtap').style.visibility='visible';$('bxpips').style.visibility='visible';panel('open');busy=false;arm()})}
+function arm(){clearTimeout(autoT);autoT=setTimeout(function(){hit(true)},6000*K)}
+function hit(auto){if($('bxstage').dataset.p!=='open'||hits>=3)return;hits++;var b=$('bxbig');b.dataset.hit=hits;b.classList.remove('s1','s2','s3');void b.offsetWidth;b.classList.add('s'+hits);$('bxpips').children[hits-1].className='on';
+ $('bxtap').textContent=hits===1?'💥 裂開了！再點！':hits===2?'✨ 光透出來了！最後一下！':'…';
+ if(hits<3){if(auto)autoT=setTimeout(function(){hit(true)},500*K);else arm();return}
+ clearTimeout(autoT);b.disabled=true;$('bxtap').style.visibility='hidden';$('bxpips').style.visibility='hidden';wait(450,beam)}
+/* ── ③ 光柱：從銅色開始，一級一級往上跳（懸疑），停在真正的等級 ── */
+function beam(){var b=$('bxbig'),bm=$('bxbeam'),st=$('bxstage'),T=cur.tier,i=0;b.classList.add('pop');
+ function step(){var t=TIER[i];st.style.setProperty('--bxc',t.c);b.style.setProperty('--bxc',t.c);bm.className='on w'+i+(i===4?' rb':'')+(i?' jump':'');
+  var tx=$('bxtier');tx.className='en';void tx.offsetWidth;tx.textContent=i<T?'?':t.en;tx.className='en on';
+  if(i){st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake')}
+  if(i<T){i++;wait(i===T?1250:720,step)}else wait(T===4?1500:900,reveal)}
+ step()}
+/* ── ④ 閃光 ➜ 徽章從光裡轉出來 ── */
+function reveal(){var t=cur.tier,T=TIER[t],st=$('bxstage'),f=$('bxflash');f.className='';void f.offsetWidth;f.className=t===4?'on long':'on';
+ own[cur.e]=t;save();
+ wait(120,function(){st.classList.toggle('legend',t===4);st.style.setProperty('--bxc',T.c);var s=$('bxshow');s.className='bxp t'+t;$('bxbadgeW').innerHTML=badge(cur.e,t);$('bxbadgeW').firstChild.style.setProperty('--bxi','clamp(76px,13vmin,120px)');
+  var n=$('bxnew');if(cur.from<0){n.className='en';n.textContent='NEW!'}else{n.className='up';n.textContent='升級　'+TIER[cur.from].zh+' ➜ '+T.zh}
+  if(cur.max){n.className='up';n.textContent='已經是最高的 傳說'}
+  $('bxtname').innerHTML='<span class="en">'+T.en+'</span>　'+T.zh+'徽章';$('bxword').innerHTML='<b>'+cur.e+'</b><span>'+WD[cur.e][1]+'　🔊</span>';$('bxplus').textContent='⚡ 遊戲積分 ＋'+cur.pt+'（不影響正確率）';
+  panel('show');void s.offsetWidth;s.classList.add('go');burst(t);wait(t===4?1700:1000,function(){sayW(cur.e)})})}
+function burst(t){[].forEach.call(document.querySelectorAll('.bxpt'),function(x){x.remove()});if(RM)return;var n=[14,18,26,34,60][t],s=$('bxshow');
+ for(var i=0;i<n;i++){var p=document.createElement('i');p.className='bxpt';var a=Math.random()*6.283,d=160+Math.random()*(t===4?520:340);p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.animationDelay=(Math.random()*(t===4?.9:.25))+'s';
+  if(t===4)p.style.background=['#ff5d6c','#ffb03a','#ffe75e','#5fe38a','#4fc3ff','#b07cff','#ff7ad9'][i%7];s.appendChild(p)}}
+/* ── 🏅 徽章櫃 ── */
+function cabinet(mark){stop();clearTimeout(autoT);$('bxstage').className='';var got=ALL.filter(function(e){return own[e]!=null});
+ $('bxcabh').innerHTML='🏅 徽章櫃　收集 <b>'+got.length+'／'+ALL.length+'</b>';
+ $('bxcnt').innerHTML=TIER.map(function(T,i){return '<span class="t'+i+'">'+T.zh+' '+got.filter(function(e){return own[e]===i}).length+'</span>'}).join('');
+ $('bxgrid').innerHTML=ALL.map(function(e){var t=own[e],h=!INSTN[e];
+  return t==null?'<div class="bxcell'+(h?' hid':'')+'" data-e="'+e+'"><div class="bxlock">？</div><small>'+(h?'隱藏職業':'還沒拿到')+'</small></div>'
+   :'<div class="bxcell t'+t+(e===mark?' new':'')+'" data-e="'+e+'" data-t="'+t+'"><div style="width:96px">'+badge(e,t)+'</div><b>'+e+'</b><small>'+WD[e][1]+'</small><em>'+TIER[t].zh+'</em></div>'}).join('');
+ panel('cab');var m=mark&&document.querySelector('.bxcell.new');if(m&&m.scrollIntoView)m.scrollIntoView({block:'center'})}
+/* ── 按鈕 ── */
+STN.forEach(function(a,i){var b=document.createElement('button');b.className='bxbtn en'+(i?'':' on');b.dataset.s=i+1;b.textContent='第 '+(i+1)+' 站';b.style.minWidth='60px';$('bxstns').appendChild(b)});
+$('bxstns').style.display='inline-flex';$('bxstns').style.gap='6px';$('bxstns').style.flexWrap='wrap';
+$('bxstns').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;lvl=+b.dataset.s;[].forEach.call($('bxstns').children,function(x){x.classList.toggle('on',x===b)})});
+$('bxrun').addEventListener('click',function(ev){var b=ev.target.closest('[data-b]');if(b)begin(+b.dataset.b)});
+$('bxdirect').addEventListener('click',function(ev){var b=ev.target.closest('[data-t]');if(b)begin(0,+b.dataset.t)});
+$('bxchests').addEventListener('click',function(ev){var b=ev.target.closest('.bxchest');if(b)choose(b)});
+$('bxbig').addEventListener('click',function(){hit(false)});
+$('bxtocab').onclick=function(){cabinet(cur&&cur.e)};$('bxcabb').onclick=function(){cabinet()};
+$('bxreset').onclick=function(){var b=this;if(b.dataset.sure){own={};save();delete b.dataset.sure;b.textContent='🔄 清空重來';b.classList.remove('on');stop();clearTimeout(autoT);$('bxstage').className='';panel('idle');return}
+ b.dataset.sure=1;b.textContent='⚠ 再按一次 ＝ 清空';b.classList.add('on');setTimeout(function(){if(b.dataset.sure){delete b.dataset.sure;b.textContent='🔄 清空重來';b.classList.remove('on')}},4000)};
+document.addEventListener('click',function(ev){var w=ev.target.closest('#bxword');if(w&&cur)return sayW(cur.e);var b=ev.target.closest('.bxbadge');if(b)sayW(b.dataset.e)});
+window.__bx={st:function(){return {p:$('bxstage').dataset.p,cur:cur,hits:hits,own:own,said:saidN,lvl:lvl}},roll:rollTier,draw:draw,ODDS:ODDS,TIER:TIER,HID:HID,set:function(o){own=o;save()},pickJob:pickJob};
+</script>
+</body>
+</html>

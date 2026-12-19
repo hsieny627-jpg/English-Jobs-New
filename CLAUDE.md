@@ -17,6 +17,26 @@
    - 使用者回答以後，**用使用者自己的例子再對一次**（例：照這樣做，mechanic 會變成 me·cha·nic，對嗎？），對得上才動手。
    - 問題要寫得秒懂：一句話＋左右對照的表，不用術語（教訓：寫「一個子音跟後面走、照 Cambridge 切點」使用者看不懂，改成「現在 ➜ 改之後」的表就懂了）。
 
+## 2026-12-19（先讀）⚡ 圖鑑挑戰換成新玩法（丙：兩個輪流）、開場說明 3 幕、teacher 發音重做、🎁 寶箱新機制預覽頁
+
+| 東西 | 規則（老師的決定） | 檔案／指令 |
+|---|---|---|
+| ⚡ 圖鑑挑戰的作答方式 | 老師選 **丙 兩個輪流**：**第 1、3、5 站 ＝ 玩法 A 🛰 Signal Lock 訊號鎖定；第 2、4 站 ＝ 玩法 B 🪪 Hire or Pass 徵才快判**（`pvMode()` ＝ 站數單數 A、雙數 B）。**沒變的**：出題 `chMake`、計分算式、綠底答錯頁 `chWrong`、`chFin`、`chRes`、`chSend`、`chLog` 格式、成績代號 `g?gm_job-qz1～5`。舊的四個按鈕（`#cstem`、`#copts`）拿掉了（`.copt` 等舊 CSS 還留著沒用到）。 | `_build_quiz.js` 裡 `pv` 開頭的 CSS／JS（`pvDeck`、`pvDraw`、`pvDecide`、`pvRev`、`pvLine`…）➜ `node _build_quiz.js` |
+| 玩法 A | 要找的職業在雷達正中央；四個訊號的英文照音節一段一段解開（每 0.9 秒一段），愈早鎖定速度分愈高；點訊號 ＝ 作答 | `chRender`、`pvRevStep` |
+| 玩法 B 的牌組 | **每題 5 張工作證**：1 張正確＋4 張最像的錯字（先用這一題原本的 3 個錯選項，再從 `SIM` 補 1 張；避開 `ALSO`；不夠才用同一站的字）。**正確那張隨機在第 1～4 張，永遠不是最後一張**（所以「前面都放掉、最後一張一定對」猜不到）。**畫面不顯示第幾張、共幾張、剩幾張。** 放掉正確那張 ＝ 答錯，綠底頁第一行「🪪 你放掉了正確的工作證」；錄取錯的 ＝ 答錯（照原本的綠底頁）。`chLog` 格式不變（放掉 ＝ 記成答錯）。 | `pvDeck(q)`、`pvDecide(hire)`、`chAns(btn,'pass')`、`chWrong(pick,pass)` |
+| 開場說明頁（每種玩法） | 進挑戰先看 **3 幕自動播放的小動畫**（用遊戲自己的元件示範）：🎯 怎麼玩 ➜ ⚠ 注意 ➜ 📘 你會學會；每幕一句話（≦ 16 個中文字）＋大圖示，字 ≧ 22px；〔⏸ 暫停〕〔🔁 再播一次〕〔🐢 慢速〕；金色〔👌 懂了，開始！〕**三幕演完才亮**（灰色不能按）。看過一次記在這台平板（`localStorage` `jobq_tutA`／`jobq_tutB`）➜ 下次按鈕直接亮（動畫照樣播）。示範用的字固定：A ＝ firefighter；B ＝ doctor／actor。 | `pvTut`、`pvSteps`、`pvSeen`、`PVCAP`、`PVEX` |
+| 挑戰中的〔❓ 怎麼玩〕 | 做法：**蓋一整頁重播那 3 幕，時鐘暫停**；按〔▶ 回到題目〕時把暫停的時間加回去（`chT0+=暫停的毫秒`），音節解開也停住。時鐘還沒開始跑（題目剛出來 0.35 秒內）按了沒反應。 | `pvHelp()`、`pvBack()`、`#pvhelpbox` |
+| 量測用快轉 | `window.__PVFAST=true`（開頁以前設）：說明動畫每一步 ≦ 30ms、音節 0.15 秒解一段、不唸示範字。**正式頁不會有這個旗標。** | `_verify_1217.js` 的 `mk()`、`_verify.js` |
+| 🎁 寶箱的字 | 刪掉「（只有好事）」「只有好事」（畫面上所有地方）。**寶箱機制這次沒改**（還是三選一 ＋100／200／300）。 | `chFin` |
+| `teacher` 發音 | 量到的問題：① 整個字最前面有約 0.05 秒多出來的聲音（放慢時電腦聽成「A teacher」）、/iː/ 只有約 0.12 秒；② 音節 `tea` 電腦聽成「a T」；③ 音節 `cher` 電腦聽成「char」（Kokoro 單獨唸重音 /ɝ/ 會像 /ɑr/）。重做：整個字 ＝ af_bella 速度 0.75＋切掉開頭多出來的聲音（聽寫 ＝ teacher）；`tea` ＝ 唸單字 tea 0.85＋切開頭；**`cher` ＝ 從新的整個字切出後半段**（單獨合成的都像 char）。`cher` 不是英文字，電腦聽寫沒辦法核對 ➜ **等老師用耳朵聽**。舊檔留在試聽頁；備用 B ＝ 整個字速度 0.85。 | `TTS_MODELS=/tmp/models python3 _tts/fix_teacher.py` ➜ `audio/syl/aud.js`、`evidence/teacher_fix.json`；試聽頁 `preview/2026-12-19_teacher/`（https://hsieny627-jpg.github.io/English-Jobs-New/preview/2026-12-19_teacher/ ） |
+| ⚠ `audio/syl/_fix.json` | 記著「手動修過的鑰匙」（現在 ＝ teacher 的 3 個）。**`_syl_audio.py` 重跑時會跳過這些鑰匙、不刪它們的檔**；不要把這個檔刪掉，不然 teacher 會被蓋回舊的做法。`jobdex.html` 也是讀 `audio/syl/aud.js`，所以自動用到新檔（`jobdex.html` 本身沒有動）。 | `_syl_audio.py` |
+| ❓ 還沒處理（要先問老師） | 同樣的毛病別的字可能也有：音節檔開頭多出來的聲音、「-er」音節單獨唸像「ar」（量到 baker 的 `ker` 聽成 car、painter 的 `ter` 聽成 tar）。這次只修 teacher（老師只說這一個字）。 | — |
+| 🎁 寶箱新機制 ＝ **只有預覽頁** | 職業金屬徽章 36 個 ✕ 5 級（銅／銀／金／鑽石／傳說）、答對愈多等級愈高、重複 ＝ 升級、點 3 下開箱＋等級懸疑、🏅 徽章櫃。**老師說「同意」才換進 `quiz.html`**；怎麼換、AI 自己做的 5 個判斷（含 10 個「隱藏職業」）、照實填的 🔒 新遊戲元素檢驗表都在 README。 | `preview/2026-12-19_chest/`（`_tpl.html` ➜ `node preview/2026-12-19_chest/_build.js`；`README.md`）https://hsieny627-jpg.github.io/English-Jobs-New/preview/2026-12-19_chest/ |
+| 📷 職業圖換真的照片 ＝ **只有預覽頁** | 老師選「乙 換真的職業照片（先做預覽頁）」。36 個職業裡 19 個已經有合法照片（主網站 `dream/ph` 的 Pexels 照片，第一張；veterinarian ＝ vet、chef ＝ cook、hairstylist ＝ hairdresser、painter ＝ artist），另外 17 個還沒找。**老師說「同意」才找另外 17 張（一張一張看過）、才換進 `quiz.html`。** 出處在 `credits.json`、頁面最下面。 | `preview/2026-12-19_photo/`（`node preview/2026-12-19_photo/_build.js`；主網站不在旁邊時用 `DREAM_PH=…/dream/ph`，沒有就用已經複製好的 `ph/`＋`credits.json`）https://hsieny627-jpg.github.io/English-Jobs-New/preview/2026-12-19_photo/ |
+| 舊預覽頁 | `preview/2026-12-18_challenge/` 留著，最上面加「✅ 已經換進正式版」。**`quiz.html` 重 build 以後，兩個預覽頁的 `_build.js` 都要重跑**（它們從 `quiz.html` 讀資料，量測會抓不一樣）。 | — |
+| 量測（全部 0 失敗才推） | `export NODE_PATH=/opt/node22/lib/node_modules` ➜ `node _verify_1217.js`（第 ⑤ 段 ＝ 新玩法：牌組規則、說明動畫真的時間、三種螢幕 ✕ 兩種玩法 ✕ 三種走法、❓ 暫停、成績格式）、`node _verify_1218.js`、`node _verify.js`、`node preview/2026-12-18_challenge/_verify.js`、`node preview/2026-12-19_chest/_verify.js`、`node preview/2026-12-19_teacher/_verify.js`。都擋掉網路、不送真的成績。 | — |
+| 不要碰 | `jobdex.html`、`_build_jobdex.js`、`_jobdex*`（老師自己改好的）；不要加任何音效。 | — |
+
 ## 2026-12-18（先讀）第一百二十九次：山口百惠刪第 7 句、⚡ 圖鑑挑戰新玩法預覽頁、📌 任務／上鎖
 
 | 東西 | 規則 | 檔案／指令 |
@@ -34,7 +54,7 @@
 | 六種型英文（Realistic…Conventional） | 每一個出現的地方都是按鈕 `.tyen`：點了唸美式發音（錄好的檔 `ty R`…`ty C`）＋亮起來；窄的地方（六張卡、圖鑑欄）🔊 放在字下面 | `_build_quiz.js` `tyEn()`、`sayTy()` |
 | ⚡ 圖鑑挑戰（每一站後面） | **7 題**：前 6 題 ＝ 這一站解鎖的每一個字都考到（🎧 聽音選字／看圖＋中文選字 輪流；第 5 站只有 5 個不同的字 ➜ 第 6 題換題型再考一個）；**第 7 題 👑 總複習** ＝ 之前走過的站的字（第 1 站 ＝ 本站），以前答錯的字優先（`jobq_miss`），選項全部來自走過的站 | `chMake(k)` |
 | 選項 | 全英文四選一；錯選項 ＝ `SIM`（每個字最像的 5 個）；`ALSO` ＝ 不可以一起當選項的（其實也算對） | `_build_quiz.js` 最上面 |
-| 時間、分數 | 每題 **15 秒**；答對 100 ＋ ⚡ 速度（剩幾秒 ÷ 15 × 900）＋ 🔥 連對 × 20；連對 ≧ 3 題 ✖2；👑 第 7 題 ✖2；答對 ≧ 4 題 ➜ 🎁 三選一寶箱（＋100／200／300，只有好事）；★ 7 題 ＝ 3、5～6 ＝ 2、3～4 ＝ 1 | `chAns`、`chFin` |
+| 時間、分數 | 每題 **15 秒**；答對 100 ＋ ⚡ 速度（剩幾秒 ÷ 15 × 900）＋ 🔥 連對 × 20；連對 ≧ 3 題 ✖2；👑 第 7 題 ✖2；答對 ≧ 4 題 ➜ 🎁 三選一寶箱（＋100／200／300；2026-12-19 畫面上的「只有好事」刪掉了）；★ 7 題 ＝ 3、5～6 ＝ 2、3～4 ＝ 1 | `chAns`、`chFin` |
 | 正確率 vs 積分 | **正確率只看對錯**；速度分 ＝ 這台平板的「⚡ 個人積分」（`jobpts`）＋ 每站最高紀錄（`jobq_best`），不影響正確率 | `SCGM.pts()` |
 | 答錯／時間到 | **綠底解說頁**：你選的（紅）➜ 正確答案（圖＋英文＋每個字正下方中文）＋ 唸 2 次，唸完〔▶ 下一題〕才亮 | `chWrong` |
 | 🌟 職業代表人物 `heroes.html` | 4 位（大谷翔平、山口百惠、戴資穎、陳傑憲）：選單 ➜ 短文動畫（一句一句、自動唸、唸到哪亮到哪、每個字正下方中文、唸完才出整句中文＋〔下一句〕才亮；〔⏸〕〔🔁〕〔🐢〕）➜ 💡 我學到什麼 ➜ 📝 5 題（15 秒、計分同上、沒有 ✖2）➜ 綠底解說頁（正確答案＋短文的證據句）➜ 成績 | **資料 `_heroes_data.js`** ➜ `node _build_heroes.js` |

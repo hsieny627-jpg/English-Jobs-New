@@ -193,7 +193,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
       ok(html.includes(t), `quiz.html 少了：${t}`);
     const stub = () => { window.speechSynthesis.speak = u => setTimeout(() => u.onend && u.onend(), 5); window.speechSynthesis.cancel = () => {}; };
     const q = await browser.newPage();
-    await q.addInitScript(stub);
+    await q.addInitScript(stub); await q.addInitScript(() => { window.__PVFAST = true; }); // 2026-12-19：挑戰開場說明動畫快轉
     const qe = []; q.on('pageerror', e => qe.push(e.message));
     await q.goto(url('story.html'));
     const words = await q.evaluate(() => W.map(d => d.e));
@@ -205,7 +205,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
         const root = document.querySelector(sel), rr = root.getBoundingClientRect();
         const vis = e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed';
         return { over: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-          out: [...root.querySelectorAll('*')].filter(e => vis(e) && !e.closest('.tw,svg,.fly,.train') && e.getBoundingClientRect().right > Math.min(rr.right, innerWidth) + 2).map(e => e.className || e.tagName).slice(0, 3),
+          out: [...root.querySelectorAll('*')].filter(e => vis(e) && !e.closest('.tw,svg,.fly,.train,.pvsweep') && e.getBoundingClientRect().right > (e.closest('.pvplay') ? innerWidth : Math.min(rr.right, innerWidth)) + 2).map(e => e.className || e.tagName).slice(0, 3),
           small: [...root.querySelectorAll('button,a')].filter(e => vis(e) && !e.closest('.tw') && (e.getBoundingClientRect().height < 48 || e.getBoundingClientRect().width < 48)).map(e => e.textContent.trim()).slice(0, 3),
           tiny: [...root.querySelectorAll('*')].filter(e => vis(e) && !e.closest('#ev,svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.textContent.trim()).slice(0, 3),
           body: [...root.querySelectorAll('.qz,.three p,.why div,.rc h3,.say1x,.psay,.think')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize)) };
@@ -241,10 +241,10 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
           await q.click('#chal'); await q.waitForTimeout(400);
           await inView('#cgo', '挑戰「開始」'); await q.click('#cgo'); await q.waitForTimeout(450);
           for (let c = 0; c < 7; c++) { // 2026-12-17：每站 7 題（6 個字＋👑 總複習）、每題 15 秒、答錯 ➜ 綠底解說頁
-            if (c < 2 || c === 6) { await look('#chal-s', '圖鑑挑戰'); await inView('#copts', '挑戰選項'); }
-            const lvjobs = await q.$$eval('.copt', b => b.map(x => x.dataset.e));
+            if (c < 2 || c === 6) { await look('#chal-s', '圖鑑挑戰'); await inView('#pvarena', '挑戰作答區'); }
+            const lvjobs = await q.evaluate(() => chQs[chk].o); // 2026-12-19 新玩法：第 1、3、5 站 ＝ 訊號鎖定（點訊號）；第 2、4 站 ＝ 徵才快判（工作證 ✔ HIRE）
             ok(lvjobs.length === 4 && new Set(lvjobs).size === 4, `${name}：挑戰不是 4 個不同的選項`);
-            await q.click(c === 1 ? '.copt:not([data-ok])' : '.copt[data-ok]');
+            await q.evaluate(bad => { const x = chQs[chk], pick = e => bad ? e !== x.e : e === x.e; if (pvMode() === 'A') [...document.querySelectorAll('#pvblips .pvblip')].find(b => pick(b.dataset.e)).click(); else { pvCardI = x.d.findIndex(pick); pvDraw(); document.getElementById('pvhire').click(); } }, c === 1);
             if (c === 1) { await q.waitForTimeout(700);
               ok(await q.$eval('#chal-s', e => e.dataset.p) === 'wrong' && (await q.$eval('#cwok', e => e.textContent)).length > 3, `${name}：答錯沒有綠底解說頁`);
               await look('#chal-s', '挑戰答錯頁');
@@ -320,7 +320,7 @@ const ok = (c, m) => { n++; if (!c) bad(m); };
     // 計分：全部「不確定」＝一樣多；只喜歡 🎨 ＝ 🎨 最高
     const run = async f => { await q.goto(url('quiz.html')); await q.evaluate(() => { start(); document.getElementById('sail').click(); });
       for (let k = 0; k < 30; k++) { const t = await q.evaluate(k => ITEMS[k].t, k); await q.evaluate(([v, k]) => { pick(v); unlock(k); next(); }, [f(t), k]);
-        if (k % 6 === 5) await q.evaluate(() => { chal(); chGo(); for (let c = 0; c < 7; c++) { chPick(document.querySelector('.copt[data-ok]')); chNext(); } cont(); }); }
+        if (k % 6 === 5) await q.evaluate(() => { chal(); chGo(); for (let c = 0; c < 7; c++) { (() => { const x = chQs[chk]; if (pvMode() === 'A') chPick([...document.querySelectorAll('#pvblips .pvblip')].find(b => b.dataset.e === x.e)); else { pvCardI = x.d.indexOf(x.e); pvDraw(); pvDecide(true); } })(); chNext(); } cont(); }); }
       return q.evaluate(() => ({ top: document.getElementById('top').textContent, tops: [...document.querySelectorAll('#tops .tg')].map(g => g.dataset.t), oth: document.querySelectorAll('#others .tg').length })); };
     let r = await run(() => 3);
     ok(r.top.includes('一樣多') && r.tops.length === 0 && r.oth === 6, `計分：全部不確定，結果不對 ${JSON.stringify(r)}`);

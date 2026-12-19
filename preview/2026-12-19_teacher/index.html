@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>試聽｜teacher 的聲音（舊的 ↔ 新的）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 60px;background:#F4F6FA;color:#1B2B4B;font:26px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1000px;margin:0 auto}
+h1{font-size:40px;margin:0 0 8px;line-height:1.25}
+.lead{font-size:28px;margin:0 0 20px}
+.card{background:#fff;border:3px solid #DFE4EE;border-radius:24px;padding:20px;margin:0 0 20px}
+.card h2{margin:0 0 4px;font-size:34px}
+.card h2 b{font-family:"Segoe UI",Arial,sans-serif;font-size:48px;color:#0E5A8A}
+.why{font-size:24px;color:#4A5875;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+button{flex:1;min-width:240px;min-height:96px;border-radius:20px;border:4px solid #1B2B4B;background:#fff;color:#1B2B4B;font-size:30px;font-weight:700;line-height:1.25;font-family:inherit;cursor:pointer;padding:8px 14px}
+button small{display:block;font-size:22px;font-weight:500}
+button.new{background:#E9F7EE;border-color:#2E9358}
+button.alt{background:#FFF8E1;border-color:#D9A520}
+button.on{box-shadow:0 0 0 8px #D9A52088;transform:scale(1.03)}
+table{border-collapse:collapse;width:100%;font-size:24px;background:#fff;border-radius:16px;overflow:hidden}
+th,td{border:2px solid #DFE4EE;padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#1B2B4B;color:#fff}
+.ask{background:#FFFBEF;border:3px dashed #D9A520;border-radius:24px;padding:20px;font-size:28px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>🔊 試聽：teacher 的聲音</h1>
+<p class="lead">新的聲音<b>已經換進網站</b>。請按按鈕，用耳朵比一比〔舊的〕和〔新的〕。</p>
+
+<section class="card">
+ <h2>① 整個字 <b>teacher</b></h2>
+ <p class="why">新的：開頭多出來的「ㄜ」切掉了；tea 的「ㄧ ——」唸長一點。</p>
+ <div class="row">
+  <button data-src="au/old_word_teacher.mp3">▶ 舊的</button>
+  <button class="new" data-key="word teacher">▶ 新的<small>（網站現在用這個）</small></button>
+  <button class="alt" data-src="au/alt_word_teacher.mp3">▶ 備用 B<small>（跟舊的一樣快，只切掉開頭的「ㄜ」）</small></button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>② 第 1 個音節 <b>tea</b></h2>
+ <p class="why">新的：開頭多出來的「ㄜ」切掉了。</p>
+ <div class="row">
+  <button data-src="au/old_syl_teacher_0.mp3">▶ 舊的</button>
+  <button class="new" data-key="syl teacher 0">▶ 新的<small>（網站現在用這個）</small></button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>③ 第 2 個音節 <b>cher</b></h2>
+ <p class="why">舊的聽起來偏向「char（ㄑㄚˊ ㄦ）」。新的 ＝ 直接從新的 teacher 切下來的後半段。</p>
+ <div class="row">
+  <button data-src="au/old_syl_teacher_1.mp3">▶ 舊的</button>
+  <button class="new" data-key="syl teacher 1">▶ 新的<small>（網站現在用這個）</small></button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>④ 連起來聽：<b>tea</b> ➜ <b>cher</b> ➜ <b>teacher</b></h2>
+ <div class="row">
+  <button data-seq="au/old_syl_teacher_0.mp3|au/old_syl_teacher_1.mp3|au/old_word_teacher.mp3">▶ 舊的（三個連著）</button>
+  <button class="new" data-seqkey="syl teacher 0|syl teacher 1|word teacher">▶ 新的（三個連著）</button>
+ </div>
+</section>
+
+<table>
+ <tr><th>電腦量到的</th><th>舊的</th><th>新的</th></tr>
+ <tr><td>整個字：t 前面多出來的聲音</td><td>約 0.05 秒（像「ㄜ-teacher」）</td><td>沒有</td></tr>
+ <tr><td>整個字：tea 的「ㄧ ——」</td><td>約 0.12 秒</td><td>約 0.16 秒</td></tr>
+ <tr><td>整個字：電腦聽寫</td><td>teacher</td><td>teacher</td></tr>
+ <tr><td>音節 tea：電腦聽寫</td><td>a T（前面多一個音）</td><td>T（跟 tea 同音）</td></tr>
+ <tr><td>音節 cher：電腦聽寫</td><td>char</td><td>Sure（電腦沒辦法核對單獨一節，<b>請老師用耳朵聽</b>）</td></tr>
+</table>
+
+<p class="ask" style="margin-top:20px">請老師回答：<br>整個字用 <b>新的</b>／<b>備用 B</b>／<b>都不對（請說哪裡怪）</b>？<br>音節 tea、cher：<b>可以</b>／<b>不對（請說哪裡怪）</b>？</p>
+</main>
+<script src="../../audio/syl/aud.js"></script>
+<script>
+var au=new Audio(),tok=0;
+function src(b,k){return k?'../../audio/syl/'+window.SYLAUD[k][0]:b}
+function play(list,btn){tok++;var my=tok,i=0;document.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on')});btn.classList.add('on');
+ function one(){if(my!==tok)return;if(i>=list.length){btn.classList.remove('on');return}au.src=list[i++];au.onended=function(){setTimeout(one,450)};au.onerror=function(){btn.classList.remove('on')};au.play().catch(function(){btn.classList.remove('on')})}
+ one()}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.seq)return play(b.dataset.seq.split('|'),b);
+ if(b.dataset.seqkey)return play(b.dataset.seqkey.split('|').map(function(k){return src('',k)}),b);
+ play([src(b.dataset.src,b.dataset.key)],b)});
+</script>
+</body>
+</html>

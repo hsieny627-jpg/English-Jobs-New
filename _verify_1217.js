@@ -1,4 +1,4 @@
-// 量測 2026-12-17：node _verify_1217.js（只印失敗項＋一行總結；截圖：node _verify_1217.js shot <資料夾>）
+// 量測 2026-12-17（2026-12-19 加 ⑤ 新玩法 A／B、開場說明、〔❓ 怎麼玩〕）：node _verify_1217.js（只印失敗項＋一行總結；截圖：node _verify_1217.js shot <資料夾>）
 // 🧭 職業興趣探險 的「⚡ 圖鑑挑戰」（每站 7 題、15 秒、速度分、六種型英文會播音檔）＋ 🌟 職業代表人物 heroes.html。
 // 一律擋掉真的 Google（絕對不送到真的成績表），用假的伺服器收成績、檢查送出去的格式。
 const { chromium } = require('playwright');
@@ -38,7 +38,7 @@ D.heroes.forEach(h => {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
-  const mk = async (w, h, me) => { const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); p.recs = []; p.auds = []; p.errs = [];
+  const mk = async (w, h, me, fast) => { const ctx = await browser.newContext({ viewport: { width: w, height: h } }); const p = await ctx.newPage(); await p.addInitScript(f => { window.__PVFAST = f; window.__ok = () => { const q = chQs[chk]; if (pvMode() === 'A') return chPick([...document.querySelectorAll('#pvblips .pvblip')].find(b => b.dataset.e === q.e)); pvCardI = q.d.indexOf(q.e); pvDraw(); pvDecide(true); }; }, fast !== false); p.recs = []; p.auds = []; p.errs = [];
     await p.route(/^https?:/, r => { const u = r.request().url(); if (/script\.google\.com/.test(u)) { try { const b = JSON.parse(r.request().postData() || '{}'); if (b.a === 'rec') p.recs.push(b.r); } catch (e) { } return r.fulfill({ contentType: 'application/json', body: '{"saved":1}' }); } return r.abort(); });
     p.on('request', r => { const m = r.url().match(/audio\/v\/([^/?]+\.mp3)/); if (m) p.auds.push(m[1]); }); p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::/.test(m.text())) p.errs.push(m.text()); });
     if (me) await p.addInitScript(me => { try { localStorage.setItem('score_last', JSON.stringify(me)); localStorage.setItem('score_act', String(Date.now())); } catch (e) { } }, me);
@@ -90,23 +90,23 @@ D.heroes.forEach(h => {
     await p.evaluate(() => { stop(); start(); }); await p.waitForTimeout(200);
     // 走到第 1 站的挑戰
     await p.evaluate(() => { document.getElementById('sail').click(); for (let k = 0; k < 6; k++) { pick(4); unlock(k); next(); } }); await p.waitForTimeout(1200);
-    await p.click('#chal'); await p.waitForTimeout(300);
+    await p.click('#chal'); await p.waitForFunction(() => document.getElementById('pvtut').dataset.sc === 'end', null, { timeout: 8000 }).catch(() => bad(`${N}：開場說明沒有演完`)); n++; await p.waitForTimeout(300);
     await look(p, '#chal-s', N + ' 挑戰說明', ['#cgo']); await shot(p, 'q_intro_' + w);
     ok((await p.$eval('#chal-s', e => e.textContent)).includes('15 秒'), `${N}：挑戰說明沒有寫 15 秒`);
     await p.click('#cgo'); await p.waitForTimeout(500);
     ok(await p.$eval('#csec', e => e.textContent) === '15', `${N}：倒數不是從 15 開始`);
-    await look(p, '#chal-s', N + ' 挑戰題目', ['#copts', '#ctime'], '.copt'); await shot(p, 'q_play_' + w);
+    await look(p, '#chal-s', N + ' 挑戰題目', ['#pvarena', '#ctime'], '#pvblips .pvblip'); await shot(p, 'q_play_' + w);
     await p.waitForTimeout(1100); ok(['14', '13'].includes(await p.$eval('#csec', e => e.textContent)), `${N}：倒數沒有在走`);
     ok(/^[\x20-\x7e🎧 ]+$/u.test(await p.$eval('#cqe', e => e.textContent)) && (await p.$eval('#cqz', e => e.textContent)).length > 3, `${N}：題目不是英文＋小中文`);
     // 第 1 題：5 秒答對 ➜ 100 ＋ 600 ＋ 20
-    let st = await p.evaluate(() => { chT0 = Date.now() - 5000; chPick(document.querySelector('.copt[data-ok]')); return { pts: chPts, log: chLog[0], fb: document.getElementById('cfb').textContent }; });
+    let st = await p.evaluate(() => { chT0 = Date.now() - 5000; __ok(); return { pts: chPts, log: chLog[0], fb: document.getElementById('cfb').textContent }; });
     ok(Math.abs(st.pts - 720) <= 3 && st.log[0] === 1 && st.log[1] === 0 && Math.abs(st.log[4] - .667) < .01, `${N}：5 秒答對不是 100＋600＋20（拿到 ${st.pts}）`);
     ok(/100/.test(st.fb) && /速度/.test(st.fb) && /連對/.test(st.fb), `${N}：答對沒有把分數排成算式`);
     await p.waitForTimeout(1900); ok(await p.evaluate(() => chk) === 1, `${N}：答對以後沒有自己進下一題`);
     // 第 2 題：馬上答對（速度分接近 900）；第 3 題：連對 3 ➜ ✖2
-    st = await p.evaluate(() => { const a = chPts; chPick(document.querySelector('.copt[data-ok]')); return chPts - a; }); ok(st > 720 + 200 && st <= 100 + 900 + 40, `${N}：愈快答對分數沒有愈高（馬上答 ${st}）`);
+    st = await p.evaluate(() => { const a = chPts; __ok(); return chPts - a; }); ok(st > 720 + 200 && st <= 100 + 900 + 40, `${N}：愈快答對分數沒有愈高（馬上答 ${st}）`);
     await p.evaluate(() => chNext()); await p.waitForTimeout(450);
-    st = await p.evaluate(() => { const a = chPts; chT0 = Date.now() - 7500; chPick(document.querySelector('.copt[data-ok]')); return chPts - a; }); ok(Math.abs(st - (100 + 450 + 60) * 2) <= 6, `${N}：連對 3 題沒有 ✖2（拿到 ${st}）`);
+    st = await p.evaluate(() => { const a = chPts; chT0 = Date.now() - 7500; __ok(); return chPts - a; }); ok(Math.abs(st - (100 + 450 + 60) * 2) <= 6, `${N}：連對 3 題沒有 ✖2（拿到 ${st}）`);
     await p.evaluate(() => chNext()); await p.waitForTimeout(450);
     // 第 4 題：15 秒真的到 ➜ 綠底解說頁
     await p.evaluate(() => { chT0 = Date.now() - 14300; }); await p.waitForTimeout(350); ok(await p.$eval('#chal-s', e => e.dataset.p) === 'play', `${N}：還沒 15 秒就結束`);
@@ -119,13 +119,13 @@ D.heroes.forEach(h => {
     await p.waitForFunction(() => !document.getElementById('cwnext').disabled, null, { timeout: 12000 }).catch(() => bad(`${N}：答錯頁「下一題」一直沒有亮`)); n++;
     await p.click('#cwnext'); await p.waitForTimeout(450);
     // 第 5 題：選錯的 ➜ 「你選的」；第 6 題答對；第 7 題 👑 ✖2
-    await p.click('.copt:not([data-ok])'); await p.waitForTimeout(700);
+    await p.evaluate(() => [...document.querySelectorAll('#pvblips .pvblip')].find(b => b.dataset.e !== chQs[chk].e).click()); await p.waitForTimeout(700);
     ok((await p.$eval('#cwyou', e => e.textContent)).includes('你選的') && await p.evaluate(() => chLog[4][1]) === 1, `${N}：選錯沒有顯示「你選的」`);
     await p.waitForFunction(() => !document.getElementById('cwnext').disabled, null, { timeout: 12000 }).catch(() => { }); await p.click('#cwnext'); await p.waitForTimeout(450);
-    await p.evaluate(() => { chPick(document.querySelector('.copt[data-ok]')); chNext(); }); await p.waitForTimeout(450);
+    await p.evaluate(() => { __ok(); chNext(); }); await p.waitForTimeout(450);
     ok((await p.$eval('#cban', e => e.textContent)).includes('總複習') && await p.evaluate(() => !!chQs[6].boss), `${N}：第 7 題沒有標「總複習」`);
-    await look(p, '#chal-s', N + ' 第 7 題', ['#copts'], '.copt');
-    st = await p.evaluate(() => { const a = chPts; chT0 = Date.now() - 7500; chPick(document.querySelector('.copt[data-ok]')); return chPts - a; }); ok(Math.abs(st - (100 + 450 + 40) * 2) <= 6, `${N}：第 7 題沒有 ✖2（拿到 ${st}）`);
+    await look(p, '#chal-s', N + ' 第 7 題', ['#pvarena'], '#pvblips .pvblip');
+    st = await p.evaluate(() => { const a = chPts; chT0 = Date.now() - 7500; __ok(); return chPts - a; }); ok(Math.abs(st - (100 + 450 + 40) * 2) <= 6, `${N}：第 7 題沒有 ✖2（拿到 ${st}）`);
     await p.evaluate(() => chNext()); await p.waitForTimeout(300);
     ok(await p.$eval('#chal-s', e => e.dataset.p) === 'chest' && await p.$$eval('.chest', x => x.length) === 3, `${N}：答對 5 題沒有 3 個寶箱`);
     await look(p, '#chal-s', N + ' 寶箱'); const before = await p.evaluate(() => chPts);
@@ -140,7 +140,7 @@ D.heroes.forEach(h => {
       ok(r && r.qs.every(q => q.length === 6 && (q[0] === 0 || q[0] === 1) && q[5] >= 0 && q[5] < 70) && r.qs.filter(q => q[0]).length === 5, `${N}：每題的紀錄格式不對（正確率只看對錯）`); }
     await p.click('#cdone'); await p.waitForTimeout(300); ok((await p.$eval('#rscore', e => e.textContent)).includes('5 / 7'), `${N}：「想一想」的答對題數不對`);
     // 結果頁的六種型英文也會播
-    await p.evaluate(() => { cont(); for (let k = 6; k < 30; k++) { pick(k % 5 + 1); unlock(k); next(); if (k % 6 === 5) { chal(); chGo(); for (let c = 0; c < 7; c++) { chPick(document.querySelector('.copt[data-ok]')); chNext(); } cont(); } } }); await p.waitForTimeout(600);
+    await p.evaluate(() => { cont(); for (let k = 6; k < 30; k++) { pick(k % 5 + 1); unlock(k); next(); if (k % 6 === 5) { chal(); chGo(); for (let c = 0; c < 7; c++) { __ok(); chNext(); } cont(); } } }); await p.waitForTimeout(600);
     { const seen = new Set(); for (const e of await p.$$('.tyen')) { if (!(await e.isVisible())) continue; const t = await e.getAttribute('data-ty'); if (seen.has(t)) continue; seen.add(t); await e.scrollIntoViewIfNeeded(); p.auds.length = 0; await e.click(); await p.waitForTimeout(200); ok(p.auds.includes(AUD['ty ' + t][0]), `${N}：結果頁點六種型 ${t} 沒有播音檔`);
         const b = await e.boundingBox(); ok(b.x >= -1 && b.x + b.width <= w + 1, `${N}：結果頁六種型 ${t} 超出畫面`); }
       ok(seen.size === 6, `${N}：結果頁只有 ${seen.size} 種型的英文可以點`); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${N}：結果頁可以橫向捲動`); }
@@ -211,6 +211,105 @@ D.heroes.forEach(h => {
     await q.evaluate(() => { halt(); quiz(); for (let k = 0; k < 5; k++) { qAns(document.querySelector('.opt[data-ok]')); qNext(); } }); await q.waitForTimeout(600);
     ok(q.recs.length === 0 && await q.$('#rlater') !== null && await q.evaluate(() => document.getElementById('rrow').textContent.includes('5 / 5') && document.querySelectorAll('#rs .on').length === 3), '人物：沒登入卻送了成績，或沒有「登入送成績」按鈕，或全對不是 3 顆 ★');
     await q.ctx.close(); }
+  // ════ ⑤ 2026-12-19 新玩法（老師：丙 兩個輪流）：第 1、3、5 站 ＝ 玩法 A 🛰 訊號鎖定；第 2、4 站 ＝ 玩法 B 🪪 徵才快判 ════
+  { const p = await mk(1180, 820); await p.goto(url('quiz.html'));
+    const r = await p.evaluate(() => { const out = [], ok0 = (c, m) => { if (!c) out.push(m); };
+      ok0([1, 2, 3, 4, 5].map(k => { lvl = k; return pvMode(); }).join('') === 'ABABA', '不是第 1、3、5 站玩法 A；第 2、4 站玩法 B');
+      for (let k = 1; k <= 5; k++) { lvl = k; const pos = [0, 0, 0, 0, 0];
+        for (let t = 0; t < 80; t++) chMake(k).forEach((q, i) => { const d = pvDeck(q), at = d.indexOf(q.e); pos[at]++;
+          ok0(d.length === 5 && new Set(d).size === 5, `第 ${k} 站玩法 B 牌組不是 5 張不同的工作證：${d.join(',')}`); ok0(at >= 0 && at <= 3, `第 ${k} 站玩法 B 正確那一張在最後一張（或不見了）：${d.join(',')}`);
+          ok0(d.every(x => x === q.e || !also(x, q.e)), `第 ${k} 站玩法 B 有「其實也算對」的工作證：${q.e}｜${d.join(',')}`); ok0(d.every(x => WD[x] && ALLW.indexOf(x) > -1 || WD[x]), `第 ${k} 站玩法 B 有不認識的字`);
+          ok0(q.o.every(x => d.indexOf(x) > -1), `第 ${k} 站玩法 B 牌組沒有包含原本的 4 個選項`);
+          if (q.boss) ok0(d.every(x => q.pool.indexOf(x) > -1), `第 ${k} 站玩法 B 總複習的工作證不是全部來自走過的站`); });
+        ok0(pos[4] === 0 && pos.slice(0, 4).every(x => x > 60), `第 ${k} 站玩法 B 正確那一張沒有平均放在第 1～4 張 ${pos}`); }
+      ALLW.forEach(e => { const pp = pvParts(e); ok0(pp.join('') === e && pp.length >= 1, `音節解開拼不回原字：${e}`); ok0(!!(window.SYLAUD || {})['word ' + e.toLowerCase()], `沒有錄好的聲音：${e}`); });
+      return out; });
+    r.slice(0, 8).forEach(bad); n += 400; ok(!/只有好事/.test(fs.readFileSync(path.join(dir, 'quiz.html'), 'utf8')), 'quiz.html 還有「只有好事」'); await p.ctx.close(); }
+  // 開場說明（真的時間，不快轉；每種玩法 1 次）：三幕照順序演、演完〔👌 懂了，開始！〕才亮、看過一次下次直接亮、〔⏸〕〔🐢〕〔🔁〕有用
+  for (const lv of [1, 2]) { const p = await mk(1180, 820, null, false); const N = '開場說明 玩法 ' + (lv === 1 ? 'A' : 'B'); await p.goto(url('quiz.html')); await p.evaluate(lv => { lvl = lv; chal(); }, lv);
+    const st = () => p.evaluate(() => ({ sc: $('pvtut').dataset.sc, dis: $('cgo').disabled, i: pvT.i, n: pvT.q.length, seen: [localStorage.getItem('jobq_tutA'), localStorage.getItem('jobq_tutB')] }));
+    let s = await st(); ok(s.dis && s.n >= 12, `${N}：第一次看，還沒演完按鈕就亮了`);
+    const seen = [], t0 = Date.now(); let early = false;
+    while (Date.now() - t0 < 40000) { s = await st(); if (seen[seen.length - 1] !== s.sc) seen.push(s.sc); if (s.sc !== 'end' && !s.dis) early = true; if (s.sc === 'end') break;
+      if (s.sc === '2' && !p.didPause) { p.didPause = 1; await p.click('#pvtut [data-a=pause]'); const a = (await st()).i; await p.waitForTimeout(2600); const b = await st(); ok(a === b.i && b.sc === '2', `${N}：〔⏸ 暫停〕沒有停住`); await p.click('#pvtut [data-a=pause]');
+        await p.click('#pvtut [data-a=slow]'); ok(await p.evaluate(() => pvT.slow && $('pvtut').style.getPropertyValue('--pvk') === '2'), `${N}：〔🐢 慢速〕沒有變慢`); await p.click('#pvtut [data-a=slow]'); }
+      await p.waitForTimeout(120); }
+    ok(seen.filter(x => x).join('>') === '1>2>3>end', `${N}：三幕沒有照順序演完（${seen.join('>')}）`); ok(!early, `${N}：三幕還沒演完按鈕就亮了`); ok(Date.now() - t0 > 9000, `${N}：演太快（${Date.now() - t0}ms），學生來不及看`);
+    s = await st(); ok(!s.dis && s.seen[lv - 1] === '1' && s.seen[2 - lv] === null, `${N}：演完按鈕沒有亮，或沒有記住看過了`);
+    await p.click('#pvtut [data-a=replay]'); await p.waitForTimeout(500); s = await st(); ok(s.sc === '1' && s.i >= 1 && s.i < 4 && !s.dis, `${N}：〔🔁 再播一次〕沒有從頭播`);
+    await p.evaluate(lv => { pvTStop(); lvl = lv; chal(); }, lv); s = await st(); ok(!s.dis, `${N}：看過一次，下次按鈕沒有直接亮`);
+    await p.click('#cgo'); await p.waitForTimeout(300); ok(await p.evaluate(() => $('chal-s').dataset.p === 'play' && pvT.q.length === 0), `${N}：按〔懂了，開始！〕沒有開始`);
+    ok(!p.errs.length, `${N}：有錯誤 ${p.errs[0]}`); await p.ctx.close(); }
+  for (const [w, h, name] of [[1180, 820, 'iPad 橫'], [820, 1180, 'iPad 直'], [1366, 1024, '教室觸控螢幕 1366']]) for (const lv of [1, 2]) {
+    const M = lv === 1 ? 'A' : 'B';
+    // 開場說明每一步的版面（一步一步走，不等動畫）：字 ≧ 22px、不超出舞台、一幕一句話 ≦ 16 個中文字
+    { const p = await mk(w, h); const N = `新玩法 ${M} ${name} 開場說明`; await p.goto(url('quiz.html')); await p.addStyleTag({ content: '#pvtut *{transition:none!important}' });
+      await p.evaluate(lv => { lvl = lv; chal(); clearTimeout(pvT.tm); pvT.paused = true; }, lv); const caps = new Set(); let steps = 0;
+      for (;;) { const r = await p.evaluate(() => { if (pvT.i >= pvT.q.length) return null; pvT.q[pvT.i++][1](); const S = document.querySelector('#pvtut .pvstage').getBoundingClientRect(), out = [];
+          document.querySelectorAll('#pvtut .pvstage *').forEach(e => { if (e.classList.contains('pvfing') || e.closest('svg') || e.classList.contains('pvscope') || e.closest('.pvscope')) return; const s = getComputedStyle(e); if (+s.opacity < .05 || e.closest('.outL')) return; if (![...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return;
+            const b = e.getBoundingClientRect(); if (b.left < S.left - 2 || b.right > S.right + 2 || b.top < S.top - 2 || b.bottom > S.bottom + 2) out.push(e.textContent.trim().slice(0, 10)); if (parseFloat(s.fontSize) < 21.9) out.push('小字 ' + e.textContent.trim().slice(0, 10) + s.fontSize); });
+          return { out, cap: document.querySelector('#pvtut .pvcap').textContent, sc: $('pvtut').dataset.sc, i: pvT.i }; });
+        if (!r) break; steps++; r.out.slice(0, 3).forEach(x => bad(`${N} 第 ${r.sc} 幕第 ${r.i} 步：超出舞台或字太小 ➜ ${x}`)); n++; if (r.sc !== 'end') caps.add(r.cap);
+        if (SHOT && [5, 10].includes(r.i) || SHOT && r.sc === 'end') await shot(p, `tut_${M}_${w}_${r.i}`); }
+      ok(caps.size === 3 && [...caps].every(c => c.replace(/[^\u4e00-\u9fff]/g, '').length <= 16 && c.length >= 6), `${N}：不是三幕各一句話（每句 ≦ 16 個中文字）${[...caps].join('｜')}`);
+      await look(p, '#chal-s', N, ['#cgo', '#pvtut .pvstage', '#pvtut .pvctl']); ok(await p.evaluate(() => !$('cgo').disabled && $('cgo').textContent.includes('懂了，開始')), `${N}：演完〔👌 懂了，開始！〕沒有亮`);
+      ok(!p.errs.length, `${N}：有錯誤 ${p.errs[0]}`); await p.ctx.close(); }
+    for (const sc of ['全對', '有答錯', '時間到']) { const p = await mk(w, h, '40203'); const N = `新玩法 ${M} ${name} ${sc}`; await p.goto(url('quiz.html'));
+      await p.evaluate(lv => { lvl = lv; chal(); }, lv); await p.waitForFunction(() => !document.getElementById('cgo').disabled, null, { timeout: 8000 }).catch(() => bad(`${N}：〔懂了，開始！〕沒有亮`)); await p.click('#cgo');
+      const want = []; let helped = false;
+      for (let k = 0; k < 7; k++) { await p.waitForFunction(k => chk === k && chOpen && chT0 > 0 && $('chal-s').dataset.p === 'play', k, { timeout: 8000 }).catch(() => bad(`${N}：第 ${k + 1} 題沒有出來`));
+        const q = await p.evaluate(M => { const q = chQs[chk], R = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; }, hit = e => { const b = e.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!t && (t === e || e.contains(t)); };
+          const o = { e: q.e, t: q.t, o: q.o, d: q.d || null, m: $('pvplay').dataset.m, sec: $('csec').textContent, vw: innerWidth, vh: innerHeight, pos: getComputedStyle($('pvplay')).position, aud: !!(window.SYLAUD || {})['word ' + q.e.toLowerCase()], coreOk: q.t === 0 ? !!$('csay') : document.querySelector(M === 'A' ? '#pvcoreA' : '#pvcoreB').textContent.includes(WD[q.e][1]) };
+          if (M === 'A') { const B = [...document.querySelectorAll('#pvblips .pvblip')]; o.bl = B.map(b => ({ e: b.dataset.e, txt: b.textContent, r: R(b), hit: hit(b), fs: parseFloat(getComputedStyle(b).fontSize), full: b.classList.contains('full') })); o.core = R($('pvcoreA')); o.np = B.map(b => pvParts(b.dataset.e).length); }
+          else { const c = $('pvcard'); o.card = c ? { e: c.dataset.e, r: R(c), hit: hit(c), fs: parseFloat(getComputedStyle(c.querySelector('.pvcw')).fontSize) } : null; o.back = !!document.querySelector('#pvdeck .pvcard.back'); o.core = R($('pvcoreB')); o.btn = [R($('pvpass')), R($('pvhire'))]; o.btnHit = hit($('pvpass')) && hit($('pvhire')); o.txt = $('pvB').innerText + ' ' + $('cfb').innerText; o.words = document.querySelectorAll('#pvdeck .pvcw').length; }
+          o.ar = R($('pvarena')); return o; }, M);
+        const lap = (a, b) => a[0] < b[2] - 1 && b[0] < a[2] - 1 && a[1] < b[3] - 1 && b[1] < a[3] - 1, inA = r => r[0] >= q.ar[0] - 12 && r[2] <= q.ar[2] + 12 && r[1] >= q.ar[1] - 12 && r[3] <= q.ar[3] + 12;
+        ok(q.m === M && q.pos === 'fixed' && q.aud && q.coreOk, `${N} 第 ${k + 1} 題：玩法不對、沒有音檔，或看不到要找的職業`); ok(q.ar[3] <= q.vh + 1 && q.ar[2] <= q.vw + 1 && q.ar[3] - q.ar[1] >= 300, `${N} 第 ${k + 1} 題：作答區超出畫面或太矮（${Math.round(q.ar[3] - q.ar[1])}px）`);
+        if (M === 'A') { ok(q.bl.length === 4 && q.bl.filter(b => b.e === q.e).length === 1 && q.bl.map(b => b.e).sort().join() === q.o.slice().sort().join(), `${N} 第 ${k + 1} 題：不是 4 個訊號或正確答案不在裡面`);
+          ok(q.bl.every(b => b.hit && b.fs >= 20 && b.r[3] - b.r[1] >= 56 && inA(b.r)), `${N} 第 ${k + 1} 題：訊號手指點不到、字小於 20px、矮於 56px 或超出作答區`);
+          let l = 0; for (let i = 0; i < 4; i++) { if (lap(q.bl[i].r, q.core)) l++; for (let j = i + 1; j < 4; j++) if (lap(q.bl[i].r, q.bl[j].r)) l++; } ok(!l, `${N} 第 ${k + 1} 題：訊號互相重疊或蓋到中間（${l} 組）`);
+          ok(q.bl.every((b, i) => q.np[i] === 1 ? b.txt === b.e : (b.txt.includes('▒') && b.e.startsWith(b.txt.replace(/▒/g, '')) && b.txt.replace(/▒/g, '').length < b.e.length)), `${N} 第 ${k + 1} 題：一開始就看得到整個字（應該照音節一段一段解開）${q.bl.map(b => b.txt).join('｜')}`);
+          if (k === 0) { await p.waitForTimeout(900); const t2 = await p.evaluate(() => [...document.querySelectorAll('#pvblips .pvblip')].map(b => b.textContent.replace(/▒/g, '').length)); ok(t2.some((x, i) => x > q.bl[i].txt.replace(/▒/g, '').length) || q.np.every(x => x === 1), `${N}：訊號沒有一段一段解開`); } }
+        else { ok(q.d && q.d.length === 5 && q.d.indexOf(q.e) >= 0 && q.d.indexOf(q.e) <= 3, `${N} 第 ${k + 1} 題：不是 5 張工作證，或正確那一張在最後`); ok(q.card && q.card.e === q.d[0] && q.card.hit && q.card.fs >= 20 && q.btnHit, `${N} 第 ${k + 1} 題：第一張工作證不對、點不到或字太小`);
+          ok(q.back && q.words === 1, `${N} 第 ${k + 1} 題：後面沒有疊著下一張（學生會知道這是最後一張），或一次看得到不只一個字`); ok(!/\d|剩|共|Card/.test(q.txt.replace(/15/g, '')), `${N} 第 ${k + 1} 題：畫面上有第幾張／剩幾張（${q.txt.replace(/\s+/g, ' ').slice(0, 40)}）`);
+          ok(!lap(q.card.r, q.core) && !lap(q.card.r, q.btn[0]) && !lap(q.card.r, q.btn[1]) && q.btn.every(b => b[3] - b[1] >= 56 && inA(b)) && inA(q.card.r), `${N} 第 ${k + 1} 題：工作證跟上下重疊、按鈕矮於 56px 或超出作答區`); }
+        if (k === 0) { await look(p, '#chal-s', N + ' 題目', ['#pvarena', '#ctime', '#cfb'], M === 'A' ? '#pvblips .pvblip' : '#pvcard,#pvcoreB,#pvbtns'); await shot(p, `play_${M}_${w}_${sc}`); }
+        // 〔❓ 怎麼玩〕：計時暫停、蓋住題目；回來接著算
+        if (k === 1 && sc === '全對' && !helped) { helped = true; await p.click('#pvhelp'); const a = await p.evaluate(() => ({ t0: chT0, sec: $('csec').textContent, vis: !$('pvhelpbox').hidden, top: (document.elementFromPoint(innerWidth / 2, innerHeight / 2) || document.body).closest('#pvhelpbox') !== null })); await p.waitForTimeout(1500);
+          const b = await p.evaluate(() => ({ sec: $('csec').textContent, open: chOpen, sc: $('pvtut2').dataset.sc })); ok(a.vis && a.top && a.sec === b.sec && b.open && b.sc, `${N}：〔❓ 怎麼玩〕沒有蓋住題目、沒有暫停計時或沒有播說明`);
+          await look(p, '#pvhelpbox', N + ' ❓ 說明', ['#pvback']); await shot(p, `help_${M}_${w}`); await p.click('#pvback'); const c = await p.evaluate(() => ({ t0: chT0, hid: $('pvhelpbox').hidden })); ok(c.hid && c.t0 - a.t0 >= 1400, `${N}：〔▶ 回到挑戰〕沒有把暫停的時間還回來`);
+          await p.waitForTimeout(1300); ok(await p.evaluate(() => chOpen && +$('csec').textContent < 15), `${N}：回到挑戰以後計時沒有繼續`); }
+        const act = sc === '全對' ? 'ok' : sc === '有答錯' ? (k === 1 ? 'wrong' : k === 3 ? (M === 'B' ? 'pass' : 'wrong') : k === 5 ? 'wrong' : 'ok') : (k === 2 || k === 4 ? 'time' : 'ok');
+        const center = sel => p.evaluate(sel => { const b = (typeof sel === 'string' ? document.querySelector(sel) : null).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, sel);
+        if (act === 'time') { await p.evaluate(() => { chT0 = Date.now() - 14700; }); await p.waitForTimeout(250); ok(await p.evaluate(() => chOpen), `${N}：還沒 15 秒就結束`); await p.waitForFunction(() => $('chal-s').dataset.p === 'wrong', null, { timeout: 3000 }).catch(() => bad(`${N}：15 秒到了沒有進綠底解說頁`)); want.push([0, -1]); }
+        else if (M === 'A') { const tgt = act === 'ok' ? q.e : q.o.find(x => x !== q.e); const xy = await p.evaluate(e => { const b = [...document.querySelectorAll('#pvblips .pvblip')].find(b => b.dataset.e === e).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, tgt);
+          await p.mouse.click(xy[0], xy[1]); want.push(act === 'ok' ? [1, 0] : [0, 1]);
+          const a = await p.evaluate(() => ({ open: chOpen, line: $('pvline').getAttribute('class'), full: [...document.querySelectorAll('#pvblips .pvblip')].every(b => b.textContent === b.dataset.e && b.disabled) })); ok(!a.open && /on/.test(a.line) && (act === 'ok') === !/no/.test(a.line) && a.full, `${N} 第 ${k + 1} 題：點訊號沒有鎖定（光束、全部解開、不能再點）`); }
+        else { // 玩法 B：前面不是的放掉（全對那一回用手指滑，其他按按鈕）；正確那一張錄取／放掉；答錯 ＝ 錄取第一張錯的（第一張就是正確的 ➜ 放掉它）
+          const swipe = async dir => { const xy = await center('#pvcard'); await p.mouse.move(xy[0], xy[1]); await p.mouse.down(); await p.mouse.move(xy[0] + dir * 80, xy[1], { steps: 4 }); await p.mouse.move(xy[0] + dir * 190, xy[1], { steps: 4 }); await p.mouse.up(); };
+          const cur = () => p.evaluate(() => { const c = $('pvcard'); return c ? c.dataset.e : null; }); let guard = 0, done = false;
+          while (!done && guard++ < 8) { await p.waitForFunction(() => !!$('pvcard') || !chOpen, null, { timeout: 3000 }).catch(() => { }); const c = await cur(); if (!c) break;
+            ok(await p.evaluate(() => !!document.querySelector('#pvdeck .pvcard.back') && !/\d|剩|共/.test($('pvdeck').innerText)), `${N} 第 ${k + 1} 題：這一張後面沒有下一張，或看得到張數`);
+            if (c === q.e) { if (act === 'ok') { if (sc === '全對') await swipe(1); else await p.click('#pvhire'); want.push([1, 0]); } else { await p.click('#pvpass'); want.push([0, 1]); want.pass = k; } done = true; }
+            else if (act === 'wrong') { await p.click('#pvhire'); want.push([0, 1]); done = true; }
+            else if (act === 'pass' && false) { } else { if (sc === '全對') await swipe(-1); else await p.click('#pvpass'); await p.waitForTimeout(120); ok(await p.evaluate(() => chOpen), `${N} 第 ${k + 1} 題：放掉不是的工作證卻被算答錯`); } }
+          ok(done, `${N} 第 ${k + 1} 題：走不到正確的工作證`); }
+        const exp = want[want.length - 1];
+        if (exp[0]) { const a = await p.evaluate(() => ({ log: chLog[chk], fb: $('cfb').textContent })); ok(a.log && a.log[0] === 1 && a.log[1] === 0 && /100/.test(a.fb) && /速度/.test(a.fb), `${N} 第 ${k + 1} 題：答對沒有記對或沒有分數算式`); await p.evaluate(() => chNext()); }
+        else { await p.waitForFunction(() => $('chal-s').dataset.p === 'wrong', null, { timeout: 3000 }).catch(() => bad(`${N} 第 ${k + 1} 題：答錯沒有進綠底解說頁`));
+          const a = await p.evaluate(() => ({ log: chLog[chk], t: $('cwt').textContent, you: $('cwyou').textContent, ok: $('cwok').textContent, e: chQs[chk].e, dis: $('cwnext').disabled, fixed: getComputedStyle($('pvplay')).display }));
+          ok(a.log[0] === 0 && a.log[1] === exp[1] && a.ok.includes(a.e.split(' ')[0]) && a.dis && a.fixed === 'none', `${N} 第 ${k + 1} 題：答錯頁不對 ${JSON.stringify(a).slice(0, 160)}`);
+          if (exp[1] === -1) ok(/時間到/.test(a.t), `${N} 第 ${k + 1} 題：時間到沒有寫「時間到」`); else if (want.pass === k) ok(a.t.includes('你放掉了正確的工作證'), `${N} 第 ${k + 1} 題：放掉正確的工作證，第一行沒有寫「你放掉了正確的工作證」（${a.t}）`); else ok(a.you.includes('你選的'), `${N} 第 ${k + 1} 題：選錯沒有寫「你選的」`);
+          if (want.filter(x => !x[0]).length === 1) { await look(p, '#chal-s', N + ' 答錯頁', ['#cwnext', '#cwok']); await shot(p, `wrong_${M}_${w}_${sc}`); }
+          await p.waitForFunction(() => !$('cwnext').disabled, null, { timeout: 12000 }).catch(() => bad(`${N} 第 ${k + 1} 題：答錯頁「下一題」一直沒有亮`)); await p.click('#cwnext'); } }
+      const okN = want.filter(x => x[0]).length; await p.waitForTimeout(300);
+      if (okN >= 4) { ok(await p.evaluate(() => $('chal-s').dataset.p === 'chest' && document.querySelectorAll('.chest').length === 3 && !/只有好事/.test(document.body.innerText) && $('chwhy').textContent.trim().length > 4), `${N}：答對 ${okN} 題沒有 3 個寶箱，或畫面上還有「只有好事」`); await look(p, '#chal-s', N + ' 寶箱'); await p.click('.chest', { force: true }); await p.waitForTimeout(150); await p.click('#chdone'); await p.waitForTimeout(300); }
+      const st = await p.evaluate(() => ({ p: $('chal-s').dataset.p, row: $('crow').textContent, pts: chPts, bonus: chBonus, sent: $('csent').textContent, all: document.body.innerText.includes('只有好事'), exp: chQs.map(q => ALLW.indexOf(q.e) * 2 + q.t) }));
+      ok(st.p === 'res' && st.row.includes(okN + ' / 7') && !st.all, `${N}：結算不對（應該答對 ${okN} 題）${st.row}`); await look(p, '#chal-s', N + ' 成績頁', ['#cdone']); await shot(p, `res_${M}_${w}_${sc}`);
+      await p.waitForTimeout(500); const r = p.recs[0];
+      ok(p.recs.length === 1 && r && r.set === 'g4gm_job-qz' + lv && SETRE.test(r.set) && r.m === 'g' && r.id === '40203' && r.name === '職業單字・⚡ 圖鑑挑戰 第 ' + lv + ' 站' && r.raw === st.pts && typeof r.sec === 'number' && Object.keys(r).sort().join() === 'id,m,name,qs,raw,sec,set'.split(',').concat(Object.keys(r).filter(x => !'id,m,name,qs,raw,sec,set'.split(',').includes(x))).sort().join(), `${N}：送出去的成績不對 ${JSON.stringify(r || null).slice(0, 220)}`);
+      ok(r && r.qs.length === 7 && r.qs.every((x, i) => x.length === 6 && x[0] === want[i][0] && x[1] === want[i][1] && typeof x[2] === 'number' && (x[3] === 0 || x[3] === 1) && (x[0] ? x[4] > 0 && x[4] <= 1 : x[4] === 0) && x[5] === st.exp[i]), `${N}：每題的紀錄跟舊版格式不一樣，或對錯跟實際不一樣 ${JSON.stringify(r && r.qs).slice(0, 200)}`);
+      ok(!p.errs.length, `${N}：有錯誤 ${p.errs[0]}`); await p.ctx.close(); } }
   await browser.close();
   console.log(`${fail ? '❌' : '✅'} 2026-12-17 量測 ${n} 項，${fail} 項失敗`);
   process.exit(fail ? 1 : 0);
