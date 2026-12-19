@@ -5,6 +5,8 @@ const fs = require('fs'), path = require('path'), dir = __dirname, root = path.j
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('❌ ' + m); } };
 const AUD = JSON.parse(fs.readFileSync(path.join(root, 'audio/syl/aud.js'), 'utf8').match(/=\s*(\{.*\});?/s)[1]);
 const ev = JSON.parse(fs.readFileSync(path.join(root, 'evidence/teacher_fix.json'), 'utf8')), fix = JSON.parse(fs.readFileSync(path.join(root, 'audio/syl/_fix.json'), 'utf8'));
+/* 12/19 第二次：TEA 改成高平 ➜ 兩個檔換成 fix_teacher2.py 做的（evidence/teacher_fix2.json）*/
+const ev2 = JSON.parse(fs.readFileSync(path.join(root, 'evidence/teacher_fix2.json'), 'utf8')); ['word teacher', 'syl teacher 0'].forEach(k => { ev.new[k].file = ev2[k].file; const p = ev2[k]['量到 開頭➜結尾 Hz']; ok(ev2.ok && Math.abs(p[0] - p[1]) <= 12, k + ' 的 TEA 不是高平 ' + p); });
 const KEYS = ['word teacher', 'syl teacher 0', 'syl teacher 1'], OLD = ['a2ea2238f7ff.mp3', '0317b0a3bac7.mp3', '88e4c51ec3ba.mp3'];
 KEYS.forEach((k, i) => { const f = AUD[k] && AUD[k][0]; ok(f && f === ev.new[k].file && f !== OLD[i] && fs.existsSync(path.join(root, 'audio/syl', f)) && fs.statSync(path.join(root, 'audio/syl', f)).size > 1500, '網站的 ' + k + ' 沒有換成新檔');
   ok(!fs.existsSync(path.join(root, 'audio/syl', OLD[i])), '舊檔還在 audio/syl：' + OLD[i]); ok(k in fix, '_fix.json 沒有記 ' + k + '（重跑 _syl_audio.py 會被蓋回去）'); });
